@@ -1,0 +1,330 @@
+{
+    "version": "0.4",
+    "title": "Services",
+    "type": "page",
+    "page_settings": {
+        "template": "template-services.php"
+    },
+    "content": [
+        {
+            "id": "c_srv_hero",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_hero_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-hero",
+                    "settings": {
+                        "heading_text": "Four disciplines. One accountable team.",
+                        "heading_tag": "h1",
+                        "meta_lines": [
+                            {
+                                "_id": "m1",
+                                "meta_text": "What We Do"
+                            },
+                            {
+                                "_id": "m2",
+                                "meta_text": "Product Design \u00b7 Flutter Apps \u00b7 WordPress & Webflow \u00b7 Technical SEO"
+                            }
+                        ],
+                        "intro_text": "Take one discipline or all four. Every product we build ships accessible, blistering fast, and architected to be found on Google.",
+                        "link_text": "Explore portfolio",
+                        "link_url": {
+                            "url": "http://localhost:8885/work/"
+                        },
+                        "btn_text": "Start a project",
+                        "btn_url": {
+                            "url": "http://localhost:8885/contact/"
+                        },
+                        "show_video": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_srv_caps",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_caps_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-capability-strip",
+                    "settings": {
+                        "items": [
+                            {
+                                "_id": "c1",
+                                "label": "Design Systems in Figma"
+                            },
+                            {
+                                "_id": "c2",
+                                "label": "Flutter iOS & Android"
+                            },
+                            {
+                                "_id": "c3",
+                                "label": "Next.js & WordPress REST"
+                            },
+                            {
+                                "_id": "c4",
+                                "label": "Core Web Vitals 95+"
+                            },
+                            {
+                                "_id": "c5",
+                                "label": "WCAG 2.2 Accessibility"
+                            },
+                            {
+                                "_id": "c6",
+                                "label": "GSAP Micro-interactions"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_srv_list",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_list_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-services-list",
+                    "settings": {
+                        "section_title": "Core Disciplines",
+                        "section_subtitle": "Integrated design, engineering, and organic growth services engineered to scale your business.",
+                        "services": [
+                            {
+                                "_id": "s1",
+                                "number": "01",
+                                "title": "Product & UI/UX Design",
+                                "description": "Research-backed design systems, interactive prototypes, and frictionless user flows tokenized in Figma for instant engineering translation.",
+                                "tags": "Figma, Design Tokens, User Journey, Prototyping, WCAG AA",
+                                "fallback_image_name": "ds.jpg",
+                                "link": {
+                                    "url": "http://localhost:8885/services/ui-ux-design/"
+                                }
+                            },
+                            {
+                                "_id": "s2",
+                                "number": "02",
+                                "title": "WordPress & Webflow Development",
+                                "description": "Scalable, accessible web engineering. Bespoke themes, clean semantic markup, headless architectures, and lightning-fast load times.",
+                                "tags": "WordPress, Webflow, PHP 8.4, Tailwind, REST API",
+                                "fallback_image_name": "wp.jpg",
+                                "link": {
+                                    "url": "http://localhost:8885/services/web-development/"
+                                }
+                            },
+                            {
+                                "_id": "s3",
+                                "number": "03",
+                                "title": "Flutter Mobile Engineering",
+                                "description": "Cross-platform iOS and Android apps with 60fps native performance, reactive state management, and unified codebase efficiency.",
+                                "tags": "Flutter, Dart, Clean Architecture, Bloc/Riverpod, Offline First",
+                                "fallback_image_name": "flutter.jpg",
+                                "link": {
+                                    "url": "http://localhost:8885/services/flutter-apps/"
+                                }
+                            },
+                            {
+                                "_id": "s4",
+                                "number": "04",
+                                "title": "Technical SEO & Core Web Vitals",
+                                "description": "Schema.org JSON-LD architectures, sub-second LCP optimization, zero layout shift (CLS), and indexing infrastructure to capture organic search intent.",
+                                "tags": "Schema.org, INP/LCP/CLS, Crawl Optimization, Indexing",
+                                "fallback_image_name": "seo.jpg",
+                                "link": {
+                                    "url": "http://localhost:8885/services/technical-seo/"
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_srv_why",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_why_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-why-us",
+                    "settings": {
+                        "title": "Why teams partner with Aanur",
+                        "cards": [
+                            {
+                                "_id": "w1",
+                                "number": "01",
+                                "title": "Direct Access to Leads",
+                                "description": "You talk directly with senior product designers and engineers who actually build your product\u2014not junior account reps."
+                            },
+                            {
+                                "_id": "w2",
+                                "number": "02",
+                                "title": "Zero Translation Loss",
+                                "description": "Because our designers understand code and our engineers understand design tokens, what gets signed off in Figma is exactly what ships to production."
+                            },
+                            {
+                                "_id": "w3",
+                                "number": "03",
+                                "title": "Performance by Default",
+                                "description": "Every web and mobile surface is audited for Core Web Vitals, battery consumption, and accessibility before handoff."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_srv_proc",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_proc_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-process-steps",
+                    "settings": {
+                        "title": "How we execute",
+                        "subtitle": "A disciplined 4-stage sprint delivery process designed for predictable velocity.",
+                        "steps": [
+                            {
+                                "_id": "st1",
+                                "step_label": "Phase 01",
+                                "title": "Discover & Strategy",
+                                "duration": "Week 1",
+                                "description": "Roadmap alignment, user interviews, technical architecture, and risk de-scoping."
+                            },
+                            {
+                                "_id": "st2",
+                                "step_label": "Phase 02",
+                                "title": "Iterative Design",
+                                "duration": "Weeks 2\u20133",
+                                "description": "Atomic design systems, clickable high-fidelity prototypes, and design reviews."
+                            },
+                            {
+                                "_id": "st3",
+                                "step_label": "Phase 03",
+                                "title": "Engineering & Testing",
+                                "duration": "Weeks 4\u20137",
+                                "description": "Clean component architecture, automated tests, API integration, and performance benchmarking."
+                            },
+                            {
+                                "_id": "st4",
+                                "step_label": "Phase 04",
+                                "title": "Launch & Organic Growth",
+                                "duration": "Week 8+",
+                                "description": "Zero-downtime deployment, technical SEO schema indexing, and post-launch telemetry."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_srv_rev",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_rev_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-testimonials",
+                    "settings": {
+                        "use_remote_api": "yes",
+                        "api_endpoint": "",
+                        "reviews_limit": 6,
+                        "show_stars": "yes",
+                        "label_text": "Client Feedback on Our Services",
+                        "main_quote": "\"Aanur designed our fintech app in Figma and delivered the Flutter codebase two weeks ahead of schedule. Their team has zero translation loss between design and code.\"",
+                        "client_name": "Marcus Vance",
+                        "client_role": "Founder & CEO, Ledgerly \u00b7 United States",
+                        "client_initials": "MV"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_srv_faq",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_faq_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-faq",
+                    "settings": {
+                        "title": "Questions about our services",
+                        "subtitle": "Everything you need to know about partnering with our product studio.",
+                        "faqs": [
+                            {
+                                "_id": "f1",
+                                "question": "Can we hire you for just one service (e.g. Flutter or SEO)?",
+                                "answer": "Yes. While many clients partner with us across all four disciplines for complete product delivery, each discipline can be contracted independently.",
+                                "is_open": "yes"
+                            },
+                            {
+                                "_id": "f2",
+                                "question": "How do you handle project handoffs and code ownership?",
+                                "answer": "You own 100% of all intellectual property, design tokens, Figma libraries, and source code from day one. Everything is pushed directly to your organization's GitHub/GitLab repositories.",
+                                "is_open": "no"
+                            },
+                            {
+                                "_id": "f3",
+                                "question": "What is your typical sprint cadence?",
+                                "answer": "We operate in two-week agile sprints with asynchronous video demos every Friday and daily updates via shared Slack or Discord channels.",
+                                "is_open": "no"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_srv_cta",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_srv_cta_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-contact",
+                    "settings": {
+                        "title": "Let's build what's next.",
+                        "subtitle": "Have an upcoming product sprint or redesign? Tell us about your goals and we will respond within 24 hours with an actionable roadmap.",
+                        "email_address": "hello@aanur.com",
+                        "submit_btn_text": "Send Project Inquiry"
+                    }
+                }
+            ]
+        }
+    ]
+}

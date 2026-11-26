@@ -1,0 +1,196 @@
+{
+    "version": "0.4",
+    "title": "Process",
+    "type": "page",
+    "page_settings": {
+        "template": "template-process.php"
+    },
+    "content": [
+        {
+            "id": "c_prc_hero",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_hero_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-hero",
+                    "settings": {
+                        "heading_text": "Predictable delivery. No telephone games.",
+                        "heading_tag": "h1",
+                        "meta_lines": [
+                            {
+                                "_id": "m1",
+                                "meta_text": "Our Method"
+                            },
+                            {
+                                "_id": "m2",
+                                "meta_text": "A disciplined 4-stage sprint delivery framework"
+                            }
+                        ],
+                        "intro_text": "No guesswork. No bloated meetings. A disciplined 4-stage delivery process built around clarity, fast feedback loops, and production-grade execution.",
+                        "link_text": "View engagement models",
+                        "link_url": {
+                            "url": "http://localhost:8885/pricing/"
+                        },
+                        "btn_text": "Book a discovery call",
+                        "btn_url": {
+                            "url": "http://localhost:8885/contact/"
+                        },
+                        "show_video": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_proc",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_proc_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-process-steps",
+                    "settings": {
+                        "title": "The 4-Stage Sprint Lifecycle",
+                        "subtitle": "How we take products from concept to high-velocity production code.",
+                        "steps": [
+                            {
+                                "_id": "s1",
+                                "step_label": "01. Discovery",
+                                "title": "Architecture & Scoping",
+                                "duration": "Week 1",
+                                "description": "We audit your technical constraints, user personas, competitive landscape, and define the core MVP roadmap with exact milestones."
+                            },
+                            {
+                                "_id": "s2",
+                                "step_label": "02. Design",
+                                "title": "Tokens, UX & High-Fi Prototypes",
+                                "duration": "Weeks 2\u20133",
+                                "description": "Figma design tokens, accessible color palettes, responsive layouts, and interactive micro-animations with zero design-to-code ambiguity."
+                            },
+                            {
+                                "_id": "s3",
+                                "step_label": "03. Engineering",
+                                "title": "Clean Code & Continuous Integration",
+                                "duration": "Weeks 4\u20137",
+                                "description": "Flutter cross-platform or WordPress bespoke theme builds. Clean architecture, unit test coverage, and weekly Friday video demos."
+                            },
+                            {
+                                "_id": "s4",
+                                "step_label": "04. Launch",
+                                "title": "SEO, CWV & Handoff",
+                                "duration": "Week 8+",
+                                "description": "Production deployment, Schema.org verification, Core Web Vitals score tuning, and complete code/IP transfer with 30-day warranty."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_why",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_why_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-why-us",
+                    "settings": {
+                        "title": "Why our method beats traditional agencies",
+                        "cards": [
+                            {
+                                "_id": "c1",
+                                "number": "01",
+                                "title": "Daily Visibility",
+                                "description": "Async Slack/Discord updates and weekly video Loom walk-throughs keep you informed without losing hours in pointless status meetings."
+                            },
+                            {
+                                "_id": "c2",
+                                "number": "02",
+                                "title": "Zero Lock-In",
+                                "description": "Standardized Git workflows, thorough README documentation, and native tooling mean any engineering team can pick up where we leave off."
+                            },
+                            {
+                                "_id": "c3",
+                                "number": "03",
+                                "title": "Speed with Quality",
+                                "description": "Pre-built token foundations and battle-tested component patterns allow us to ship in weeks what takes traditional agencies months."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_faq",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_faq_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-faq",
+                    "settings": {
+                        "title": "Process & collaboration FAQs",
+                        "subtitle": "Common questions about communication, sprint cycles, and toolchains.",
+                        "faqs": [
+                            {
+                                "_id": "q1",
+                                "question": "How often will we meet and communicate?",
+                                "answer": "We communicate asynchronously on Slack/Discord daily, with a weekly 30-minute sync to review shipped sprint deliverables and plan the next sprint.",
+                                "is_open": "yes"
+                            },
+                            {
+                                "_id": "q2",
+                                "question": "Can you integrate with our existing team and tools?",
+                                "answer": "Yes. We routinely plug directly into clients' Linear/Jira boards, GitHub/GitLab organizations, and Figma team libraries.",
+                                "is_open": "no"
+                            },
+                            {
+                                "_id": "q3",
+                                "question": "What happens if scope changes during a sprint?",
+                                "answer": "We operate an agile backlog. If new priorities arise, we swap items of equivalent sprint points so your budget and launch deadline remain completely predictable.",
+                                "is_open": "no"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_cta",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_cta_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-contact",
+                    "settings": {
+                        "title": "Plan your product sprint.",
+                        "subtitle": "Ready to build with speed, clarity, and precision? Reach out and we will schedule your discovery call.",
+                        "email_address": "hello@aanur.com",
+                        "submit_btn_text": "Book Discovery Call"
+                    }
+                }
+            ]
+        }
+    ]
+}

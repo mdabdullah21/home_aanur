@@ -1,0 +1,879 @@
+/* --------------------------------------------------------------------------
+ * Aanur Custom Elementor Widgets Stylesheet
+ * Pixel-perfect matches for all sections in index.html
+ * -------------------------------------------------------------------------- */
+
+/* General Widget Utility Classes */
+.aanur-section-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* 1. Hero Widget - Full Screen Viewport Height */
+.aanur-hero-section {
+  min-height: calc(100vh - 84px);
+  min-height: calc(100dvh - 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(36px, 5vh, 72px);
+  padding-bottom: clamp(48px, 6vh, 80px);
+  box-sizing: border-box;
+}
+
+.aanur-hero-sub-grid {
+  margin-top: auto;
+  padding-top: 36px;
+  align-items: end;
+}
+
+@media (max-width: 767px) {
+  .aanur-hero-section {
+    min-height: calc(100svh - 70px);
+    padding-top: 28px;
+    padding-bottom: 40px;
+    justify-content: flex-start;
+    gap: 32px;
+  }
+  .aanur-hero-sub-grid {
+    margin-top: 24px;
+    padding-top: 0;
+  }
+}
+.aanur-hero-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(46px, 7.2vw, 104px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--aanur-cream);
+}
+.aanur-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  font-family: var(--aanur-font-body);
+  font-size: 13px;
+  color: var(--aanur-muted);
+}
+.aanur-hero-sub-grid {
+  margin-top: 48px;
+  align-items: end;
+}
+.aanur-hero-desc {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: #B9BDC7;
+  text-wrap: pretty;
+}
+.aanur-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Video Containers */
+.aanur-video-section {
+  padding-bottom: 32px;
+}
+.aanur-video-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #14171E;
+  width: 100%;
+}
+.aanur-video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.aanur-video-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 12px;
+  color: var(--aanur-cream);
+  background: rgba(11, 13, 18, 0.72);
+  border-radius: 999px;
+  padding: 6px 12px;
+  pointer-events: none;
+}
+
+/* 2. Capability Strip Widget */
+.aanur-capability-section {
+  padding-top: 24px;
+  padding-bottom: 120px;
+}
+.aanur-capability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 0 24px;
+  font-family: var(--aanur-font-body);
+}
+.aanur-capability-item {
+  border-top: 1px solid var(--aanur-hairline);
+  padding-top: 18px;
+}
+.aanur-capability-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aanur-cream);
+}
+.aanur-capability-text {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--aanur-muted);
+}
+
+/* 3. Case Study Grid Widget */
+.aanur-case-study-section {
+  padding-bottom: 140px;
+}
+.aanur-section-header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.aanur-section-heading {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--aanur-cream);
+}
+.aanur-case-study-grid {
+  row-gap: 64px;
+}
+.aanur-case-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.aanur-case-thumb {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+}
+.aanur-case-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.aanur-case-thumb:hover img {
+  transform: scale(1.02);
+}
+.aanur-case-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.aanur-case-titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+.aanur-case-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--aanur-cream);
+}
+.aanur-case-desc {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  color: var(--aanur-muted);
+}
+.aanur-case-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 4. Studio Statement & Stats Widget */
+.aanur-statement-section {
+  background: var(--aanur-cream);
+  color: var(--aanur-text-cream);
+}
+.aanur-statement-wrap {
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+.aanur-statement-label {
+  color: var(--aanur-muted-cream);
+  margin-bottom: 36px;
+}
+.aanur-statement-quote {
+  margin: 0;
+  max-width: 1080px;
+  font-weight: 500;
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  color: var(--aanur-text-cream);
+}
+.aanur-statement-founder-row {
+  margin-top: 96px;
+  border-top: 1px solid var(--aanur-hairline-cream);
+  padding-top: 32px;
+}
+.aanur-founder-badge-col {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.aanur-avatar-initials {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--aanur-bg);
+  color: var(--aanur-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.aanur-founder-info {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--aanur-text-cream);
+}
+.aanur-founder-info strong {
+  font-weight: 600;
+}
+.aanur-founder-info span {
+  color: var(--aanur-muted-cream);
+}
+.aanur-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 24px;
+}
+.aanur-stat-item-num {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--aanur-text-cream);
+}
+.aanur-stat-item-label {
+  margin: 8px 0 0;
+  font-family: var(--aanur-font-body);
+  font-size: 13px;
+  color: var(--aanur-muted-cream);
+}
+
+/* 5. Services List Widget */
+.aanur-services-section {
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+.aanur-services-header-grid {
+  margin-bottom: 40px;
+  align-items: end;
+}
+.aanur-services-subtext {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 16px;
+  color: var(--aanur-muted);
+}
+.aanur-services-list-container {
+  border-top: 1px solid var(--aanur-hairline);
+}
+.aanur-service-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--aanur-hairline);
+  text-decoration: none;
+  color: var(--aanur-cream);
+  transition: color 0.15s ease;
+}
+.aanur-service-num {
+  font-family: var(--aanur-font-body);
+  font-size: 13px;
+  color: var(--aanur-muted);
+}
+.aanur-service-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.aanur-service-title {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #E4E3DE;
+  transition: color 0.15s ease;
+}
+.aanur-service-row:hover .aanur-service-title {
+  color: #FFFFFF;
+}
+.aanur-service-desc {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  color: var(--aanur-muted);
+  max-width: 520px;
+}
+.aanur-service-thumb {
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.aanur-service-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.aanur-service-row:hover .aanur-service-thumb img {
+  transform: scale(1.04);
+}
+
+/* 6. Showreel Widget */
+.aanur-showreel-section {
+  padding-bottom: 140px;
+}
+.aanur-showreel-footer-bar {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.aanur-showreel-pill {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 13px;
+  color: var(--aanur-bg);
+  background: rgba(244, 243, 239, 0.92);
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+.aanur-sound-toggle {
+  font-family: var(--aanur-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aanur-bg);
+  background: var(--aanur-cream);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.aanur-sound-toggle:hover {
+  background: #FFFFFF;
+}
+
+/* 7. Why-Us Grid Widget */
+.aanur-why-section {
+  border-top: 1px solid #1B1E27;
+}
+.aanur-why-wrap {
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+.aanur-why-sticky-title {
+  margin: 0;
+  position: sticky;
+  top: 40px;
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--aanur-cream);
+}
+.aanur-why-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 56px 40px;
+}
+.aanur-why-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--aanur-hairline);
+  padding-top: 22px;
+}
+.aanur-why-num {
+  font-family: var(--aanur-font-body);
+  font-size: 13px;
+  color: var(--aanur-muted);
+}
+.aanur-why-card-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--aanur-cream);
+}
+.aanur-why-card-desc {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  color: var(--aanur-muted);
+  text-wrap: pretty;
+}
+
+/* 8. Process Steps Widget */
+.aanur-process-section {
+  border-top: 1px solid #1B1E27;
+}
+.aanur-process-wrap {
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+.aanur-process-header-grid {
+  margin-bottom: 56px;
+  align-items: end;
+}
+.aanur-process-subtext {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 16px;
+  color: var(--aanur-muted);
+}
+.aanur-process-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 0 24px;
+}
+.aanur-process-step-item {
+  border-top: 1px solid var(--aanur-cream);
+  padding-top: 20px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aanur-process-step-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--aanur-font-body);
+  font-size: 13px;
+  color: var(--aanur-muted);
+}
+.aanur-process-step-title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--aanur-cream);
+}
+.aanur-process-step-desc {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  color: var(--aanur-muted);
+  text-wrap: pretty;
+}
+
+/* 9. Pricing Table Widget */
+.aanur-pricing-section {
+  border-top: 1px solid #1B1E27;
+}
+.aanur-pricing-wrap {
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+.aanur-pricing-header-grid {
+  margin-bottom: 56px;
+  align-items: end;
+}
+.aanur-pricing-subtext {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 16px;
+  color: var(--aanur-muted);
+}
+.aanur-pricing-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.aanur-pricing-card {
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 480px;
+}
+.aanur-pricing-card.is-dark {
+  background: var(--aanur-card-dark);
+  color: var(--aanur-cream);
+}
+.aanur-pricing-card.is-cream {
+  background: var(--aanur-cream);
+  color: var(--aanur-text-cream);
+}
+.aanur-pricing-card-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.aanur-pricing-card-sub {
+  margin: 6px 0 0;
+  font-family: var(--aanur-font-body);
+  font-size: 14px;
+}
+.aanur-pricing-card.is-dark .aanur-pricing-card-sub {
+  color: var(--aanur-muted);
+}
+.aanur-pricing-card.is-cream .aanur-pricing-card-sub {
+  color: var(--aanur-muted-cream);
+}
+.aanur-pricing-card-price {
+  margin: 12px 0 0;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.aanur-pricing-card-period {
+  font-family: var(--aanur-font-body);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.aanur-pricing-card.is-dark .aanur-pricing-card-period {
+  color: var(--aanur-muted);
+}
+.aanur-pricing-card.is-cream .aanur-pricing-card-period {
+  color: var(--aanur-muted-cream);
+}
+.aanur-pricing-features-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+}
+.aanur-pricing-card.is-dark .aanur-pricing-features-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--aanur-hairline);
+}
+.aanur-pricing-card.is-cream .aanur-pricing-features-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--aanur-hairline-cream);
+}
+.aanur-pricing-card-action {
+  margin-top: auto;
+}
+
+/* 10. Testimonials Widget */
+.aanur-testimonials-section {
+  background: var(--aanur-cream);
+  color: var(--aanur-text-cream);
+}
+.aanur-testimonials-wrap {
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+.aanur-testimonials-label {
+  color: var(--aanur-muted-cream);
+  margin-bottom: 36px;
+}
+.aanur-testimonials-main-quote {
+  margin: 0;
+  max-width: 1080px;
+  font-weight: 500;
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  color: var(--aanur-text-cream);
+}
+.aanur-testimonials-main-caption {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--aanur-text-cream);
+}
+.aanur-client-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--aanur-bg);
+  color: var(--aanur-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.aanur-testimonials-grid {
+  margin-top: 96px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 40px;
+  border-top: 1px solid var(--aanur-hairline-cream);
+  padding-top: 40px;
+}
+.aanur-testimonial-short-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: rgba(0, 0, 0, 0.025);
+  border: 1px solid var(--aanur-hairline-cream);
+  padding: 32px;
+  border-radius: 16px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.aanur-testimonial-short-card:hover {
+  transform: translateY(-4px);
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+.aanur-testimonial-short-quote {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--aanur-text-cream);
+}
+.aanur-testimonial-short-caption {
+  font-family: var(--aanur-font-body);
+  font-size: 14px;
+  color: var(--aanur-muted-cream);
+}
+.aanur-testimonial-short-caption strong {
+  color: var(--aanur-text-cream);
+  font-weight: 600;
+}
+
+/* 11. FAQ Widget */
+.aanur-faq-section {
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+.aanur-faq-subtext {
+  margin: 20px 0 0;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  color: var(--aanur-muted);
+}
+.aanur-faq-subtext a {
+  color: var(--aanur-cream);
+  border-bottom: 1px solid var(--aanur-border-link);
+}
+.aanur-faq-accordion {
+  border-top: 1px solid var(--aanur-hairline);
+}
+.aanur-faq-item {
+  border-bottom: 1px solid var(--aanur-hairline);
+  padding: 26px 0;
+}
+.aanur-faq-summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--aanur-cream);
+  list-style: none;
+}
+.aanur-faq-summary::-webkit-details-marker {
+  display: none;
+}
+.aanur-faq-icon {
+  flex: 0 0 auto;
+  font-family: var(--aanur-font-body);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--aanur-muted);
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+.aanur-faq-item[open] .aanur-faq-icon {
+  transform: rotate(45deg);
+}
+.aanur-faq-answer {
+  margin: 14px 0 0;
+  max-width: 640px;
+  font-family: var(--aanur-font-body);
+  font-size: 16px;
+  color: var(--aanur-muted);
+  line-height: 1.6;
+}
+
+/* 12. Contact Form Section Widget */
+.aanur-contact-section {
+  border-top: 1px solid #1B1E27;
+}
+.aanur-contact-wrap {
+  padding-top: 140px;
+  padding-bottom: 120px;
+}
+.aanur-contact-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-right: 24px;
+}
+.aanur-contact-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--aanur-cream);
+}
+.aanur-contact-desc {
+  margin: 0;
+  font-family: var(--aanur-font-body);
+  font-size: 16px;
+  color: #B9BDC7;
+  line-height: 1.6;
+}
+.aanur-contact-email-box {
+  margin-top: 16px;
+  font-family: var(--aanur-font-body);
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aanur-contact-email-box span {
+  color: var(--aanur-muted);
+}
+.aanur-contact-email-box a {
+  font-size: 22px;
+  text-decoration: none;
+  font-family: var(--aanur-font-heading);
+  color: var(--aanur-cream);
+}
+.aanur-contact-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 32px 24px;
+  font-family: var(--aanur-font-body);
+}
+.aanur-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--aanur-muted);
+}
+.aanur-form-field input[type="text"],
+.aanur-form-field input[type="email"],
+.aanur-form-field select,
+.aanur-form-field textarea {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--aanur-border-input);
+  padding: 12px 0;
+  color: var(--aanur-cream);
+  font: inherit;
+  font-size: 17px;
+  border-radius: 0;
+  transition: border-color 0.15s ease;
+}
+.aanur-form-field select {
+  background: var(--aanur-bg);
+  cursor: pointer;
+}
+.aanur-form-field input:focus,
+.aanur-form-field select:focus,
+.aanur-form-field textarea:focus {
+  border-color: var(--aanur-cream);
+  outline: none;
+}
+.aanur-form-fieldset {
+  grid-column: 1 / -1;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.aanur-form-legend {
+  font-size: 13px;
+  color: var(--aanur-muted);
+  padding: 0;
+  margin-bottom: 12px;
+}
+.aanur-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aanur-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--aanur-border-input);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--aanur-cream);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.aanur-checkbox-pill input[type="checkbox"] {
+  accent-color: var(--aanur-gradient-start);
+  margin: 0;
+  cursor: pointer;
+}
+.aanur-checkbox-pill:hover {
+  border-color: var(--aanur-muted);
+}
+.aanur-form-submit-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-start;
+}

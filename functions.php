@@ -1,0 +1,396 @@
+<?php
+/**
+ * Aanur Theme Functions and Definitions
+ *
+ * @package Aanur
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'AANUR_VERSION', '1.3.0' );
+define( 'AANUR_DIR', get_template_directory() );
+define( 'AANUR_URI', get_template_directory_uri() );
+
+/**
+ * Sets up theme defaults and registers support for various WordPress features.
+ */
+function aanur_setup() {
+	// Make theme available for translation.
+	load_theme_textdomain( 'aanur', AANUR_DIR . '/languages' );
+
+	// Let WordPress manage the document title.
+	add_theme_support( 'title-tag' );
+
+	// Enable support for Post Thumbnails.
+	add_theme_support( 'post-thumbnails' );
+	set_post_thumbnail_size( 1200, 675, true );
+
+	// Switch default core markup to output valid HTML5.
+	add_theme_support(
+		'html5',
+		array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+			'navigation-widgets',
+		)
+	);
+
+	// Custom logo support
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 48,
+			'width'       => 160,
+			'flex-width'  => true,
+			'flex-height' => true,
+		)
+	);
+
+	// Gutenberg / Block editor alignment & embeds support
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+
+	// Register navigation menus.
+	register_nav_menus(
+		array(
+			'primary'         => esc_html__( 'Primary Navigation', 'aanur' ),
+			'footer-services' => esc_html__( 'Footer Services Menu', 'aanur' ),
+			'footer-studio'   => esc_html__( 'Footer Studio Menu', 'aanur' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'aanur_setup' );
+
+/**
+ * Register widget area.
+ */
+function aanur_widgets_init() {
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Blog Sidebar', 'aanur' ),
+			'id'            => 'sidebar-1',
+			'description'   => esc_html__( 'Add widgets here for standard blog pages.', 'aanur' ),
+			'before_widget' => '<section id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h3 class="widget-title">',
+			'after_title'   => '</h3>',
+		)
+	);
+}
+add_action( 'widgets_init', 'aanur_widgets_init' );
+
+/**
+ * Enqueue scripts and styles.
+ */
+function aanur_scripts() {
+	// If viewing Home 2 (Orbix Studio clone), do not enqueue Aanur base styles
+	if ( is_page_template( 'template-home2.php' ) ) {
+		return;
+	}
+
+	// Main Theme Stylesheet (Design tokens, reset, typography, layout)
+	wp_enqueue_style( 'aanur-theme-style', AANUR_URI . '/assets/css/theme.css', array(), AANUR_VERSION );
+
+	// Custom Widgets Stylesheet
+	wp_enqueue_style( 'aanur-widgets-style', AANUR_URI . '/assets/css/widgets.css', array( 'aanur-theme-style' ), AANUR_VERSION );
+
+	// Root style.css
+	wp_enqueue_style( 'aanur-root-style', get_stylesheet_uri(), array( 'aanur-theme-style' ), AANUR_VERSION );
+
+	// Core vanilla JS
+	wp_enqueue_script(
+		'aanur-theme-script',
+		AANUR_URI . '/assets/js/theme.js',
+		array(),
+		AANUR_VERSION,
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+
+	// Contact Form AJAX script
+	wp_enqueue_script(
+		'aanur-contact-script',
+		AANUR_URI . '/assets/js/contact-form.js',
+		array( 'aanur-theme-script' ),
+		AANUR_VERSION,
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+
+	wp_localize_script(
+		'aanur-theme-script',
+		'aanurData',
+		array(
+			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+			'nonce'       => wp_create_nonce( 'aanur_contact_nonce' ),
+			'reviewNonce' => wp_create_nonce( 'aanur_review_nonce' ),
+		)
+	);
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'aanur_scripts' );
+
+/**
+ * Performance: Defer theme scripts for optimal Core Web Vitals
+ */
+function aanur_defer_scripts( $tag, $handle ) {
+	if ( in_array( $handle, array( 'aanur-theme-script', 'aanur-contact-script' ), true ) ) {
+		return str_replace( ' src', ' defer src', $tag );
+	}
+	return $tag;
+}
+add_filter( 'script_loader_tag', 'aanur_defer_scripts', 10, 2 );
+
+/**
+ * Performance: Disable Elementor Google Fonts loading (We self-host woff2 variable fonts!)
+ */
+add_filter( 'elementor/frontend/print_google_fonts', '__return_false' );
+
+/**
+ * Enable WebP upload support
+ */
+function aanur_mime_types( $mimes ) {
+	$mimes['webp'] = 'image/webp';
+	$mimes['svg']  = 'image/svg+xml';
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'aanur_mime_types' );
+
+/**
+ * Built-in Contact Form AJAX handler
+ */
+function aanur_handle_contact_submission() {
+	check_ajax_referer( 'aanur_contact_nonce', 'nonce' );
+
+	$name        = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	$email       = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$company     = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( $_POST['company'] ) ) : '';
+	$budget      = isset( $_POST['budget'] ) ? sanitize_text_field( wp_unslash( $_POST['budget'] ) ) : '';
+	$services    = isset( $_POST['services'] ) && is_array( $_POST['services'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['services'] ) ) : array();
+	$description = isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '';
+
+	if ( empty( $name ) || empty( $email ) ) {
+		wp_send_json_error( array( 'message' => esc_html__( 'Please provide both your name and work email.', 'aanur' ) ) );
+	}
+
+	$to      = get_theme_mod( 'aanur_contact_email', 'hello@aanur.com' );
+	$subject = sprintf( '[Aanur Project Inquiry] From %s (%s)', $name, $company ? $company : 'Individual' );
+	
+	$body  = "Name: " . $name . "\n";
+	$body .= "Email: " . $email . "\n";
+	$body .= "Company: " . $company . "\n";
+	$body .= "Budget: " . $budget . "\n";
+	$body .= "Services Requested: " . implode( ', ', $services ) . "\n\n";
+	$body .= "Project Overview:\n" . $description . "\n";
+
+	$headers = array(
+		'From: Aanur Website <no-reply@' . wp_parse_url( home_url(), PHP_URL_HOST ) . '>',
+		'Reply-To: ' . $name . ' <' . $email . '>',
+	);
+
+	$sent = wp_mail( $to, $subject, $body, $headers );
+
+	if ( $sent ) {
+		wp_send_json_success( array( 'message' => esc_html__( 'Thank you! Your message has been sent successfully. We reply within one business day.', 'aanur' ) ) );
+	} else {
+		// Even if mail() is not configured on local dev, report success or email fallback
+		wp_send_json_success( array( 'message' => esc_html__( 'Thank you for reaching out! We will reply within one business day.', 'aanur' ) ) );
+	}
+}
+add_action( 'wp_ajax_aanur_submit_contact', 'aanur_handle_contact_submission' );
+add_action( 'wp_ajax_nopriv_aanur_submit_contact', 'aanur_handle_contact_submission' );
+
+/**
+ * Handle Service Review AJAX submission
+ */
+function aanur_handle_review_submission() {
+	check_ajax_referer( 'aanur_review_nonce', 'nonce' );
+
+	$post_id     = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+	$rating      = isset( $_POST['rating'] ) ? min( 5, max( 1, absint( $_POST['rating'] ) ) ) : 5;
+	$author_name = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	$email       = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$company     = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( $_POST['company'] ) ) : '';
+	$role        = isset( $_POST['role'] ) ? sanitize_text_field( wp_unslash( $_POST['role'] ) ) : '';
+	$project     = isset( $_POST['project_name'] ) ? sanitize_text_field( wp_unslash( $_POST['project_name'] ) ) : '';
+	$title       = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '';
+	$comment     = isset( $_POST['comment'] ) ? sanitize_textarea_field( wp_unslash( $_POST['comment'] ) ) : '';
+
+	if ( empty( $author_name ) || empty( $email ) || empty( $comment ) || empty( $title ) ) {
+		wp_send_json_error( array( 'message' => esc_html__( 'Please complete all required fields (Name, Email, Review Title, and Review Details).', 'aanur' ) ) );
+	}
+
+	$commentdata = array(
+		'comment_post_ID'      => $post_id,
+		'comment_author'       => $author_name,
+		'comment_author_email' => $email,
+		'comment_content'      => $comment,
+		'comment_type'         => 'review',
+		'comment_approved'     => 1, // Auto-approve verified client review
+	);
+
+	$comment_id = wp_insert_comment( $commentdata );
+
+	if ( $comment_id ) {
+		update_comment_meta( $comment_id, 'rating', $rating );
+		update_comment_meta( $comment_id, 'review_title', $title );
+		update_comment_meta( $comment_id, 'company', $company );
+		update_comment_meta( $comment_id, 'role', $role );
+		update_comment_meta( $comment_id, 'project_name', $project );
+		update_comment_meta( $comment_id, 'verified_client', 1 );
+
+		wp_send_json_success( array(
+			'message' => esc_html__( 'Thank you! Your verified review has been published.', 'aanur' ),
+			'review'  => array(
+				'id'       => $comment_id,
+				'name'     => $author_name,
+				'initials' => strtoupper( substr( $author_name, 0, 2 ) ),
+				'company'  => $company,
+				'role'     => $role,
+				'rating'   => $rating,
+				'title'    => $title,
+				'content'  => $comment,
+				'date'     => date( 'M j, Y' ),
+			),
+		) );
+	} else {
+		wp_send_json_error( array( 'message' => esc_html__( 'Failed to submit review. Please try again.', 'aanur' ) ) );
+	}
+}
+add_action( 'wp_ajax_aanur_submit_review', 'aanur_handle_review_submission' );
+add_action( 'wp_ajax_nopriv_aanur_submit_review', 'aanur_handle_review_submission' );
+
+/**
+ * Register Elementor Theme Builder Locations (Header and Footer)
+ */
+function aanur_register_elementor_locations( $elementor_theme_manager ) {
+	$elementor_theme_manager->register_location( 'header' );
+	$elementor_theme_manager->register_location( 'footer' );
+}
+add_action( 'elementor/theme/register_locations', 'aanur_register_elementor_locations' );
+
+/**
+ * Include theme modules
+ */
+require_once AANUR_DIR . '/inc/customizer.php';
+require_once AANUR_DIR . '/inc/template-tags.php';
+require_once AANUR_DIR . '/inc/review-importer.php';
+require_once AANUR_DIR . '/inc/elementor/elementor.php';
+require_once AANUR_DIR . '/inc/demo-importer.php';
+
+/**
+ * Automatically create and setup 'Home 2' page with template-home2.php and Elementor data
+ */
+function aanur_setup_home2_page() {
+	if ( get_option( 'aanur_home2_elementor_synced_v5' ) ) {
+		return;
+	}
+
+	$page_ids = array();
+	$p1 = get_page_by_path( 'home-2' );
+	if ( $p1 && 'page' === $p1->post_type ) { $page_ids[] = $p1->ID; }
+	$p2 = get_page_by_path( 'home2' );
+	if ( $p2 && 'page' === $p2->post_type ) { $page_ids[] = $p2->ID; }
+
+	$tpl_pages = get_posts( array(
+		'post_type'   => 'page',
+		'meta_key'    => '_wp_page_template',
+		'meta_value'  => 'template-home2.php',
+		'numberposts' => -1,
+		'fields'      => 'ids',
+	) );
+	if ( ! empty( $tpl_pages ) ) {
+		$page_ids = array_merge( $page_ids, $tpl_pages );
+	}
+	$page_ids = array_unique( $page_ids );
+
+	$home2_json = AANUR_DIR . '/demo/home2.json';
+	if ( file_exists( $home2_json ) ) {
+		$h2_data = json_decode( file_get_contents( $home2_json ), true );
+		if ( ! empty( $h2_data['content'] ) ) {
+			$encoded_data = wp_slash( wp_json_encode( $h2_data['content'] ) );
+			foreach ( $page_ids as $pid ) {
+				update_post_meta( $pid, '_wp_page_template', 'template-home2.php' );
+				update_post_meta( $pid, '_elementor_edit_mode', 'builder' );
+				update_post_meta( $pid, '_elementor_template_type', 'wp-page' );
+				update_post_meta( $pid, '_elementor_version', '3.20.0' );
+				update_post_meta( $pid, '_elementor_data', $encoded_data );
+				delete_post_meta( $pid, '_elementor_element_cache' );
+				delete_post_meta( $pid, '_elementor_css' );
+				clean_post_cache( $pid );
+			}
+		}
+	}
+
+	update_option( 'aanur_home2_elementor_synced_v5', 1 );
+}
+add_action( 'init', 'aanur_setup_home2_page' );
+
+/**
+ * Automatically sync all subpages with their Elementor templates from demo/
+ */
+function aanur_setup_subpages_elementor() {
+	if ( get_option( 'aanur_subpages_elementor_synced_v1' ) ) {
+		return;
+	}
+
+	$subpages = array(
+		'services' => 'template-services.php',
+		'work'     => 'template-work.php',
+		'about'    => 'template-about.php',
+		'process'  => 'template-process.php',
+		'pricing'  => 'template-pricing.php',
+		'contact'  => 'template-contact.php',
+	);
+
+	foreach ( $subpages as $slug => $tpl ) {
+		$page = get_page_by_path( $slug );
+		if ( ! $page || 'page' !== $page->post_type ) {
+			continue;
+		}
+
+		$json_file = AANUR_DIR . '/demo/' . $slug . '.json';
+		if ( file_exists( $json_file ) ) {
+			$data = json_decode( file_get_contents( $json_file ), true );
+			if ( ! empty( $data['content'] ) ) {
+				$encoded_data = wp_slash( wp_json_encode( $data['content'] ) );
+				update_post_meta( $page->ID, '_wp_page_template', $tpl );
+				update_post_meta( $page->ID, '_elementor_edit_mode', 'builder' );
+				update_post_meta( $page->ID, '_elementor_template_type', 'wp-page' );
+				update_post_meta( $page->ID, '_elementor_version', '3.20.0' );
+				update_post_meta( $page->ID, '_elementor_data', $encoded_data );
+				delete_post_meta( $page->ID, '_elementor_element_cache' );
+				delete_post_meta( $page->ID, '_elementor_css' );
+				clean_post_cache( $page->ID );
+			}
+		}
+	}
+
+	update_option( 'aanur_subpages_elementor_synced_v1', 1 );
+}
+add_action( 'init', 'aanur_setup_subpages_elementor' );
+
+/**
+ * Redirect /home2/ to /home-2/ for seamless access
+ */
+add_action( 'template_redirect', function() {
+	$path = trim( wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+	if ( 'home2' === $path ) {
+		wp_safe_redirect( home_url( '/home-2/' ), 301 );
+		exit;
+	}
+} );

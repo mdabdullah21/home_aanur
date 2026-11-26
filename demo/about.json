@@ -1,0 +1,216 @@
+{
+    "version": "0.4",
+    "title": "About",
+    "type": "page",
+    "page_settings": {
+        "template": "template-about.php"
+    },
+    "content": [
+        {
+            "id": "c_abt_hero",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_abt_hero_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-hero",
+                    "settings": {
+                        "heading_text": "Technology. Built for What\u2019s Next.",
+                        "heading_tag": "h1",
+                        "meta_lines": [
+                            {
+                                "_id": "m1",
+                                "meta_text": "The Studio"
+                            },
+                            {
+                                "_id": "m2",
+                                "meta_text": "Boutique digital product & engineering studio founded in 2020"
+                            }
+                        ],
+                        "intro_text": "Aanur combines research-led UI/UX design, Flutter and WordPress development, and technical SEO under one accountable roof.",
+                        "link_text": "Our process",
+                        "link_url": {
+                            "url": "http://localhost:8885/process/"
+                        },
+                        "btn_text": "Book a discovery call",
+                        "btn_url": {
+                            "url": "http://localhost:8885/contact/"
+                        },
+                        "show_video": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_abt_stat",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_abt_stat_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-statement-stats",
+                    "settings": {
+                        "label_text": "Our Purpose",
+                        "statement_text": "Most growing companies juggle a designer, a dev shop, and an SEO agency, losing momentum and clarity at every handoff. Aanur owns the entire product lifecycle\u2014so what we design is what we ship, and what we ship gets found.",
+                        "founder_initials": "KI",
+                        "founder_name": "Md. Khairul Islam",
+                        "founder_title": "Founder & Product Lead, Aanur",
+                        "stats": [
+                            {
+                                "_id": "st1",
+                                "stat_value": "6+ Yrs",
+                                "stat_label": "Continuous studio operation"
+                            },
+                            {
+                                "_id": "st2",
+                                "stat_value": "50+",
+                                "stat_label": "Digital products shipped globally"
+                            },
+                            {
+                                "_id": "st3",
+                                "stat_value": "98%",
+                                "stat_label": "Client retention & repeat engagements"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_abt_why",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_abt_why_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-why-us",
+                    "settings": {
+                        "title": "Our Core Studio Values",
+                        "cards": [
+                            {
+                                "_id": "v1",
+                                "number": "01",
+                                "title": "Craft Over Volume",
+                                "description": "We intentionally take on a limited number of client engagements at a time to ensure deep focus, architectural rigor, and senior attention."
+                            },
+                            {
+                                "_id": "v2",
+                                "number": "02",
+                                "title": "Engineering Rigor",
+                                "description": "Code quality is non-negotiable. Strict typing, modular architecture, comprehensive documentation, and zero technical debt shortcuts."
+                            },
+                            {
+                                "_id": "v3",
+                                "number": "03",
+                                "title": "Radical Transparency",
+                                "description": "No inflated agency hours or hidden markups. You see git commit logs, Figma variables, and burndown charts in real time."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_abt_caps",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_abt_caps_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-capability-strip",
+                    "settings": {
+                        "items": [
+                            {
+                                "_id": "c1",
+                                "label": "Figma Variables & Auto-Layout"
+                            },
+                            {
+                                "_id": "c2",
+                                "label": "Flutter & Dart Engine"
+                            },
+                            {
+                                "_id": "c3",
+                                "label": "WordPress & Headless Architecture"
+                            },
+                            {
+                                "_id": "c4",
+                                "label": "Next.js 15 & React Server Components"
+                            },
+                            {
+                                "_id": "c5",
+                                "label": "TailwindCSS & Semantic CSS"
+                            },
+                            {
+                                "_id": "c6",
+                                "label": "Google Search Console & Schema.org"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_abt_rev",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_abt_rev_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-testimonials",
+                    "settings": {
+                        "use_remote_api": "yes",
+                        "api_endpoint": "",
+                        "reviews_limit": 6,
+                        "show_stars": "yes",
+                        "label_text": "What Partners Say",
+                        "main_quote": "\"The interactive UI components and design system tokens Aanur crafted allowed our dev team to scale features 3x faster without breaking brand consistency.\"",
+                        "client_name": "David Chen",
+                        "client_role": "Co-Founder, Kinetix AI",
+                        "client_initials": "DC"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_abt_cta",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_abt_cta_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-contact",
+                    "settings": {
+                        "title": "Let's create something exceptional.",
+                        "subtitle": "Ready to partner with a senior product and engineering studio? Reach out today to schedule a discovery conversation.",
+                        "email_address": "hello@aanur.com",
+                        "submit_btn_text": "Start a Conversation"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,588 @@
+{
+  "version": "0.4",
+  "title": "Home",
+  "type": "page",
+  "page_settings": {
+    "template": "page-full-width.php",
+    "page_title": "Home"
+  },
+  "content": [
+    {
+      "id": "c_hero",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_hero",
+          "elType": "widget",
+          "widgetType": "aanur-hero",
+          "settings": {
+            "heading_text": "We design, build and grow digital products.",
+            "heading_tag": "h1",
+            "meta_lines": [
+              {
+                "_id": "meta_1",
+                "meta_text": "Product & engineering studio"
+              },
+              {
+                "_id": "meta_2",
+                "meta_text": "Working with teams in the US, UK, Canada, Australia, NZ, Switzerland & Korea"
+              }
+            ],
+            "intro_text": "UI/UX, Flutter and WordPress engineering, and technical SEO, from one accountable team. For startups and scale-ups that want a long-term technical partner, not a chain of handoffs.",
+            "link_text": "See selected work",
+            "link_url": { "url": "#work" },
+            "btn_text": "Book a discovery call",
+            "btn_url": { "url": "#contact" },
+            "show_video": "yes",
+            "video_url": "",
+            "video_badge": "Fieldnote · Marketing site · Webflow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_capability",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_capability",
+          "elType": "widget",
+          "widgetType": "aanur-capability-strip",
+          "settings": {
+            "items": [
+              {
+                "_id": "cap_1",
+                "title": "Design",
+                "description": "UI/UX · Design systems · Prototyping"
+              },
+              {
+                "_id": "cap_2",
+                "title": "Engineering",
+                "description": "Flutter · WordPress · Webflow · APIs"
+              },
+              {
+                "_id": "cap_3",
+                "title": "Growth",
+                "description": "Technical SEO · Core Web Vitals"
+              },
+              {
+                "_id": "cap_4",
+                "title": "Standards",
+                "description": "WCAG 2.2 AA · LCP under 1.8s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_cases",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_cases",
+          "elType": "widget",
+          "widgetType": "aanur-case-study-grid",
+          "settings": {
+            "section_id": "work",
+            "section_title": "Selected work",
+            "heading_tag": "h2",
+            "all_link_text": "All case studies",
+            "all_link_url": { "url": "#work" },
+            "case_studies": [
+              {
+                "_id": "case_1",
+                "title": "Ledgerly",
+                "subtitle": "Finance dashboard for a fintech startup",
+                "tags": "Product design, Design system",
+                "fallback_image_name": "dash_light.jpg",
+                "col_span": "c7",
+                "card_height": "560px",
+                "bg_color": "#E8E3D9",
+                "link": { "url": "#work" }
+              },
+              {
+                "_id": "case_2",
+                "title": "Pulse",
+                "subtitle": "Fitness coaching app for iOS and Android",
+                "tags": "Flutter, UI/UX",
+                "fallback_image_name": "mobile.jpg",
+                "col_span": "c5",
+                "card_height": "560px",
+                "bg_color": "#DCE4EE",
+                "link": { "url": "#work" }
+              },
+              {
+                "_id": "case_3",
+                "title": "Orbit",
+                "subtitle": "Product analytics platform",
+                "tags": "UI/UX, Web app",
+                "fallback_image_name": "dash_dark.jpg",
+                "col_span": "c5",
+                "card_height": "460px",
+                "bg_color": "#0E2A23",
+                "link": { "url": "#work" }
+              },
+              {
+                "_id": "case_4",
+                "title": "Fieldnote",
+                "subtitle": "Marketing site and CMS for a research tool",
+                "tags": "Webflow, SEO",
+                "fallback_image_name": "web.jpg",
+                "col_span": "c7",
+                "card_height": "460px",
+                "bg_color": "#1B1D22",
+                "link": { "url": "#work" }
+              },
+              {
+                "_id": "case_5",
+                "title": "Search growth programme",
+                "subtitle": "Technical SEO and Core Web Vitals across 3 markets",
+                "tags": "Technical SEO, Content architecture",
+                "fallback_image_name": "seo.jpg",
+                "col_span": "c12",
+                "card_height": "520px",
+                "bg_color": "#E6E9EF",
+                "link": { "url": "#work" }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_statement",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_statement",
+          "elType": "widget",
+          "widgetType": "aanur-statement-stats",
+          "settings": {
+            "section_id": "about",
+            "label_text": "The studio",
+            "statement_text": "Most growing companies juggle a designer, a dev shop and an SEO agency, and lose time at every handoff. Aanur owns the whole product, so what we design is what we ship, and what we ship gets found.",
+            "founder_initials": "KI",
+            "founder_name": "Md. Khairul Islam",
+            "founder_title": "Founder & Product Lead",
+            "stats": [
+              {
+                "_id": "stat_1",
+                "stat_value": "[Year]",
+                "stat_label": "Founded"
+              },
+              {
+                "_id": "stat_2",
+                "stat_value": "[00+]",
+                "stat_label": "Products shipped"
+              },
+              {
+                "_id": "stat_3",
+                "stat_value": "3",
+                "stat_label": "Disciplines, one team"
+              },
+              {
+                "_id": "stat_4",
+                "stat_value": "7",
+                "stat_label": "Markets served"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_services",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_services",
+          "elType": "widget",
+          "widgetType": "aanur-services-list",
+          "settings": {
+            "section_id": "services",
+            "section_title": "What we do",
+            "heading_tag": "h2",
+            "section_subtitle": "Take one discipline or all three. Every project ships accessible, fast and search-ready.",
+            "services": [
+              {
+                "_id": "srv_1",
+                "number": "01",
+                "title": "Product & UI/UX design",
+                "description": "Research-led design and Figma design systems that make complex software feel simple.",
+                "tags": "User research, Wireframes, Design systems, Prototypes",
+                "fallback_image_name": "ds.jpg",
+                "link": { "url": "#contact" }
+              },
+              {
+                "_id": "srv_2",
+                "number": "02",
+                "title": "Websites on WordPress & Webflow",
+                "description": "Fast, editable marketing sites and custom WordPress themes, built to convert.",
+                "tags": "Custom themes, Webflow CMS, Headless, Migrations",
+                "fallback_image_name": "web.jpg",
+                "link": { "url": "#contact" }
+              },
+              {
+                "_id": "srv_3",
+                "number": "03",
+                "title": "Flutter apps & plugins",
+                "description": "Native-quality iOS and Android apps from one codebase, plus custom WordPress plugins and integrations.",
+                "tags": "Flutter, Plugin development, REST & GraphQL",
+                "fallback_image_name": "code.jpg",
+                "link": { "url": "#contact" }
+              },
+              {
+                "_id": "srv_4",
+                "number": "04",
+                "title": "Technical SEO & performance",
+                "description": "Search-first architecture, schema and Core Web Vitals work that turns traffic into revenue.",
+                "tags": "Audits, Schema, Core Web Vitals, International SEO",
+                "fallback_image_name": "seo.jpg",
+                "link": { "url": "#contact" }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_showreel",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_showreel",
+          "elType": "widget",
+          "widgetType": "aanur-showreel",
+          "settings": {
+            "video_url": "",
+            "badge_text": "Showreel · [0:00]",
+            "sound_btn_text": "Watch with sound",
+            "mute_btn_text": "Mute sound"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_why",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_why",
+          "elType": "widget",
+          "widgetType": "aanur-why-us",
+          "settings": {
+            "title": "Why teams choose us",
+            "heading_tag": "h2",
+            "cards": [
+              {
+                "_id": "why_1",
+                "number": "01",
+                "title": "One accountable team",
+                "description": "Design, engineering and SEO under one roof. No handoffs between agencies, no finger-pointing."
+              },
+              {
+                "_id": "why_2",
+                "number": "02",
+                "title": "Built to be found",
+                "description": "Every build ships with clean markup, schema and Core Web Vitals targets, so growth starts on launch day."
+              },
+              {
+                "_id": "why_3",
+                "number": "03",
+                "title": "Senior attention",
+                "description": "You work directly with the product lead and the people building your product, every week."
+              },
+              {
+                "_id": "why_4",
+                "number": "04",
+                "title": "Made to scale",
+                "description": "Maintainable code and design systems your own team can extend long after launch."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_process",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_process",
+          "elType": "widget",
+          "widgetType": "aanur-process-steps",
+          "settings": {
+            "section_id": "process",
+            "title": "How we work",
+            "heading_tag": "h2",
+            "subtitle": "Weekly demos, a shared roadmap and one product lead you talk to directly.",
+            "steps": [
+              {
+                "_id": "step_1",
+                "step_label": "Step 1",
+                "duration": "1–2 weeks",
+                "title": "Discover",
+                "description": "Workshops, research and a technical audit. You get a scoped roadmap with clear success metrics."
+              },
+              {
+                "_id": "step_2",
+                "step_label": "Step 2",
+                "duration": "2–4 weeks",
+                "title": "Design",
+                "description": "Wireframes, a design system and clickable prototypes, tested before development starts."
+              },
+              {
+                "_id": "step_3",
+                "step_label": "Step 3",
+                "duration": "Sprints",
+                "title": "Build",
+                "description": "Flutter, WordPress or Webflow builds with weekly demos, QA and performance checks."
+              },
+              {
+                "_id": "step_4",
+                "step_label": "Step 4",
+                "duration": "Ongoing",
+                "title": "Grow",
+                "description": "Technical SEO, analytics and iteration, with a monthly report tied to revenue."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_pricing",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_pricing",
+          "elType": "widget",
+          "widgetType": "aanur-pricing-table",
+          "settings": {
+            "section_id": "pricing",
+            "title": "Engagement models",
+            "heading_tag": "h2",
+            "subtitle": "Fixed scope for projects, a monthly retainer for ongoing work. Prices in USD.",
+            "plans": [
+              {
+                "_id": "plan_1",
+                "title": "Sprint",
+                "subtitle": "A focused 2–4 week engagement.",
+                "price": "[$0,000]",
+                "period": "per project",
+                "features": "UX or technical SEO audit\nPrioritised action plan\nOne round of revisions",
+                "btn_text": "Book a sprint",
+                "btn_url": { "url": "#contact" },
+                "is_highlighted": ""
+              },
+              {
+                "_id": "plan_2",
+                "title": "Product build",
+                "subtitle": "End-to-end design and engineering.",
+                "price": "[$0,000]",
+                "period": "per project",
+                "features": "UI/UX and design system\nFlutter, WordPress or Webflow\nSEO-ready launch\n30 days of support",
+                "btn_text": "Start a project",
+                "btn_url": { "url": "#contact" },
+                "is_highlighted": "yes"
+              },
+              {
+                "_id": "plan_3",
+                "title": "Retainer",
+                "subtitle": "An embedded team for ongoing work.",
+                "price": "[$0,000]",
+                "period": "per month",
+                "features": "Monthly roadmap and sprints\nContinuous SEO and performance\nPriority support",
+                "btn_text": "Talk to us",
+                "btn_url": { "url": "#contact" },
+                "is_highlighted": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_testimonials",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_testimonials",
+          "elType": "widget",
+          "widgetType": "aanur-testimonials",
+          "settings": {
+            "label_text": "Clients on working with us",
+            "main_quote": "\"[Client quote: what Aanur delivered and the measurable result, for example a faster launch, higher conversions or first-page rankings.]\"",
+            "client_initials": "[AB]",
+            "client_name": "[Client name]",
+            "client_role": "[Role, Company · Country]",
+            "secondary_quotes": [
+              {
+                "_id": "quote_1",
+                "quote": "\"[Short client quote about design quality and communication.]\"",
+                "name": "[Client name]",
+                "role": "[Role, Company]"
+              },
+              {
+                "_id": "quote_2",
+                "quote": "\"[Short client quote about speed, performance or SEO results.]\"",
+                "name": "[Client name]",
+                "role": "[Role, Company]"
+              },
+              {
+                "_id": "quote_3",
+                "quote": "\"[Short client quote about long-term partnership.]\"",
+                "name": "[Client name]",
+                "role": "[Role, Company]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_faq",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_faq",
+          "elType": "widget",
+          "widgetType": "aanur-faq",
+          "settings": {
+            "section_id": "faq",
+            "title": "Questions",
+            "heading_tag": "h2",
+            "subtitle": "Something else?",
+            "contact_link_text": "Ask us",
+            "contact_link_url": { "url": "#contact" },
+            "faqs": [
+              {
+                "_id": "faq_1",
+                "question": "Do you work with clients outside Bangladesh?",
+                "answer": "Yes. Most of our clients are in the USA, UK, Canada, Australia, New Zealand, Switzerland and South Korea, and we keep scheduled overlap hours for each time zone.",
+                "is_open": "yes"
+              },
+              {
+                "_id": "faq_2",
+                "question": "Can you handle design, development and SEO together?",
+                "answer": "Yes. That is the point of Aanur: one team owns the product end to end, so nothing is lost between agencies.",
+                "is_open": ""
+              },
+              {
+                "_id": "faq_3",
+                "question": "WordPress, Webflow or a custom build?",
+                "answer": "It depends on who edits the site, your integrations and how you plan to scale. We recommend a platform during discovery, before any build starts.",
+                "is_open": ""
+              },
+              {
+                "_id": "faq_4",
+                "question": "Why Flutter for mobile apps?",
+                "answer": "One codebase ships to iOS and Android with native performance, which cuts build time and long-term maintenance cost.",
+                "is_open": ""
+              },
+              {
+                "_id": "faq_5",
+                "question": "How long does a project take?",
+                "answer": "[0–0] weeks for a website and [0–0] weeks for an MVP app. You get a fixed timeline after discovery.",
+                "is_open": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_contact",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full"
+      },
+      "elements": [
+        {
+          "id": "w_contact",
+          "elType": "widget",
+          "widgetType": "aanur-contact",
+          "settings": {
+            "section_id": "contact",
+            "title": "Let's build what's next.",
+            "heading_tag": "h2",
+            "subtitle": "Tell us about your product. We reply within one business day with next steps and a call slot in your time zone.",
+            "email_label": "Email",
+            "email_address": "[hello@aanur.com]",
+            "form_mode": "builtin",
+            "budget_options": "[Range 1]\n[Range 2]\n[Range 3]",
+            "services_list": [
+              {
+                "_id": "svc_1",
+                "service_name": "UI/UX design"
+              },
+              {
+                "_id": "svc_2",
+                "service_name": "Website"
+              },
+              {
+                "_id": "svc_3",
+                "service_name": "Flutter app"
+              },
+              {
+                "_id": "svc_4",
+                "service_name": "WordPress plugin"
+              },
+              {
+                "_id": "svc_5",
+                "service_name": "Technical SEO"
+              }
+            ],
+            "submit_btn_text": "Send enquiry"
+          }
+        }
+      ]
+    }
+  ]
+}

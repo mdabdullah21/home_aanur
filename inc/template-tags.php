@@ -1,0 +1,691 @@
+<?php
+/**
+ * Aanur Template Tags & Helpers
+ *
+ * @package Aanur
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Render Brand Logo (Custom Logo or Monogram SVG + Text)
+ */
+function aanur_site_logo() {
+	if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) {
+		the_custom_logo();
+	} else {
+		?>
+		<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink: 0">
+			<defs>
+				<linearGradient id="ag" x1="0" y1="1" x2="1" y2="0">
+					<stop offset="0" stop-color="#635BFF"></stop>
+					<stop offset="1" stop-color="#22D3EE"></stop>
+				</linearGradient>
+			</defs>
+			<path d="M4 28 L16 4 L28 28" fill="none" stroke="url(#ag)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+			<path d="M10 20 L22 20" stroke="url(#ag)" stroke-width="3.6" stroke-linecap="round"></path>
+		</svg>
+		<span class="aanur-brand-title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+		<?php
+	}
+}
+
+/**
+ * Fallback primary navigation links
+ */
+function aanur_default_nav_links() {
+	?>
+	<ul class="aanur-nav-links navlinks">
+		<li><a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Insights', 'aanur' ); ?></a></li>
+	</ul>
+	<?php
+}
+
+/**
+ * Fallback mobile navigation links
+ */
+function aanur_default_mobile_nav_links() {
+	?>
+	<ul class="aanur-mobile-nav">
+		<li><a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Insights', 'aanur' ); ?></a></li>
+	</ul>
+	<?php
+}
+
+/**
+ * Accessible Breadcrumb navigation
+ */
+function aanur_breadcrumbs() {
+	if ( is_front_page() ) {
+		return;
+	}
+
+	// 1. If Rank Math breadcrumbs are active, output Rank Math native breadcrumb
+	if ( function_exists( 'rank_math_the_breadcrumbs' ) ) {
+		rank_math_the_breadcrumbs();
+		return;
+	}
+
+	// 2. If Yoast breadcrumbs are active, output Yoast native breadcrumb
+	if ( function_exists( 'yoast_breadcrumb' ) ) {
+		yoast_breadcrumb( '<nav aria-label="' . esc_attr__( 'Breadcrumbs', 'aanur' ) . '" class="aanur-breadcrumbs">', '</nav>' );
+		return;
+	}
+
+	echo '<nav aria-label="' . esc_attr__( 'Breadcrumbs', 'aanur' ) . '" class="aanur-breadcrumbs">';
+	echo '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'aanur' ) . '</a>';
+	echo '<span class="aanur-breadcrumbs-sep">/</span>';
+
+	if ( is_single() ) {
+		$category = get_the_category();
+		if ( ! empty( $category ) ) {
+			echo '<a href="' . esc_url( get_category_link( $category[0]->term_id ) ) . '">' . esc_html( $category[0]->name ) . '</a>';
+			echo '<span class="aanur-breadcrumbs-sep">/</span>';
+		}
+		echo '<span>' . esc_html( get_the_title() ) . '</span>';
+	} elseif ( is_page() ) {
+		global $post;
+		if ( $post && $post->post_parent ) {
+			$ancestors = get_post_ancestors( $post->ID );
+			$ancestors = array_reverse( $ancestors );
+			foreach ( $ancestors as $ancestor ) {
+				echo '<a href="' . esc_url( get_permalink( $ancestor ) ) . '">' . esc_html( get_the_title( $ancestor ) ) . '</a>';
+				echo '<span class="aanur-breadcrumbs-sep">/</span>';
+			}
+		}
+		echo '<span>' . esc_html( get_the_title() ) . '</span>';
+	} elseif ( is_home() ) {
+		echo '<span>' . esc_html__( 'Insights & Articles', 'aanur' ) . '</span>';
+	} elseif ( is_archive() ) {
+		the_archive_title( '<span>', '</span>' );
+	} elseif ( is_search() ) {
+		echo '<span>' . sprintf( esc_html__( 'Search: %s', 'aanur' ), get_search_query() ) . '</span>';
+	} elseif ( is_404() ) {
+		echo '<span>' . esc_html__( '404 Not Found', 'aanur' ) . '</span>';
+	}
+
+	echo '</nav>';
+}
+
+/**
+ * Estimated Reading Time Helper
+ */
+function aanur_reading_time( $post_id = 0 ) {
+	if ( ! $post_id ) {
+		$post_id = get_the_ID();
+	}
+	$content    = get_post_field( 'post_content', $post_id );
+	$word_count = str_word_count( wp_strip_all_tags( $content ) );
+	$minutes    = max( 1, (int) ceil( $word_count / 200 ) );
+	/* translators: %d: estimated minutes */
+	return sprintf( esc_html__( '%d min read', 'aanur' ), $minutes );
+}
+
+/**
+ * JSON-LD Structured Data Output
+ * Emits Organization, WebSite, and ProfessionalService schema.
+ * Skips if Rank Math or Yoast SEO are already managing schema.
+ */
+function aanur_render_jsonld() {
+	// Check if Rank Math or Yoast are active
+	if ( defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || class_exists( 'RankMath' ) || class_exists( 'WPSEO_Options' ) ) {
+		return;
+	}
+
+	$home_url   = home_url( '/' );
+	$site_name  = get_bloginfo( 'name' );
+	$site_desc  = get_bloginfo( 'description' );
+	$custom_logo_id = get_theme_mod( 'custom_logo' );
+	$logo_url   = $custom_logo_id ? wp_get_attachment_image_url( $custom_logo_id, 'full' ) : $home_url . 'wp-content/themes/aanur/assets/images/dash_light.jpg';
+
+	$same_as = array();
+	$socials = array( 'linkedin', 'clutch', 'dribbble', 'github' );
+	foreach ( $socials as $soc ) {
+		$url = get_theme_mod( 'aanur_social_' . $soc );
+		if ( ! empty( $url ) ) {
+			$same_as[] = esc_url( $url );
+		}
+	}
+
+	$schema = array(
+		'@context' => 'https://schema.org',
+		'@graph'   => array(
+			// Organization
+			array(
+				'@type'         => 'Organization',
+				'@id'           => $home_url . '#organization',
+				'name'          => 'Aanur',
+				'alternateName' => array( 'AanurSoft', 'Aanur Studio' ),
+				'url'           => $home_url,
+				'logo'          => array(
+					'@type'      => 'ImageObject',
+					'@id'        => $home_url . '#logo',
+					'inLanguage' => get_bloginfo( 'language' ),
+					'url'        => $logo_url,
+					'caption'    => 'Aanur Studio',
+				),
+				'founder'       => array(
+					'@type' => 'Person',
+					'name'  => 'Md. Khairul Islam',
+					'jobTitle' => 'Founder & Product Lead',
+				),
+				'sameAs'        => $same_as,
+			),
+			// WebSite
+			array(
+				'@type'  => 'WebSite',
+				'@id'    => $home_url . '#website',
+				'url'    => $home_url,
+				'name'   => $site_name,
+				'description' => $site_desc,
+				'publisher' => array(
+					'@id' => $home_url . '#organization',
+				),
+				'inLanguage' => get_bloginfo( 'language' ),
+			),
+			// ProfessionalService
+			array(
+				'@type'        => 'ProfessionalService',
+				'@id'          => $home_url . '#service',
+				'name'         => 'Aanur Digital Product & Engineering Studio',
+				'url'          => $home_url,
+				'image'        => $logo_url,
+				'priceRange'   => '$$$',
+				'address'      => array(
+					'@type'          => 'PostalAddress',
+					'addressCountry' => 'BD',
+				),
+				'areaServed'   => array( 'US', 'GB', 'CA', 'AU', 'NZ', 'CH', 'KR' ),
+				'description'  => 'Product & UI/UX design, Flutter apps, WordPress engineering, and technical SEO for startups and scale-ups.',
+			),
+		),
+	);
+
+	echo "\n<!-- Aanur Theme Structured Data (JSON-LD) -->\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . "</script>\n";
+}
+
+/**
+ * Service Configuration Registry
+ */
+function aanur_get_service_config( $slug = '' ) {
+	$services = array(
+		'ui-ux-design' => array(
+			'title'       => 'Product & UI/UX Design',
+			'hero_badge'  => 'Core Service &middot; Discovery &amp; UI/UX',
+			'meta_title'  => 'Product & UI/UX Design Services | Aanur Studio',
+			'meta_desc'   => 'Research-led UI/UX design, Figma design systems, and clickable interactive prototypes for startups and scale-ups. WCAG 2.2 AA compliant.',
+			'lead'        => 'We design intuitive, data-dense digital products and tokenized Figma libraries that bridge user needs and engineering realities.',
+			'description' => 'Great software begins with rigorous research, tactile hierarchy, and seamless user flows. We eliminate friction from complex SaaS, mobile, and web products, delivering production-ready design systems that engineering teams love building.',
+			'deliverables' => array(
+				'User journey mapping & information architecture',
+				'Tokenized Figma component library with variables',
+				'High-fidelity interactive clickable prototypes',
+				'WCAG 2.2 AA accessibility audit & color contrast testing',
+				'Design-to-code technical handoff specifications',
+				'Comprehensive design QA during engineering sprints',
+			),
+			'process' => array(
+				array( 'step' => '01', 'title' => 'Discovery & User Research', 'desc' => 'Stakeholder workshops, competitor heuristic benchmarking, and user persona validation.' ),
+				array( 'step' => '02', 'title' => 'Information Architecture', 'desc' => 'Wireframing key interaction flows, navigation hierarchies, and data tables.' ),
+				array( 'step' => '03', 'title' => 'Design System & Tokens', 'desc' => 'Atomic component library with Figma variables for light/dark themes and density modes.' ),
+				array( 'step' => '04', 'title' => 'Prototype & User Testing', 'desc' => 'Clickable micro-interactions tested with target users before committing engineering resources.' ),
+			),
+			'tools' => array( 'Figma', 'FigJam', 'Principle', 'Contrast WCAG', 'Maze', 'Lottie' ),
+			'case_studies' => array(
+				array( 'title' => 'Ledgerly', 'tag' => 'Fintech Treasury', 'desc' => 'Designed complete financial operating system, driving +340% MAU in 90 days.', 'img' => 'dash_light.jpg', 'url' => '/work/ledgerly/' ),
+				array( 'title' => 'Orbit Analytics', 'tag' => 'SaaS Data Viz', 'desc' => 'High-density cohort retention dashboards rendering in sub-100ms.', 'img' => 'dash_dark.jpg', 'url' => '/work/orbit/' ),
+			),
+			'faqs' => array(
+				array( 'q' => 'What deliverables do you provide in Figma?', 'a' => 'You receive a complete, organized Figma file with atomic components, typography and color variables, responsive Auto Layout frames, interactive prototype states, and developer handoff notes.' ),
+				array( 'q' => 'How long does a product design sprint take?', 'a' => 'A focused UI/UX sprint typically spans 2 to 4 weeks. End-to-end design for an MVP product takes 4 to 8 weeks depending on scope.' ),
+				array( 'q' => 'Do your designs adhere to accessibility standards?', 'a' => 'Yes. Every interface is checked against WCAG 2.2 AA criteria for color contrast, minimum tap target sizing, focus ring indicators, and screen reader semantic tagging.' ),
+				array( 'q' => 'How do you coordinate with our development team?', 'a' => 'We provide documented design tokens, CSS variable exports, and participate directly in sprint planning to review staging builds and maintain 100% design fidelity.' ),
+			),
+			'curated_reviews' => array(
+				array(
+					'name'     => 'Alex Vance',
+					'initials' => 'AV',
+					'role'     => 'VP of Product',
+					'company'  => 'Ledgerly Inc. (USA)',
+					'project'  => 'Fintech Treasury Dashboard',
+					'rating'   => 5,
+					'title'    => 'Exceptional design execution and speed',
+					'date'     => 'March 14, 2026',
+					'content'  => 'Aanur delivered our design system in 12 weeks. Our engineering team praised how cleanly the Figma tokens mapped to React. Our active user retention increased by 340% post-launch.',
+				),
+				array(
+					'name'     => 'Elena Rostova',
+					'initials' => 'ER',
+					'role'     => 'Head of Design',
+					'company'  => 'Orbit Metrics (UK)',
+					'project'  => 'Analytics Web Application',
+					'rating'   => 5,
+					'title'    => 'Turned complex data into an effortless interface',
+					'date'     => 'January 28, 2026',
+					'content'  => 'Displaying thousands of cohort data points without overwhelming non-technical users was our biggest challenge. Aanur solved it with clean hierarchy and accessible visual indicators.',
+				),
+				array(
+					'name'     => 'Marcus Chen',
+					'initials' => 'MC',
+					'role'     => 'Co-Founder & CEO',
+					'company'  => 'Synthetix Labs (Korea)',
+					'project'  => 'AI Workbench Interface',
+					'rating'   => 5,
+					'title'    => 'Deep technical understanding and rapid turnaround',
+					'date'     => 'February 9, 2026',
+					'content'  => 'Working directly with senior product designers who understand developer ergonomics cut our discovery cycle in half. Highly recommended for complex technical software.',
+				),
+			),
+		),
+		'web-development' => array(
+			'title'       => 'Websites on WordPress & Webflow',
+			'hero_badge'  => 'Core Service &middot; High-Performance Web',
+			'meta_title'  => 'Custom WordPress & Webflow Development | Aanur Studio',
+			'meta_desc'   => 'Fast, bespoke WordPress themes and Webflow CMS sites engineered with zero page-builder bloat and sub-1.8s LCP guaranteed.',
+			'lead'        => 'Marketing websites engineered for speed, search rankings, and effortless non-technical content management.',
+			'description' => 'We build fast, secure, maintainable web experiences using bespoke WordPress themes and Webflow CMS. Zero third-party page builder bloat, semantic HTML5, native block patterns, and sub-1.8 second LCP on real-world mobile devices.',
+			'deliverables' => array(
+				'Custom WordPress classic & block theme engineering',
+				'Tailored Webflow CMS setups with smooth interactions',
+				'Sub-1.8s Largest Contentful Paint (LCP) performance',
+				'Headless WordPress integrations with Next.js & REST API',
+				'Risk-free platform migrations with 301 SEO mapping',
+				'Full WCAG 2.2 AA accessibility and cross-browser testing',
+			),
+			'process' => array(
+				array( 'step' => '01', 'title' => 'Technical Architecture', 'desc' => 'Choosing between custom WordPress, Webflow, or Headless based on content editors and scale.' ),
+				array( 'step' => '02', 'title' => 'Semantic Slicing & Tokens', 'desc' => 'Translating Figma design tokens into clean, modular CSS and semantic HTML5.' ),
+				array( 'step' => '03', 'title' => 'CMS Customization', 'desc' => 'Configuring intuitive custom fields and block patterns so content editing is straightforward.' ),
+				array( 'step' => '04', 'title' => 'Core Web Vitals QA & Cutover', 'desc' => 'Lighthouse audits, zero layout shift verification, and zero-downtime DNS deployment.' ),
+			),
+			'tools' => array( 'WordPress', 'Webflow', 'PHP 8.4', 'Next.js', 'Tailwind', 'Lighthouse' ),
+			'case_studies' => array(
+				array( 'title' => 'Fieldnote Studio', 'tag' => 'Marketing CMS', 'desc' => '98 Lighthouse score on mobile with custom Webflow interactions and CMS.', 'img' => 'web.jpg', 'url' => '/work/fieldnote/' ),
+				array( 'title' => 'Search Growth Retainer', 'tag' => 'SEO Architecture', 'desc' => 'Rebuilt WordPress core architecture, cutting average LCP to 1.2s.', 'img' => 'seo.jpg', 'url' => '/work/search-growth/' ),
+			),
+			'faqs' => array(
+				array( 'q' => 'Do you use Elementor or pre-made themes?', 'a' => 'We build custom, bespoke WordPress themes engineered from scratch with clean PHP and native block support. This guarantees zero bloat and lightning-fast loading speeds.' ),
+				array( 'q' => 'Can our marketing team edit text and images easily?', 'a' => 'Yes. We configure intuitive Gutenberg block patterns and custom fields so anyone on your marketing team can publish new landing pages without writing code.' ),
+				array( 'q' => 'How do you guarantee Core Web Vitals?', 'a' => 'We self-host WOFF2 variable fonts, defer non-critical scripts, enforce strict aspect ratios to eliminate layout shifts (CLS = 0), and implement server-side page caching.' ),
+				array( 'q' => 'Can you migrate our existing site without losing SEO rankings?', 'a' => 'Yes. We extract and audit all existing URLs, map 1:1 301 redirects, replicate structured JSON-LD schema, and verify indexation in Google Search Console post-launch.' ),
+			),
+			'curated_reviews' => array(
+				array(
+					'name'     => 'Julian Meyer',
+					'initials' => 'JM',
+					'role'     => 'CTO',
+					'company'  => 'Fieldnote Research (Switzerland)',
+					'project'  => 'Webflow CMS & Marketing Hub',
+					'rating'   => 5,
+					'title'    => 'Achieved 98 on mobile Lighthouse score',
+					'date'     => 'February 18, 2026',
+					'content'  => 'Aanur engineered our marketing site with unbelievable speed. The page transitions are instantaneous, and our editorial team can publish articles in minutes without technical assistance.',
+				),
+				array(
+					'name'     => 'David Sterling',
+					'initials' => 'DS',
+					'role'     => 'Director of Marketing',
+					'company'  => 'B2B Cloud (Canada)',
+					'project'  => 'Custom WordPress Platform',
+					'rating'   => 5,
+					'title'    => 'Migrated 300+ pages with zero organic traffic loss',
+					'date'     => 'January 12, 2026',
+					'content'  => 'Their technical precision during our website migration was stellar. 301 redirects were flawless, and our Core Web Vitals passed all Google Search Console assessments on day one.',
+				),
+				array(
+					'name'     => 'Sophia Laurent',
+					'initials' => 'SL',
+					'role'     => 'Co-Founder',
+					'company'  => 'Vesper Studio (France)',
+					'project'  => 'Editorial eCommerce Experience',
+					'rating'   => 5,
+					'title'    => 'Craftsmanship without page builder bloat',
+					'date'     => 'December 20, 2025',
+					'content'  => 'Most agencies install 40 plugins that slow everything down. Aanur wrote clean, bespoke PHP and modular CSS. The speed improvement directly increased our checkout conversions.',
+				),
+			),
+		),
+		'flutter-apps' => array(
+			'title'       => 'Flutter Apps & Mobile Engineering',
+			'hero_badge'  => 'Core Service &middot; Cross-Platform Mobile',
+			'meta_title'  => 'Flutter Mobile App Development Services | Aanur Studio',
+			'meta_desc'   => 'Native-quality iOS and Android mobile apps engineered from a single performant Flutter codebase. 60fps animations and offline-first data sync.',
+			'lead'        => 'High-performance mobile applications that ship to iOS and Android from one unified, maintainable codebase.',
+			'description' => 'Flutter allows startups to ship native-grade mobile apps on iOS, Android, and Desktop with zero compromise on user experience. We engineer 60fps animations, offline-first SQLite architectures, and robust API integrations.',
+			'deliverables' => array(
+				'Unified Flutter codebase for iOS and Android',
+				'60fps & 120fps silky animations with Impeller engine',
+				'Offline-first caching with SQLite, Hive & background sync',
+				'Custom WordPress REST & GraphQL API bridges',
+				'Push notifications, deep linking & biometric auth',
+				'App Store & Google Play submission and CI/CD setup',
+			),
+			'process' => array(
+				array( 'step' => '01', 'title' => 'Architecture & Schema', 'desc' => 'Designing state management (Bloc/Riverpod), offline caching layers, and API endpoints.' ),
+				array( 'step' => '02', 'title' => 'Widget Hierarchy', 'desc' => 'Building modular Flutter widget trees with strict token adherence to the Figma design system.' ),
+				array( 'step' => '03', 'title' => 'API & State Integration', 'desc' => 'Wiring REST/GraphQL endpoints, handling offline queues, and implementing push notifications.' ),
+				array( 'step' => '04', 'title' => 'Device QA & Store Launch', 'desc' => 'Testing across physical iOS and Android devices, resolving edge cases, and publishing to stores.' ),
+			),
+			'tools' => array( 'Flutter 3.x', 'Dart', 'Firebase', 'SQLite', 'Bloc', 'Codemagic' ),
+			'case_studies' => array(
+				array( 'title' => 'Pulse Mobile', 'tag' => 'Fitness Coaching', 'desc' => '4.9 ★ App Store rating with 99.8% crash-free sessions across iOS and Android.', 'img' => 'mobile.jpg', 'url' => '/work/pulse/' ),
+				array( 'title' => 'Synthetix AI Copilot', 'tag' => 'Mobile Tooling', 'desc' => 'Cross-platform developer tooling with real-time streaming API client.', 'img' => 'code.jpg', 'url' => '/work/synthetix/' ),
+			),
+			'faqs' => array(
+				array( 'q' => 'Why choose Flutter over native Swift and Kotlin?', 'a' => 'Flutter cuts initial development and ongoing maintenance costs by approximately 40% while sharing 100% of business logic across iOS and Android with genuine 60fps native performance.' ),
+				array( 'q' => 'Can Flutter apps work offline?', 'a' => 'Yes. We architect all our apps with offline-first local database caching (using SQLite or Hive), so users can continue working seamlessly without an internet connection.' ),
+				array( 'q' => 'Can Flutter connect to our WordPress backend?', 'a' => 'Absolutely. We regularly engineer custom REST API endpoints in WordPress to power mobile app feeds, authentication, and push notifications.' ),
+				array( 'q' => 'Do you manage App Store and Google Play submissions?', 'a' => 'Yes. We handle developer provisioning profiles, release signing, screenshots, compliance review guidelines, and staging TestFlight deployments.' ),
+			),
+			'curated_reviews' => array(
+				array(
+					'name'     => 'Liam O\'Connor',
+					'initials' => 'LO',
+					'role'     => 'Founder & CEO',
+					'company'  => 'Pulse Fitness (Australia)',
+					'project'  => 'Cross-Platform Coaching App',
+					'rating'   => 5,
+					'title'    => '4.9 stars on the App Store from week two',
+					'date'     => 'March 2, 2026',
+					'content'  => 'Building with Flutter allowed us to launch simultaneously on iPhone and Android. The offline workout logging and real-time biometric charts feel completely native.',
+				),
+				array(
+					'name'     => 'Dr. Aris Thorne',
+					'initials' => 'AT',
+					'role'     => 'Co-Founder',
+					'company'  => 'MedLog Health (USA)',
+					'project'  => 'Healthcare Telemetry App',
+					'rating'   => 5,
+					'title'    => 'Flawless Bluetooth sync and local database caching',
+					'date'     => 'January 20, 2026',
+					'content'  => 'Aanur delivered clean, documented Dart code that easily passed our HIPAA and clinical security compliance audits. Their weekly video walkthroughs kept us in sync.',
+				),
+				array(
+					'name'     => 'Hannah Schmidt',
+					'initials' => 'HS',
+					'role'     => 'Head of Product',
+					'company'  => 'Kairo Delivery (Germany)',
+					'project'  => 'Driver & Logistics App',
+					'rating'   => 5,
+					'title'    => 'Zero stutter and rock-solid crash-free rate',
+					'date'     => 'November 15, 2025',
+					'content'  => '99.8% crash-free sessions across over 10,000 active delivery drivers. The architecture handles real-time GPS streaming without draining device batteries.',
+				),
+			),
+		),
+		'technical-seo' => array(
+			'title'       => 'Technical SEO & Core Web Vitals',
+			'hero_badge'  => 'Core Service &middot; Search &amp; Performance',
+			'meta_title'  => 'Technical SEO & Core Web Vitals Services | Aanur Studio',
+			'meta_desc'   => 'Search-first site architecture, schema graphs, and Core Web Vitals remediation that turns organic search into recurring pipeline and revenue.',
+			'lead'        => 'Engineering-led organic search optimization that lifts rankings, eliminates crawl waste, and converts visitors.',
+			'description' => 'SEO is not an afterthought of keywords; it is an engineering discipline of crawl efficiency, DOM rendering, JSON-LD schema graphs, and Core Web Vitals performance that gives search engines confidence in your platform.',
+			'deliverables' => array(
+				'Exhaustive technical crawlability & indexing diagnostic audit',
+				'Core Web Vitals remediation (LCP < 1.8s, INP < 150ms, CLS = 0)',
+				'Custom Schema.org JSON-LD graphs (Service, FAQ, Review, Organization)',
+				'Multi-regional hreflang & international SEO targeting',
+				'JavaScript hydration & DOM depth optimization',
+				'Monthly search revenue telemetry & organic attribution report',
+			),
+			'process' => array(
+				array( 'step' => '01', 'title' => 'Deep Crawl Diagnostic', 'desc' => 'Simulating Googlebot crawls using Screaming Frog to identify redirect loops and index bloat.' ),
+				array( 'step' => '02', 'title' => 'Schema & Architecture', 'desc' => 'Implementing rich JSON-LD schema entities so Google extracts star ratings and FAQ snippets.' ),
+				array( 'step' => '03', 'title' => 'Core Web Vitals Fixes', 'desc' => 'Remediating Interaction to Next Paint (INP) and Largest Contentful Paint (LCP) bottlenecks.' ),
+				array( 'step' => '04', 'title' => 'Search Console Telemetry', 'desc' => 'Monitoring live field data and organic keyword positions across key target markets.' ),
+			),
+			'tools' => array( 'Google Search Console', 'Screaming Frog', 'Lighthouse', 'PageSpeed Insights', 'Schema.org' ),
+			'case_studies' => array(
+				array( 'title' => 'Search Growth Programme', 'tag' => 'Enterprise SEO', 'desc' => '+140% organic visits across 3 international markets in 4 months.', 'img' => 'seo.jpg', 'url' => '/work/search-growth/' ),
+				array( 'title' => 'Fieldnote CMS', 'tag' => 'Editorial SEO', 'desc' => 'Automated schema generator for 500+ research case studies.', 'img' => 'web.jpg', 'url' => '/work/fieldnote/' ),
+			),
+			'faqs' => array(
+				array( 'q' => 'How does technical SEO differ from content marketing?', 'a' => 'Technical SEO ensures that search engines can discover, crawl, render, and index your content efficiently without hitting speed, script, or architecture bottlenecks.' ),
+				array( 'q' => 'What are Core Web Vitals and why do they affect rankings?', 'a' => 'Core Web Vitals (LCP, INP, CLS) are Google’s official page experience metrics. Sites that pass all three metrics receive ranking preference and experience higher conversion rates.' ),
+				array( 'q' => 'Do you provide structured schema markup for star ratings?', 'a' => 'Yes. We implement Schema.org Service, AggregateRating, and Review JSON-LD data so star ratings and review counts can appear directly on Google search result snippets.' ),
+				array( 'q' => 'How soon do technical SEO changes reflect in Google?', 'a' => 'Crawl and indexing improvements typically reflect within 2 to 4 weeks after sitemap re-submission, while full organic rank gains mature over 60 to 90 days.' ),
+			),
+			'curated_reviews' => array(
+				array(
+					'name'     => 'Sarah Jenkins',
+					'initials' => 'SJ',
+					'role'     => 'VP of Growth',
+					'company'  => 'ScaleIQ (USA)',
+					'project'  => 'Technical SEO Overhaul',
+					'rating'   => 5,
+					'title'    => '+140% organic search traffic in four months',
+					'date'     => 'February 24, 2026',
+					'content'  => 'Aanur resolved our JavaScript hydration issues and implemented structured schema graphs. We began outranking legacy competitors for high-intent keywords.',
+				),
+				array(
+					'name'     => 'Oliver Bennett',
+					'initials' => 'OB',
+					'role'     => 'Head of Marketing',
+					'company'  => 'FinEdge Solutions (UK)',
+					'project'  => 'Core Web Vitals Remediation',
+					'rating'   => 5,
+					'title'    => 'Passed all Core Web Vitals assessments',
+					'date'     => 'January 18, 2026',
+					'content'  => 'Our mobile URLs failed LCP and INP metrics on Google Search Console. Aanur audited our code, eliminated render-blocking assets, and got us 100% passing status.',
+				),
+				array(
+					'name'     => 'Kevin Park',
+					'initials' => 'KP',
+					'role'     => 'Director of Organic Search',
+					'company'  => 'TechVenture Asia (Korea)',
+					'project'  => 'International hreflang & Indexing',
+					'rating'   => 5,
+					'title'    => 'Impeccable multi-region technical architecture',
+					'date'     => 'December 10, 2025',
+					'content'  => 'Managing search indexation across English, Japanese, and Korean portals was a nightmare before Aanur restructured our hreflang tags and sitemap feeds. Exceptional work.',
+				),
+			),
+		),
+	);
+
+	if ( ! empty( $slug ) && isset( $services[ $slug ] ) ) {
+		return $services[ $slug ];
+	}
+
+	return $services;
+}
+
+/**
+ * Get Service Reviews combining WP Comments and Curated Reviews
+ */
+function aanur_get_service_reviews( $post_id = 0, $slug = '' ) {
+	$config = aanur_get_service_config( $slug );
+	$reviews = isset( $config['curated_reviews'] ) ? $config['curated_reviews'] : array();
+
+	// Fetch database reviews (comments with comment_type = 'review')
+	if ( $post_id ) {
+		$db_comments = get_comments( array(
+			'post_id' => $post_id,
+			'status'  => 'approve',
+			'type'    => 'review',
+		) );
+
+		if ( ! empty( $db_comments ) ) {
+			foreach ( $db_comments as $c ) {
+				$r_rating  = get_comment_meta( $c->comment_ID, 'rating', true );
+				$r_title   = get_comment_meta( $c->comment_ID, 'review_title', true );
+				$r_company = get_comment_meta( $c->comment_ID, 'company', true );
+				$r_role    = get_comment_meta( $c->comment_ID, 'role', true );
+				$r_proj    = get_comment_meta( $c->comment_ID, 'project_name', true );
+
+				$reviews[] = array(
+					'name'     => $c->comment_author,
+					'initials' => strtoupper( substr( $c->comment_author, 0, 2 ) ),
+					'role'     => $r_role ? $r_role : 'Client',
+					'company'  => $r_company ? $r_company : '',
+					'project'  => $r_proj ? $r_proj : '',
+					'rating'   => $r_rating ? (int) $r_rating : 5,
+					'title'    => $r_title ? $r_title : 'Verified Client Review',
+					'date'     => get_comment_date( 'M j, Y', $c->comment_ID ),
+					'content'  => $c->comment_content,
+				);
+			}
+		}
+	}
+
+	$total = count( $reviews );
+	if ( $total === 0 ) {
+		return array(
+			'average'   => 5.0,
+			'total'     => 0,
+			'breakdown' => array( 5 => 100, 4 => 0, 3 => 0, 2 => 0, 1 => 0 ),
+			'reviews'   => array(),
+		);
+	}
+
+	$sum = 0;
+	$stars_count = array( 5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0 );
+	foreach ( $reviews as $r ) {
+		$rate = (int) $r['rating'];
+		$sum += $rate;
+		if ( isset( $stars_count[ $rate ] ) ) {
+			$stars_count[ $rate ]++;
+		}
+	}
+
+	$avg = round( $sum / $total, 1 );
+
+	$breakdown = array();
+	foreach ( $stars_count as $star => $count ) {
+		$breakdown[ $star ] = round( ( $count / $total ) * 100 );
+	}
+
+	return array(
+		'average'   => number_format( $avg, 1 ),
+		'total'     => $total,
+		'breakdown' => $breakdown,
+		'reviews'   => $reviews,
+	);
+}
+
+/**
+ * Output SEO JSON-LD for Single Service with AggregateRating and Reviews
+ */
+function aanur_render_service_jsonld( $service, $reviews_data, $service_url ) {
+	$home_url = home_url( '/' );
+
+	$review_schema_items = array();
+	foreach ( array_slice( $reviews_data['reviews'], 0, 5 ) as $rev ) {
+		$review_schema_items[] = array(
+			'@type'         => 'Review',
+			'author'        => array(
+				'@type' => 'Person',
+				'name'  => $rev['name'],
+			),
+			'reviewRating'  => array(
+				'@type'       => 'Rating',
+				'ratingValue' => (string) $rev['rating'],
+				'bestRating'  => '5',
+				'worstRating' => '1',
+			),
+			'name'          => $rev['title'],
+			'reviewBody'    => $rev['content'],
+		);
+	}
+
+	$faq_schema_items = array();
+	if ( ! empty( $service['faqs'] ) ) {
+		foreach ( $service['faqs'] as $faq ) {
+			$faq_schema_items[] = array(
+				'@type'          => 'Question',
+				'name'           => $faq['q'],
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => $faq['a'],
+				),
+			);
+		}
+	}
+
+	// Check if an SEO plugin (Rank Math, Yoast, AIOSEO) is active
+	$has_seo_plugin = defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath' ) || defined( 'WPSEO_VERSION' ) || class_exists( 'WPSEO_Options' ) || function_exists( 'aioseo' );
+
+	$graph_items = array(
+		// 1. Service Schema with AggregateRating and Reviews (Safe to output, not duplicated by Rank Math)
+		array(
+			'@type'           => 'Service',
+			'@id'             => $service_url . '#service',
+			'name'            => $service['title'],
+			'serviceType'     => $service['title'],
+			'url'             => $service_url,
+			'description'     => $service['meta_desc'],
+			'provider'        => array(
+				'@type' => 'Organization',
+				'name'  => 'Aanur Studio',
+				'url'   => $home_url,
+			),
+			'areaServed'      => array( 'US', 'GB', 'CA', 'AU', 'NZ', 'CH', 'KR' ),
+			'aggregateRating' => array(
+				'@type'       => 'AggregateRating',
+				'ratingValue' => (string) $reviews_data['average'],
+				'reviewCount' => (string) $reviews_data['total'],
+				'bestRating'  => '5',
+				'worstRating' => '1',
+			),
+			'review'          => $review_schema_items,
+		),
+	);
+
+	// 2. BreadcrumbList (Only output if NO SEO plugin is managing breadcrumb schema)
+	if ( ! $has_seo_plugin && apply_filters( 'aanur_enable_breadcrumb_schema', true ) ) {
+		$graph_items[] = array(
+			'@type'           => 'BreadcrumbList',
+			'@id'             => $service_url . '#breadcrumb',
+			'itemListElement' => array(
+				array(
+					'@type'    => 'ListItem',
+					'position' => 1,
+					'name'     => 'Home',
+					'item'     => $home_url,
+				),
+				array(
+					'@type'    => 'ListItem',
+					'position' => 2,
+					'name'     => 'Services',
+					'item'     => home_url( '/services/' ),
+				),
+				array(
+					'@type'    => 'ListItem',
+					'position' => 3,
+					'name'     => $service['title'],
+					'item'     => $service_url,
+				),
+			),
+		);
+	}
+
+	// 3. FAQPage Schema (Only output if NO SEO plugin is active to avoid duplicate FAQ schema)
+	if ( ! $has_seo_plugin && ! empty( $faq_schema_items ) && apply_filters( 'aanur_enable_faq_schema', true ) ) {
+		$graph_items[] = array(
+			'@type'      => 'FAQPage',
+			'@id'        => $service_url . '#faq',
+			'mainEntity' => $faq_schema_items,
+		);
+	}
+
+	$schema = array(
+		'@context' => 'https://schema.org',
+		'@graph'   => $graph_items,
+	);
+
+	echo "\n<!-- Aanur Service SEO & Review Schema (JSON-LD) -->\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . "</script>\n";
+}

@@ -1,0 +1,207 @@
+{
+    "version": "0.4",
+    "title": "Pricing",
+    "type": "page",
+    "page_settings": {
+        "template": "template-pricing.php"
+    },
+    "content": [
+        {
+            "id": "c_prc_hero",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_hero_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-hero",
+                    "settings": {
+                        "heading_text": "Transparent investment. Zero hidden fees.",
+                        "heading_tag": "h1",
+                        "meta_lines": [
+                            {
+                                "_id": "m1",
+                                "meta_text": "Engagement Models"
+                            },
+                            {
+                                "_id": "m2",
+                                "meta_text": "Predictable pricing for sprints, builds, and dedicated retainers"
+                            }
+                        ],
+                        "intro_text": "Fixed-scope pricing for defined project builds, and predictable monthly retainers for scaling teams. Rates in USD with clear milestone delivery.",
+                        "link_text": "Read our process",
+                        "link_url": {
+                            "url": "http://localhost:8885/process/"
+                        },
+                        "btn_text": "Request a proposal",
+                        "btn_url": {
+                            "url": "http://localhost:8885/contact/"
+                        },
+                        "show_video": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_table",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_table_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-pricing-table",
+                    "settings": {
+                        "title": "Transparent Engagement Models",
+                        "subtitle": "Select a model that fits your product stage and velocity requirements.",
+                        "plans": [
+                            {
+                                "_id": "p1",
+                                "title": "Sprint Engagement",
+                                "subtitle": "Focused 2\u20134 week build for MVPs, UX redesigns, or Core Web Vitals optimization.",
+                                "price": "$4,500 \u2013 $7,500",
+                                "period": "per fixed sprint",
+                                "features": "Complete Figma design system tokens\nClickable high-fidelity interactive prototype\nClean production code or technical SEO audit\nFull IP ownership and Git repository transfer\n30 days post-launch support & bug warranty",
+                                "btn_text": "Book Sprint",
+                                "btn_url": {
+                                    "url": "http://localhost:8885/contact/"
+                                },
+                                "is_highlighted": "no"
+                            },
+                            {
+                                "_id": "p2",
+                                "title": "Dedicated Product Team",
+                                "subtitle": "Full-stack designer and senior engineers embedded into your daily roadmap.",
+                                "price": "$8,500 \u2013 $14,000",
+                                "period": "per month (cancel anytime)",
+                                "features": "Dedicated senior UI/UX designer & engineer\nContinuous feature development & code review\nDirect Slack/Discord access & daily standups\nBi-weekly sprint releases & demo walk-throughs\nPriority roadmap turnaround & zero overhead",
+                                "btn_text": "Start Retainer",
+                                "btn_url": {
+                                    "url": "http://localhost:8885/contact/"
+                                },
+                                "is_highlighted": "yes"
+                            },
+                            {
+                                "_id": "p3",
+                                "title": "Enterprise Custom",
+                                "subtitle": "Multi-platform apps, large-scale design systems, or global infrastructure.",
+                                "price": "$18,000+",
+                                "period": "custom milestone schedule",
+                                "features": "Multi-platform Flutter iOS/Android & Web\nEnterprise headless WordPress / Next.js\nComprehensive WCAG 2.2 AA compliance\nGlobal technical SEO and Schema architecture\nCustom SLA and dedicated technical director",
+                                "btn_text": "Contact Us",
+                                "btn_url": {
+                                    "url": "http://localhost:8885/contact/"
+                                },
+                                "is_highlighted": "no"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_why",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_why_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-why-us",
+                    "settings": {
+                        "title": "What is included in every engagement",
+                        "cards": [
+                            {
+                                "_id": "inc1",
+                                "number": "01",
+                                "title": "100% IP Ownership",
+                                "description": "You own all design files, tokens, assets, and source code from the day they are created. No licensing tricks or vendor lock-in."
+                            },
+                            {
+                                "_id": "inc2",
+                                "number": "02",
+                                "title": "30-Day Bug Warranty",
+                                "description": "We stand behind our work. If any bug or regression is discovered within 30 days of launch, we patch it immediately at zero cost."
+                            },
+                            {
+                                "_id": "inc3",
+                                "number": "03",
+                                "title": "No Junior Swaps",
+                                "description": "The senior leads you interview during discovery are the exact professionals doing the architecture, design, and code."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_faq",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_faq_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-faq",
+                    "settings": {
+                        "title": "Pricing & Contract FAQs",
+                        "subtitle": "Straightforward answers to financial and agreement questions.",
+                        "faqs": [
+                            {
+                                "_id": "f1",
+                                "question": "How are milestone payments structured?",
+                                "answer": "For fixed-scope sprints: 50% upfront deposit and 50% upon final delivery and acceptance. For monthly retainers: billed at the beginning of each 30-day cycle with no long-term lock-in.",
+                                "is_open": "yes"
+                            },
+                            {
+                                "_id": "f2",
+                                "question": "What payment methods and currencies do you support?",
+                                "answer": "We accept international bank wire transfers (ACH, SEPA, SWIFT), Wise, Stripe, and credit cards in USD, EUR, and GBP.",
+                                "is_open": "no"
+                            },
+                            {
+                                "_id": "f3",
+                                "question": "Do you sign Non-Disclosure Agreements (NDAs)?",
+                                "answer": "Yes. We sign mutual NDAs before reviewing sensitive business data, proprietary wireframes, or confidential codebases.",
+                                "is_open": "no"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_prc_cta",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_prc_cta_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-contact",
+                    "settings": {
+                        "title": "Request a tailored proposal.",
+                        "subtitle": "Share your timeline and product goals. We will reply within 24 hours with an exact breakdown and sprint proposal.",
+                        "email_address": "hello@aanur.com",
+                        "submit_btn_text": "Request Proposal"
+                    }
+                }
+            ]
+        }
+    ]
+}

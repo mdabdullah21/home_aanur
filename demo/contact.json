@@ -1,0 +1,142 @@
+{
+    "version": "0.4",
+    "title": "Contact",
+    "type": "page",
+    "page_settings": {
+        "template": "template-contact.php"
+    },
+    "content": [
+        {
+            "id": "c_cnt_hero",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_cnt_hero_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-hero",
+                    "settings": {
+                        "heading_text": "Let\u2019s build what\u2019s next.",
+                        "heading_tag": "h1",
+                        "meta_lines": [
+                            {
+                                "_id": "m1",
+                                "meta_text": "Start a Conversation"
+                            },
+                            {
+                                "_id": "m2",
+                                "meta_text": "We respond within 24 hours with an actionable roadmap"
+                            }
+                        ],
+                        "intro_text": "Have a product idea, an existing app needing a redesign, or want to scale your technical SEO? Share your goals and let's explore how we can help.",
+                        "link_text": "Email hello@aanur.com",
+                        "link_url": {
+                            "url": "mailto:hello@aanur.com"
+                        },
+                        "btn_text": "Explore services",
+                        "btn_url": {
+                            "url": "http://localhost:8885/services/"
+                        },
+                        "show_video": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_cnt_form",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_cnt_form_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-contact",
+                    "settings": {
+                        "title": "Project Inquiry",
+                        "subtitle": "Fill out the form below or email us directly at hello@aanur.com. We reply within one business day.",
+                        "email_address": "hello@aanur.com",
+                        "submit_btn_text": "Send Project Inquiry"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_cnt_stats",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_cnt_stats_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-statement-stats",
+                    "settings": {
+                        "label_text": "Our Commitments",
+                        "statement_text": "Every inquiry is reviewed personally by a product lead\u2014not a commissioned sales rep. You get real feasibility estimates, honest architectural feedback, and clear pricing.",
+                        "founder_initials": "KI",
+                        "founder_name": "Md. Khairul Islam",
+                        "founder_title": "Founder & Product Lead",
+                        "stats": [
+                            {
+                                "_id": "cs1",
+                                "stat_value": "< 24h",
+                                "stat_label": "Guaranteed response time"
+                            },
+                            {
+                                "_id": "cs2",
+                                "stat_value": "100%",
+                                "stat_label": "Direct lead conversation"
+                            },
+                            {
+                                "_id": "cs3",
+                                "stat_value": "NDA",
+                                "stat_label": "Executed on request"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "c_cnt_faq",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "full"
+            },
+            "elements": [
+                {
+                    "id": "w_cnt_faq_0",
+                    "elType": "widget",
+                    "widgetType": "aanur-faq",
+                    "settings": {
+                        "title": "Before you reach out",
+                        "subtitle": "Helpful information for preparing your project brief.",
+                        "faqs": [
+                            {
+                                "_id": "cf1",
+                                "question": "What details are most helpful to include?",
+                                "answer": "A brief overview of your product, your target users, any existing wireframes or live URLs, your target launch date, and your approximate budget tier.",
+                                "is_open": "yes"
+                            },
+                            {
+                                "_id": "cf2",
+                                "question": "What happens after I submit this form?",
+                                "answer": "We review your requirements, conduct a preliminary feasibility check, and reply with an invitation to book a 30-minute discovery call and a sample scoping agenda.",
+                                "is_open": "no"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

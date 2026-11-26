@@ -1,0 +1,12 @@
+# .gitignore for Aanur WordPress Theme
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+node_modules/
+vendor/
