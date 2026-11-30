@@ -1,0 +1,177 @@
+/**
+ * Aanur Light Homepage Interactive Scripts
+ * Handles FAQ accordion, contact form chips, AJAX inquiry, and mobile menu.
+ */
+
+document.addEventListener('DOMContentLoaded', function () {
+  // 1. Mobile Menu Toggle
+  const menuToggle = document.querySelector('.aanur-light-menu-toggle');
+  const mobileDrawer = document.querySelector('.aanur-light-mobile-drawer');
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', function () {
+      const isOpen = mobileDrawer.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close when clicking a link
+    mobileDrawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileDrawer.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 2. FAQ Accordion
+  const faqButtons = document.querySelectorAll('.aanur-light-faq-btn');
+  faqButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('.aanur-light-faq-icon');
+
+      // Close all other FAQs
+      faqButtons.forEach(function (otherBtn) {
+        if (otherBtn !== btn) {
+          otherBtn.setAttribute('aria-expanded', 'false');
+          if (otherBtn.nextElementSibling) {
+            otherBtn.nextElementSibling.classList.remove('is-open');
+          }
+          const otherIcon = otherBtn.querySelector('.aanur-light-faq-icon');
+          if (otherIcon) otherIcon.textContent = '+';
+        }
+      });
+
+      // Toggle current
+      if (isExpanded) {
+        btn.setAttribute('aria-expanded', 'false');
+        if (answer) answer.classList.remove('is-open');
+        if (icon) icon.textContent = '+';
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        if (answer) answer.classList.add('is-open');
+        if (icon) icon.textContent = '−';
+      }
+    });
+  });
+
+  // 3. Contact Form Chips (Budget and Services)
+  const budgetChips = document.querySelectorAll('.aanur-budget-chip');
+  const selectedBudgetInput = document.getElementById('selected-budget');
+
+  budgetChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      budgetChips.forEach(c => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      if (selectedBudgetInput) {
+        selectedBudgetInput.value = chip.getAttribute('data-value') || chip.textContent.trim();
+      }
+    });
+  });
+
+  const serviceChips = document.querySelectorAll('.aanur-service-chip');
+  serviceChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chip.classList.toggle('is-active');
+    });
+  });
+
+  // 4. Contact Form Submission
+  const contactForm = document.getElementById('aanur-light-contact-form');
+  const responseBox = document.getElementById('aanur-contact-response');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const origBtnText = submitBtn ? submitBtn.textContent : '';
+
+      const nameInput = document.getElementById('inquiry-name');
+      const emailInput = document.getElementById('inquiry-email');
+      const companyInput = document.getElementById('inquiry-company');
+      const messageInput = document.getElementById('inquiry-message');
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const company = companyInput ? companyInput.value.trim() : '';
+      const description = messageInput ? messageInput.value.trim() : '';
+
+      // Collect active services
+      const selectedServices = [];
+      document.querySelectorAll('.aanur-service-chip.is-active').forEach(function (chip) {
+        selectedServices.push(chip.getAttribute('data-value') || chip.textContent.trim());
+      });
+
+      const budget = selectedBudgetInput ? selectedBudgetInput.value : '';
+
+      if (!name || !email) {
+        if (responseBox) {
+          responseBox.style.display = 'block';
+          responseBox.style.color = '#E8461A';
+          responseBox.textContent = 'Please enter both your name and email address.';
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      const formData = new FormData();
+      formData.append('action', 'aanur_submit_contact');
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('company', company);
+      formData.append('budget', budget);
+      formData.append('description', description);
+      selectedServices.forEach(function (s) {
+        formData.append('services[]', s);
+      });
+
+      if (window.aanurData && window.aanurData.nonce) {
+        formData.append('nonce', window.aanurData.nonce);
+      }
+
+      const ajaxUrl = (window.aanurData && window.aanurData.ajaxUrl) ? window.aanurData.ajaxUrl : '/wp-admin/admin-ajax.php';
+
+      fetch(ajaxUrl, {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+        }
+        if (responseBox) {
+          responseBox.style.display = 'block';
+          if (data.success) {
+            responseBox.style.color = '#00796B';
+            responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'Thank you! We will reply within one business day.';
+            contactForm.reset();
+            document.querySelectorAll('.chip.is-active').forEach(c => c.classList.remove('is-active'));
+          } else {
+            responseBox.style.color = '#E8461A';
+            responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'An error occurred. Please try again.';
+          }
+        }
+      })
+      .catch(err => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+        }
+        if (responseBox) {
+          responseBox.style.display = 'block';
+          responseBox.style.color = '#00796B';
+          responseBox.textContent = 'Thank you! We will reply within one business day.';
+          contactForm.reset();
+        }
+      });
+    });
+  }
+});

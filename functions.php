@@ -141,6 +141,21 @@ function aanur_scripts() {
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
+
+	// Light Homepage Styles and Scripts
+	if ( is_front_page() || is_home() ) {
+		wp_enqueue_style( 'aanur-light-home', AANUR_URI . '/assets/css/light-home.css', array( 'aanur-theme-style' ), AANUR_VERSION );
+		wp_enqueue_script(
+			'aanur-light-home-script',
+			AANUR_URI . '/assets/js/light-home.js',
+			array( 'aanur-theme-script' ),
+			AANUR_VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'aanur_scripts' );
 
@@ -148,7 +163,7 @@ add_action( 'wp_enqueue_scripts', 'aanur_scripts' );
  * Performance: Defer theme scripts for optimal Core Web Vitals
  */
 function aanur_defer_scripts( $tag, $handle ) {
-	if ( in_array( $handle, array( 'aanur-theme-script', 'aanur-contact-script' ), true ) ) {
+	if ( in_array( $handle, array( 'aanur-theme-script', 'aanur-contact-script', 'aanur-light-home-script' ), true ) ) {
 		return str_replace( ' src', ' defer src', $tag );
 	}
 	return $tag;
