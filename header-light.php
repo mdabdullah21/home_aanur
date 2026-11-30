@@ -25,7 +25,7 @@
 
 	<!-- Top Header Navigation -->
 	<header class="wrap aanur-light-header">
-		<a href="#top" style="display: flex; align-items: center; gap: 10px;" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> home">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" style="display: flex; align-items: center; gap: 10px;" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> home">
 			<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
 				<path d="M4 28 L16 4 L28 28" fill="none" stroke="#E8461A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
 				<path d="M10 20 L22 20" stroke="#E8461A" stroke-width="4" stroke-linecap="round"></path>
@@ -34,16 +34,16 @@
 		</a>
 
 		<nav class="aanur-light-nav" aria-label="<?php esc_attr_e( 'Main', 'aanur' ); ?>">
-			<a href="#work"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
-			<a href="#services"><?php esc_html_e( 'Services', 'aanur' ); ?></a>
-			<a href="#process"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
-			<a href="#pricing"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
-			<a href="#studio"><?php esc_html_e( 'Studio', 'aanur' ); ?></a>
-			<a href="#reviews"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/#reviews' ) ); ?>"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
 		</nav>
 
 		<div style="display: flex; align-items: center; gap: 12px;">
-			<a href="#contact" class="aanur-light-cta-btn">
+			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-light-cta-btn">
 				<?php echo esc_html( get_theme_mod( 'aanur_header_cta_text', __( 'Start a project', 'aanur' ) ) ); ?>
 			</a>
 
@@ -56,12 +56,12 @@
 
 		<!-- Mobile Navigation Drawer -->
 		<div class="aanur-light-mobile-drawer" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Mobile Navigation', 'aanur' ); ?>">
-			<a href="#work"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
-			<a href="#services"><?php esc_html_e( 'Services', 'aanur' ); ?></a>
-			<a href="#process"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
-			<a href="#pricing"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
-			<a href="#studio"><?php esc_html_e( 'Studio', 'aanur' ); ?></a>
-			<a href="#reviews"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
-			<a href="#contact" style="color: #E8461A; font-weight: 700;"><?php esc_html_e( 'Start a project →', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/#reviews' ) ); ?>"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="color: #E8461A; font-weight: 700;"><?php esc_html_e( 'Start a project →', 'aanur' ); ?></a>
 		</div>
 	</header>

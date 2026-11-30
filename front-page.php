@@ -33,10 +33,10 @@ get_header( 'light' );
 				<?php esc_html_e( 'UI/UX, Flutter and WordPress engineering, and technical SEO, from one accountable team. For startups and scale-ups that want a long-term technical partner, not a chain of handoffs.', 'aanur' ); ?>
 			</p>
 			<div style="display: flex; gap: 12px; flex-wrap: wrap;">
-				<a href="#work" style="border: 1px solid #D3D1CA; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 999px; color: #0B0D12; background: transparent; display: inline-block;">
+				<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="border: 1px solid #D3D1CA; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 999px; color: #0B0D12; background: transparent; display: inline-block;">
 					<?php esc_html_e( 'See selected work', 'aanur' ); ?>
 				</a>
-				<a href="#contact" style="background: #E8461A; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 999px; display: inline-block;">
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="background: #E8461A; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 999px; display: inline-block;">
 					<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
 				</a>
 			</div>
@@ -61,9 +61,9 @@ get_header( 'light' );
 						<div class="d" style="font-size: 48px; font-weight: 700; line-height: 1;">
 							<?php esc_html_e( 'Research notes your whole team can trust.', 'aanur' ); ?>
 						</div>
-						<div style="margin-top: 24px; display: inline-block; background: #F4F3EF; color: #0B0D12; font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 999px;">
+						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="margin-top: 24px; display: inline-block; background: #F4F3EF; color: #0B0D12; font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 999px; text-decoration: none;">
 							<?php esc_html_e( 'Start free trial', 'aanur' ); ?>
-						</div>
+						</a>
 					</div>
 					<div style="flex: 1 1 360px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
 						<div style="background: #FFE9DF; border-radius: 10px; height: 120px;"></div>
@@ -81,22 +81,22 @@ get_header( 'light' );
 
 		<!-- 4 Capability Pillars Under Showreel -->
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 40px;">
-			<div style="border-top: 1px solid #E4E3DE; padding-top: 16px;">
+			<a href="<?php echo esc_url( home_url( '/services/ui-ux-design/' ) ); ?>" style="border-top: 1px solid #E4E3DE; padding-top: 16px; text-decoration: none; color: inherit; display: block; transition: opacity 0.15s ease;">
 				<div style="font-weight: 600; font-size: 14px; color: #0B0D12;"><?php esc_html_e( 'Design', 'aanur' ); ?></div>
 				<div style="font-size: 13px; color: #4A4F5C; margin-top: 6px;"><?php esc_html_e( 'UI/UX · Design systems · Prototyping', 'aanur' ); ?></div>
-			</div>
-			<div style="border-top: 1px solid #E4E3DE; padding-top: 16px;">
+			</a>
+			<a href="<?php echo esc_url( home_url( '/services/web-development/' ) ); ?>" style="border-top: 1px solid #E4E3DE; padding-top: 16px; text-decoration: none; color: inherit; display: block; transition: opacity 0.15s ease;">
 				<div style="font-weight: 600; font-size: 14px; color: #0B0D12;"><?php esc_html_e( 'Engineering', 'aanur' ); ?></div>
 				<div style="font-size: 13px; color: #4A4F5C; margin-top: 6px;"><?php esc_html_e( 'Flutter · WordPress · Webflow · APIs', 'aanur' ); ?></div>
-			</div>
-			<div style="border-top: 1px solid #E4E3DE; padding-top: 16px;">
+			</a>
+			<a href="<?php echo esc_url( home_url( '/services/technical-seo/' ) ); ?>" style="border-top: 1px solid #E4E3DE; padding-top: 16px; text-decoration: none; color: inherit; display: block; transition: opacity 0.15s ease;">
 				<div style="font-weight: 600; font-size: 14px; color: #0B0D12;"><?php esc_html_e( 'Growth', 'aanur' ); ?></div>
 				<div style="font-size: 13px; color: #4A4F5C; margin-top: 6px;"><?php esc_html_e( 'Technical SEO · Core Web Vitals', 'aanur' ); ?></div>
-			</div>
-			<div style="border-top: 1px solid #E4E3DE; padding-top: 16px;">
+			</a>
+			<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" style="border-top: 1px solid #E4E3DE; padding-top: 16px; text-decoration: none; color: inherit; display: block; transition: opacity 0.15s ease;">
 				<div style="font-weight: 600; font-size: 14px; color: #0B0D12;"><?php esc_html_e( 'Standards', 'aanur' ); ?></div>
 				<div style="font-size: 13px; color: #4A4F5C; margin-top: 6px;"><?php esc_html_e( 'WCAG 2.2 AA · LCP under 1.8s', 'aanur' ); ?></div>
-			</div>
+			</a>
 		</div>
 	</section>
 
@@ -106,7 +106,7 @@ get_header( 'light' );
 			<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
 				<?php esc_html_e( 'Selected work', 'aanur' ); ?>
 			</h2>
-			<a href="#work" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; padding-bottom: 4px; color: #0B0D12;">
+			<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; padding-bottom: 4px; color: #0B0D12;">
 				<?php esc_html_e( 'All case studies →', 'aanur' ); ?>
 			</a>
 		</div>
@@ -122,6 +122,7 @@ get_header( 'light' );
 					'bg'    => '#1B2333',
 					'panel' => '#F4F3EF',
 					'line'  => '#D9D7D0',
+					'link'  => home_url( '/work/ledgerly/' ),
 				),
 				array(
 					'name'  => 'Pulse',
@@ -131,6 +132,7 @@ get_header( 'light' );
 					'bg'    => '#2A1D18',
 					'panel' => '#151922',
 					'line'  => '#343946',
+					'link'  => home_url( '/work/' ),
 				),
 				array(
 					'name'  => 'Orbit',
@@ -140,6 +142,7 @@ get_header( 'light' );
 					'bg'    => '#13261E',
 					'panel' => '#0B0D12',
 					'line'  => '#262A35',
+					'link'  => home_url( '/work/' ),
 				),
 				array(
 					'name'  => 'Fieldnote',
@@ -149,32 +152,37 @@ get_header( 'light' );
 					'bg'    => '#E4E3DE',
 					'panel' => '#FFFFFF',
 					'line'  => '#E4E3DE',
+					'link'  => home_url( '/work/' ),
 				),
 			);
 
 			foreach ( $selected_works as $w ) :
 				?>
 				<article class="aanur-light-work-card">
-					<div style="height: 340px; border-radius: 20px; background: <?php echo esc_attr( $w['bg'] ); ?>; padding: 36px; display: flex; align-items: flex-end;">
-						<div style="width: 100%; height: 230px; background: <?php echo esc_attr( $w['panel'] ); ?>; border-radius: 12px 12px 0 0; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
-							<div style="height: 10px; width: 40%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 5px;"></div>
-							<div style="display: flex; gap: 10px; align-items: flex-end; height: 120px;">
-								<div style="flex: 1; height: 40%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
-								<div style="flex: 1; height: 65%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
-								<div style="flex: 1; height: 50%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
-								<div style="flex: 1; height: 90%; background: #E8461A; border-radius: 4px;"></div>
+					<a href="<?php echo esc_url( $w['link'] ); ?>" style="text-decoration: none; color: inherit; display: block;" aria-label="<?php echo esc_attr( $w['name'] ); ?>">
+						<div style="height: 340px; border-radius: 20px; background: <?php echo esc_attr( $w['bg'] ); ?>; padding: 36px; display: flex; align-items: flex-end;">
+							<div style="width: 100%; height: 230px; background: <?php echo esc_attr( $w['panel'] ); ?>; border-radius: 12px 12px 0 0; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+								<div style="height: 10px; width: 40%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 5px;"></div>
+								<div style="display: flex; gap: 10px; align-items: flex-end; height: 120px;">
+									<div style="flex: 1; height: 40%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
+									<div style="flex: 1; height: 65%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
+									<div style="flex: 1; height: 50%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
+									<div style="flex: 1; height: 90%; background: #E8461A; border-radius: 4px;"></div>
+								</div>
+								<div style="height: 10px; width: 70%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 5px;"></div>
 							</div>
-							<div style="height: 10px; width: 70%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 5px;"></div>
 						</div>
-					</div>
+					</a>
 					<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap;">
 						<div>
-							<span class="d" style="font-size: 22px; font-weight: 700; color: #0B0D12;"><?php echo esc_html( $w['name'] ); ?></span>
+							<a href="<?php echo esc_url( $w['link'] ); ?>" style="text-decoration: none; color: inherit;">
+								<span class="d" style="font-size: 22px; font-weight: 700; color: #0B0D12;"><?php echo esc_html( $w['name'] ); ?></span>
+							</a>
 							<span style="font-size: 14px; color: #4A4F5C; margin-left: 10px;"><?php echo esc_html( $w['desc'] ); ?></span>
 						</div>
 						<div style="display: flex; gap: 6px;">
-							<span class="tag"><?php echo esc_html( $w['t1'] ); ?></span>
-							<span class="tag"><?php echo esc_html( $w['t2'] ); ?></span>
+							<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $w['t1'] ); ?></span></a>
+							<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $w['t2'] ); ?></span></a>
 						</div>
 					</div>
 				</article>
@@ -186,7 +194,7 @@ get_header( 'light' );
 	<section id="studio" style="background: #0B0D12; color: #F4F3EF; margin-top: 140px; padding: 120px 0;">
 		<div class="wrap">
 			<div style="font-size: 13px; letter-spacing: 0.12em; font-weight: 600; color: #AEB7C8; margin-bottom: 24px;">
-				<?php esc_html_e( 'THE STUDIO', 'aanur' ); ?>
+				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" style="color: inherit; text-decoration: none;"><?php esc_html_e( 'THE STUDIO', 'aanur' ); ?></a>
 			</div>
 			<p class="d" style="margin: 0; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.15; font-weight: 500; max-width: 980px;">
 				<?php esc_html_e( 'Most growing companies juggle a designer, a dev shop and an SEO agency, and lose time at every handoff.', 'aanur' ); ?>
@@ -195,15 +203,15 @@ get_header( 'light' );
 
 			<div style="display: flex; gap: 48px; align-items: center; margin-top: 64px; flex-wrap: wrap;">
 				<!-- Founder Card -->
-				<div style="display: flex; gap: 14px; align-items: center; flex: 1 1 260px;">
+				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" style="display: flex; gap: 14px; align-items: center; flex: 1 1 260px; text-decoration: none; color: inherit;">
 					<div style="width: 52px; height: 52px; border-radius: 50%; background: #F4F3EF; color: #0B0D12; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">
 						KI
 					</div>
 					<div>
 						<div style="font-weight: 600; font-size: 16px; color: #FFFFFF;">Md. Khairul Islam</div>
-						<div style="font-size: 14px; color: #AEB7C8;"><?php esc_html_e( 'Founder & Product Lead', 'aanur' ); ?></div>
+						<div style="font-size: 14px; color: #AEB7C8;"><?php esc_html_e( 'Founder & Product Lead →', 'aanur' ); ?></div>
 					</div>
-				</div>
+				</a>
 
 				<!-- Metrics -->
 				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; flex: 3 1 600px;">
@@ -231,12 +239,19 @@ get_header( 'light' );
 	<!-- 5. What We Do Section -->
 	<section id="services" class="wrap" style="padding-top: 140px;">
 		<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 48px;">
-			<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
-				<?php esc_html_e( 'What we do', 'aanur' ); ?>
-			</h2>
-			<p style="margin: 0; max-width: 380px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
-				<?php esc_html_e( 'Take one discipline or all three. Every project ships accessible, fast and search-ready.', 'aanur' ); ?>
-			</p>
+			<div>
+				<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
+					<?php esc_html_e( 'What we do', 'aanur' ); ?>
+				</h2>
+			</div>
+			<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+				<p style="margin: 0; max-width: 380px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
+					<?php esc_html_e( 'Take one discipline or all three. Every project ships accessible, fast and search-ready.', 'aanur' ); ?>
+				</p>
+				<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; padding-bottom: 2px; color: #0B0D12; text-decoration: none;">
+					<?php esc_html_e( 'View all services →', 'aanur' ); ?>
+				</a>
+			</div>
 		</div>
 
 		<?php
@@ -246,24 +261,28 @@ get_header( 'light' );
 				'title' => __( 'Product & UI/UX design', 'aanur' ),
 				'desc'  => __( 'Research-led design and Figma design systems that make complex software feel simple.', 'aanur' ),
 				'tags'  => array( 'User research', 'Wireframes', 'Design systems', 'Prototypes' ),
+				'link'  => home_url( '/services/ui-ux-design/' ),
 			),
 			array(
 				'n'     => '02',
 				'title' => __( 'Websites on WordPress & Webflow', 'aanur' ),
 				'desc'  => __( 'Fast, editable marketing sites and custom WordPress themes, built to convert.', 'aanur' ),
 				'tags'  => array( 'Custom themes', 'Webflow CMS', 'Headless', 'Migrations' ),
+				'link'  => home_url( '/services/web-development/' ),
 			),
 			array(
 				'n'     => '03',
 				'title' => __( 'Flutter apps & plugins', 'aanur' ),
 				'desc'  => __( 'Native-quality iOS and Android apps from one codebase, plus custom WordPress plugins and integrations.', 'aanur' ),
 				'tags'  => array( 'Flutter', 'Plugin development', 'REST & GraphQL' ),
+				'link'  => home_url( '/services/flutter-apps/' ),
 			),
 			array(
 				'n'     => '04',
 				'title' => __( 'Technical SEO & performance', 'aanur' ),
 				'desc'  => __( 'Search-first architecture, schema and Core Web Vitals work that turns traffic into revenue.', 'aanur' ),
 				'tags'  => array( 'Audits', 'Schema', 'Core Web Vitals', 'International SEO' ),
+				'link'  => home_url( '/services/technical-seo/' ),
 			),
 		);
 
@@ -275,7 +294,9 @@ get_header( 'light' );
 				</div>
 				<div style="flex: 2 1 380px;">
 					<h3 class="d" style="margin: 0; font-size: 32px; font-weight: 700; color: #0B0D12;">
-						<?php echo esc_html( $s['title'] ); ?>
+						<a href="<?php echo esc_url( $s['link'] ); ?>" style="color: inherit; text-decoration: none;">
+							<?php echo esc_html( $s['title'] ); ?>
+						</a>
 					</h3>
 					<p style="margin: 10px 0 0; color: #4A4F5C; font-size: 16px; line-height: 1.6; max-width: 520px;">
 						<?php echo esc_html( $s['desc'] ); ?>
@@ -283,7 +304,7 @@ get_header( 'light' );
 				</div>
 				<div style="flex: 1 1 280px; display: flex; gap: 8px; flex-wrap: wrap;">
 					<?php foreach ( $s['tags'] as $t ) : ?>
-						<span class="tag"><?php echo esc_html( $t ); ?></span>
+						<a href="<?php echo esc_url( $s['link'] ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $t ); ?></span></a>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -341,12 +362,21 @@ get_header( 'light' );
 
 	<!-- 7. How We Work Section -->
 	<section id="process" class="wrap" style="padding-top: 140px;">
-		<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
-			<?php esc_html_e( 'How we work', 'aanur' ); ?>
-		</h2>
-		<p style="margin: 16px 0 48px; color: #4A4F5C; font-size: 16px;">
-			<?php esc_html_e( 'Weekly demos, a shared roadmap and one product lead you talk to directly.', 'aanur' ); ?>
-		</p>
+		<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 48px;">
+			<div>
+				<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
+					<?php esc_html_e( 'How we work', 'aanur' ); ?>
+				</h2>
+			</div>
+			<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+				<p style="margin: 0; max-width: 420px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
+					<?php esc_html_e( 'Weekly demos, a shared roadmap and one product lead you talk to directly.', 'aanur' ); ?>
+				</p>
+				<a href="<?php echo esc_url( home_url( '/process/' ) ); ?>" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; padding-bottom: 2px; color: #0B0D12; text-decoration: none;">
+					<?php esc_html_e( 'Explore our process →', 'aanur' ); ?>
+				</a>
+			</div>
+		</div>
 
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
 			<?php
@@ -379,18 +409,20 @@ get_header( 'light' );
 
 			foreach ( $steps_data as $p ) :
 				?>
-				<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 28px; min-height: 260px; display: flex; flex-direction: column; gap: 12px;">
-					<div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A4F5C; font-weight: 500;">
-						<span><?php echo esc_html( $p['step'] ); ?></span>
-						<span><?php echo esc_html( $p['time'] ); ?></span>
+				<a href="<?php echo esc_url( home_url( '/process/' ) ); ?>" style="text-decoration: none; color: inherit; display: block;">
+					<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 28px; min-height: 260px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+						<div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A4F5C; font-weight: 500;">
+							<span><?php echo esc_html( $p['step'] ); ?></span>
+							<span><?php echo esc_html( $p['time'] ); ?></span>
+						</div>
+						<h3 class="d" style="margin: 28px 0 0; font-size: 30px; font-weight: 700; color: #0B0D12;">
+							<?php echo esc_html( $p['title'] ); ?>
+						</h3>
+						<p style="margin: 0; color: #4A4F5C; font-size: 15px; line-height: 1.6;">
+							<?php echo esc_html( $p['desc'] ); ?>
+						</p>
 					</div>
-					<h3 class="d" style="margin: 28px 0 0; font-size: 30px; font-weight: 700; color: #0B0D12;">
-						<?php echo esc_html( $p['title'] ); ?>
-					</h3>
-					<p style="margin: 0; color: #4A4F5C; font-size: 15px; line-height: 1.6;">
-						<?php echo esc_html( $p['desc'] ); ?>
-					</p>
-				</div>
+				</a>
 			<?php endforeach; ?>
 		</div>
 	</section>
@@ -398,12 +430,19 @@ get_header( 'light' );
 	<!-- 8. Engagement Models (Pricing) Section -->
 	<section id="pricing" class="wrap" style="padding-top: 140px;">
 		<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 48px;">
-			<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
-				<?php esc_html_e( 'Engagement models', 'aanur' ); ?>
-			</h2>
-			<p style="margin: 0; max-width: 380px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
-				<?php esc_html_e( 'Fixed scope for projects, a monthly retainer for ongoing work. Prices in USD.', 'aanur' ); ?>
-			</p>
+			<div>
+				<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
+					<?php esc_html_e( 'Engagement models', 'aanur' ); ?>
+				</h2>
+			</div>
+			<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+				<p style="margin: 0; max-width: 380px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
+					<?php esc_html_e( 'Fixed scope for projects, a monthly retainer for ongoing work. Prices in USD.', 'aanur' ); ?>
+				</p>
+				<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; padding-bottom: 2px; color: #0B0D12; text-decoration: none;">
+					<?php esc_html_e( 'Compare all pricing →', 'aanur' ); ?>
+				</a>
+			</div>
 		</div>
 
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch;">
@@ -422,7 +461,7 @@ get_header( 'light' );
 					<div>• <?php esc_html_e( 'Prioritised action plan', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'One round of revisions', 'aanur' ); ?></div>
 				</div>
-				<a href="#contact" style="text-align: center; border: 1px solid #D3D1CA; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #0B0D12; text-decoration: none;">
+				<a href="<?php echo esc_url( home_url( '/contact/?plan=sprint' ) ); ?>" style="text-align: center; border: 1px solid #D3D1CA; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #0B0D12; text-decoration: none; display: block;">
 					<?php esc_html_e( 'Book a sprint', 'aanur' ); ?>
 				</a>
 			</div>
@@ -446,7 +485,7 @@ get_header( 'light' );
 					<div>• <?php esc_html_e( 'SEO-ready launch', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( '30 days of support', 'aanur' ); ?></div>
 				</div>
-				<a href="#contact" style="text-align: center; background: #F4F3EF; color: #0B0D12; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none;">
+				<a href="<?php echo esc_url( home_url( '/contact/?plan=product-build' ) ); ?>" style="text-align: center; background: #F4F3EF; color: #0B0D12; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; display: block;">
 					<?php esc_html_e( 'Start a project', 'aanur' ); ?>
 				</a>
 			</div>
@@ -466,7 +505,7 @@ get_header( 'light' );
 					<div>• <?php esc_html_e( 'Continuous SEO and performance', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'Priority support', 'aanur' ); ?></div>
 				</div>
-				<a href="#contact" style="text-align: center; border: 1px solid #D3D1CA; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #0B0D12; text-decoration: none;">
+				<a href="<?php echo esc_url( home_url( '/contact/?plan=retainer' ) ); ?>" style="text-align: center; border: 1px solid #D3D1CA; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #0B0D12; text-decoration: none; display: block;">
 					<?php esc_html_e( 'Talk to us', 'aanur' ); ?>
 				</a>
 			</div>
@@ -592,7 +631,7 @@ get_header( 'light' );
 				</h2>
 				<p style="color: #4A4F5C; font-size: 15px; margin-top: 16px;">
 					<?php esc_html_e( 'Something else?', 'aanur' ); ?>
-					<a href="#contact" style="color: #0B0D12; font-weight: 600; border-bottom: 2px solid #E8461A; text-decoration: none; padding-bottom: 2px;">
+					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="color: #0B0D12; font-weight: 600; border-bottom: 2px solid #E8461A; text-decoration: none; padding-bottom: 2px;">
 						<?php esc_html_e( 'Ask us.', 'aanur' ); ?>
 					</a>
 				</p>

@@ -23,10 +23,16 @@
 						<?php echo esc_html( get_bloginfo( 'description' ) ?: 'We design, build and grow digital products.' ); ?>
 					</p>
 					<div style="display: flex; gap: 8px; flex-wrap: wrap;">
-						<a class="tag" href="https://linkedin.com/company/aanur" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-						<a class="tag" href="https://clutch.co/profile/aanur" target="_blank" rel="noopener noreferrer">Clutch</a>
-						<a class="tag" href="https://dribbble.com/aanur" target="_blank" rel="noopener noreferrer">Dribbble</a>
-						<a class="tag" href="https://github.com/aanur" target="_blank" rel="noopener noreferrer">GitHub</a>
+						<?php
+						$linkedin = get_theme_mod( 'aanur_social_linkedin', 'https://linkedin.com/company/aanur' );
+						$clutch   = get_theme_mod( 'aanur_social_clutch', 'https://clutch.co/profile/aanur' );
+						$dribbble = get_theme_mod( 'aanur_social_dribbble', 'https://dribbble.com/aanur' );
+						$github   = get_theme_mod( 'aanur_social_github', 'https://github.com/aanur' );
+						?>
+						<?php if ( $linkedin ) : ?><a class="tag" href="<?php echo esc_url( $linkedin ); ?>" target="_blank" rel="noopener noreferrer">LinkedIn</a><?php endif; ?>
+						<?php if ( $clutch ) : ?><a class="tag" href="<?php echo esc_url( $clutch ); ?>" target="_blank" rel="noopener noreferrer">Clutch</a><?php endif; ?>
+						<?php if ( $dribbble ) : ?><a class="tag" href="<?php echo esc_url( $dribbble ); ?>" target="_blank" rel="noopener noreferrer">Dribbble</a><?php endif; ?>
+						<?php if ( $github ) : ?><a class="tag" href="<?php echo esc_url( $github ); ?>" target="_blank" rel="noopener noreferrer">GitHub</a><?php endif; ?>
 					</div>
 				</div>
 
@@ -35,20 +41,21 @@
 					<!-- Services Column -->
 					<div style="display: flex; flex-direction: column; gap: 12px;">
 						<div style="color: #4A4F5C; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;"><?php esc_html_e( 'Services', 'aanur' ); ?></div>
-						<a href="#services"><?php esc_html_e( 'UI/UX Design', 'aanur' ); ?></a>
-						<a href="#services"><?php esc_html_e( 'Web Development', 'aanur' ); ?></a>
-						<a href="#services"><?php esc_html_e( 'Flutter Apps', 'aanur' ); ?></a>
-						<a href="#services"><?php esc_html_e( 'Technical SEO', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/ui-ux-design/' ) ); ?>"><?php esc_html_e( 'UI/UX Design', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/web-development/' ) ); ?>"><?php esc_html_e( 'Web Development', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/flutter-apps/' ) ); ?>"><?php esc_html_e( 'Flutter Apps', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/technical-seo/' ) ); ?>"><?php esc_html_e( 'Technical SEO', 'aanur' ); ?></a>
 					</div>
 
 					<!-- Company Column -->
 					<div style="display: flex; flex-direction: column; gap: 12px;">
 						<div style="color: #4A4F5C; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;"><?php esc_html_e( 'Company', 'aanur' ); ?></div>
-						<a href="#studio"><?php esc_html_e( 'About', 'aanur' ); ?></a>
-						<a href="#work"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
-						<a href="#process"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
-						<a href="#reviews"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
-						<a href="#contact"><?php esc_html_e( 'Contact', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/#reviews' ) ); ?>"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'aanur' ); ?></a>
 					</div>
 				</div>
 
@@ -59,7 +66,7 @@
 				<span>&copy; <?php echo esc_html( date( 'Y' ) ); ?> <?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?>. <?php esc_html_e( 'All rights reserved.', 'aanur' ); ?></span>
 				<span style="display: flex; gap: 20px;">
 					<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy', 'aanur' ); ?></a>
-					<a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>"><?php esc_html_e( 'Terms', 'aanur' ); ?></a>
+					<a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>"><?php esc_html_e( 'Terms', 'aanur' ); ?></a>
 				</span>
 			</div>
 		</div>
