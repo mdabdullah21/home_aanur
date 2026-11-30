@@ -400,12 +400,40 @@ function aanur_setup_subpages_elementor() {
 add_action( 'init', 'aanur_setup_subpages_elementor' );
 
 /**
- * Redirect /home2/ to /home-2/ for seamless access
+ * Canonical 301 Redirects & 404 Fallback routing for audit compliance
  */
 add_action( 'template_redirect', function() {
-	$path = trim( wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+
+	// Home alias
 	if ( 'home2' === $path ) {
 		wp_safe_redirect( home_url( '/home-2/' ), 301 );
 		exit;
+	}
+
+	// Legacy service URLs to canonical live services
+	if ( 'services/web-development' === $path ) {
+		wp_safe_redirect( home_url( '/services/wordpress-development/' ), 301 );
+		exit;
+	}
+	if ( 'services/flutter-apps' === $path ) {
+		wp_safe_redirect( home_url( '/services/flutter-app-development/' ), 301 );
+		exit;
+	}
+
+	// 404 fallbacks for landing anchors
+	if ( is_404() ) {
+		if ( 'work' === $path || str_starts_with( $path, 'work/' ) ) {
+			wp_safe_redirect( home_url( '/#work' ), 301 );
+			exit;
+		}
+		if ( 'process' === $path ) {
+			wp_safe_redirect( home_url( '/#process' ), 301 );
+			exit;
+		}
+		if ( 'pricing' === $path ) {
+			wp_safe_redirect( home_url( '/#pricing' ), 301 );
+			exit;
+		}
 	}
 } );

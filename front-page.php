@@ -9,9 +9,26 @@
  */
 
 get_header( 'light' );
+
+$is_elementor = false;
+if ( class_exists( '\Elementor\Plugin' ) ) {
+	$page_id = get_the_ID();
+	if ( \Elementor\Plugin::$instance->preview->is_preview_mode() || \Elementor\Plugin::$instance->db->is_built_with_elementor( $page_id ) ) {
+		$is_elementor = true;
+	}
+}
 ?>
 
 <main id="primary" class="site-main">
+
+<?php
+if ( $is_elementor ) :
+	while ( have_posts() ) :
+		the_post();
+		the_content();
+	endwhile;
+else :
+?>
 
 	<!-- 1. Hero Section -->
 	<section id="top" class="wrap aanur-light-hero">
@@ -33,7 +50,7 @@ get_header( 'light' );
 				<?php esc_html_e( 'UI/UX, Flutter and WordPress engineering, and technical SEO, from one accountable team. For startups and scale-ups that want a long-term technical partner, not a chain of handoffs.', 'aanur' ); ?>
 			</p>
 			<div style="display: flex; gap: 12px; flex-wrap: wrap;">
-				<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="border: 1px solid #D3D1CA; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 999px; color: #0B0D12; background: transparent; display: inline-block;">
+				<a href="<?php echo esc_url( home_url( '/#work' ) ); ?>" style="border: 1px solid #D3D1CA; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 999px; color: #0B0D12; background: transparent; display: inline-block;">
 					<?php esc_html_e( 'See selected work', 'aanur' ); ?>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="background: #E8461A; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 999px; display: inline-block;">
@@ -85,7 +102,7 @@ get_header( 'light' );
 				<div style="font-weight: 600; font-size: 14px; color: #0B0D12;"><?php esc_html_e( 'Design', 'aanur' ); ?></div>
 				<div style="font-size: 13px; color: #4A4F5C; margin-top: 6px;"><?php esc_html_e( 'UI/UX · Design systems · Prototyping', 'aanur' ); ?></div>
 			</a>
-			<a href="<?php echo esc_url( home_url( '/services/web-development/' ) ); ?>" style="border-top: 1px solid #E4E3DE; padding-top: 16px; text-decoration: none; color: inherit; display: block; transition: opacity 0.15s ease;">
+			<a href="<?php echo esc_url( home_url( '/services/wordpress-development/' ) ); ?>" style="border-top: 1px solid #E4E3DE; padding-top: 16px; text-decoration: none; color: inherit; display: block; transition: opacity 0.15s ease;">
 				<div style="font-weight: 600; font-size: 14px; color: #0B0D12;"><?php esc_html_e( 'Engineering', 'aanur' ); ?></div>
 				<div style="font-size: 13px; color: #4A4F5C; margin-top: 6px;"><?php esc_html_e( 'Flutter · WordPress · Webflow · APIs', 'aanur' ); ?></div>
 			</a>
@@ -106,7 +123,7 @@ get_header( 'light' );
 			<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
 				<?php esc_html_e( 'Selected work', 'aanur' ); ?>
 			</h2>
-			<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; padding-bottom: 4px; color: #0B0D12;">
+			<a href="<?php echo esc_url( home_url( '/#work' ) ); ?>" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; padding-bottom: 4px; color: #0B0D12;">
 				<?php esc_html_e( 'All case studies →', 'aanur' ); ?>
 			</a>
 		</div>
@@ -121,7 +138,7 @@ get_header( 'light' );
 					't2'    => __( 'Next.js & Cloud', 'aanur' ),
 					'url'   => 'auditshortcut.com',
 					'image' => get_template_directory_uri() . '/assets/images/case-studies/audit-shortcut.jpg',
-					'link'  => home_url( '/work/ledgerly/' ),
+					'link'  => 'https://auditshortcut.com',
 				),
 				array(
 					'name'  => 'Golden Grove',
@@ -130,7 +147,7 @@ get_header( 'light' );
 					't2'    => __( 'Shopify & Branding', 'aanur' ),
 					'url'   => 'goldengrove.co',
 					'image' => get_template_directory_uri() . '/assets/images/case-studies/golden-grove.jpg',
-					'link'  => home_url( '/work/' ),
+					'link'  => 'https://goldengrove.co',
 				),
 				array(
 					'name'  => 'Aura Beauty',
@@ -139,7 +156,7 @@ get_header( 'light' );
 					't2'    => __( 'UI/UX Design', 'aanur' ),
 					'url'   => 'aurabeautyspa.com',
 					'image' => get_template_directory_uri() . '/assets/images/case-studies/beauty-skincare.jpg',
-					'link'  => home_url( '/work/' ),
+					'link'  => 'https://aurabeautyspa.com',
 				),
 				array(
 					'name'  => 'Electric Pro',
@@ -148,7 +165,7 @@ get_header( 'light' );
 					't2'    => __( 'WordPress', 'aanur' ),
 					'url'   => 'electricsolution.io',
 					'image' => get_template_directory_uri() . '/assets/images/case-studies/electrical-services.jpg',
-					'link'  => home_url( '/work/' ),
+					'link'  => 'https://electricsolution.io',
 				),
 				array(
 					'name'  => 'Colorado Roofing',
@@ -157,7 +174,7 @@ get_header( 'light' );
 					't2'    => __( 'High-Converting Web', 'aanur' ),
 					'url'   => 'coloradoroofing.com',
 					'image' => get_template_directory_uri() . '/assets/images/case-studies/roofing-exterior.jpg',
-					'link'  => home_url( '/work/' ),
+					'link'  => 'https://coloradoroofing.com',
 				),
 				array(
 					'name'  => 'Magical Forest Resort',
@@ -166,14 +183,14 @@ get_header( 'light' );
 					't2'    => __( 'Custom Booking', 'aanur' ),
 					'url'   => 'magicalforestresort.com',
 					'image' => get_template_directory_uri() . '/assets/images/case-studies/magical-resort.jpg',
-					'link'  => home_url( '/work/' ),
+					'link'  => 'https://magicalforestresort.com',
 				),
 			);
 
 			foreach ( $selected_works as $w ) :
 				?>
 				<article class="aanur-light-work-card">
-					<a href="<?php echo esc_url( $w['link'] ); ?>" class="aanur-case-mockup-frame" aria-label="<?php echo esc_attr( $w['name'] ); ?>">
+					<a href="<?php echo esc_url( $w['link'] ); ?>" target="_blank" rel="noopener noreferrer" class="aanur-case-mockup-frame" aria-label="<?php echo esc_attr( $w['name'] ); ?>">
 						<div class="aanur-case-browser-bar">
 							<span class="aanur-case-dot dot-red"></span>
 							<span class="aanur-case-dot dot-yellow"></span>
@@ -195,14 +212,14 @@ get_header( 'light' );
 					</a>
 					<div class="aanur-case-meta">
 						<div style="flex: 1; min-width: 240px;">
-							<a href="<?php echo esc_url( $w['link'] ); ?>" style="text-decoration: none; color: inherit;">
+							<a href="<?php echo esc_url( $w['link'] ); ?>" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
 								<span class="d aanur-case-title"><?php echo esc_html( $w['name'] ); ?></span>
 							</a>
 							<span class="aanur-case-desc"><?php echo esc_html( $w['desc'] ); ?></span>
 						</div>
 						<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-							<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $w['t1'] ); ?></span></a>
-							<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $w['t2'] ); ?></span></a>
+							<span class="tag"><?php echo esc_html( $w['t1'] ); ?></span>
+							<span class="tag"><?php echo esc_html( $w['t2'] ); ?></span>
 						</div>
 					</div>
 				</article>
@@ -794,6 +811,7 @@ get_header( 'light' );
 		</div>
 	</section>
 
+<?php endif; ?>
 </main>
 
 <?php

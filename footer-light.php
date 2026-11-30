@@ -42,8 +42,8 @@
 					<div style="display: flex; flex-direction: column; gap: 12px;">
 						<div style="color: #4A4F5C; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;"><?php esc_html_e( 'Services', 'aanur' ); ?></div>
 						<a href="<?php echo esc_url( home_url( '/services/ui-ux-design/' ) ); ?>"><?php esc_html_e( 'UI/UX Design', 'aanur' ); ?></a>
-						<a href="<?php echo esc_url( home_url( '/services/web-development/' ) ); ?>"><?php esc_html_e( 'Web Development', 'aanur' ); ?></a>
-						<a href="<?php echo esc_url( home_url( '/services/flutter-apps/' ) ); ?>"><?php esc_html_e( 'Flutter Apps', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/wordpress-development/' ) ); ?>"><?php esc_html_e( 'Web Development', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/flutter-app-development/' ) ); ?>"><?php esc_html_e( 'Flutter Apps', 'aanur' ); ?></a>
 						<a href="<?php echo esc_url( home_url( '/services/technical-seo/' ) ); ?>"><?php esc_html_e( 'Technical SEO', 'aanur' ); ?></a>
 					</div>
 
@@ -51,9 +51,9 @@
 					<div style="display: flex; flex-direction: column; gap: 12px;">
 						<div style="color: #4A4F5C; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;"><?php esc_html_e( 'Company', 'aanur' ); ?></div>
 						<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About', 'aanur' ); ?></a>
-						<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
-						<a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
-						<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/#work' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/#process' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/#pricing' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
 						<a href="<?php echo esc_url( home_url( '/#reviews' ) ); ?>"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
 						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'aanur' ); ?></a>
 					</div>
@@ -73,6 +73,13 @@
 	</footer>
 
 </div> <!-- .aanur-light-wrapper -->
+
+<?php
+// Aanur WhatsApp Live Chat Widget on Homepage
+if ( function_exists( 'aanur_whatsapp_widget' ) ) {
+	aanur_whatsapp_widget();
+}
+?>
 
 <?php wp_footer(); ?>
 </body>
