@@ -115,43 +115,57 @@ get_header( 'light' );
 			<?php
 			$selected_works = array(
 				array(
-					'name'  => 'Ledgerly',
-					'desc'  => __( 'Finance dashboard for a fintech startup', 'aanur' ),
-					't1'    => __( 'Product design', 'aanur' ),
-					't2'    => __( 'Design system', 'aanur' ),
-					'bg'    => '#1B2333',
-					'panel' => '#F4F3EF',
-					'line'  => '#D9D7D0',
+					'name'  => 'Audit Shortcut',
+					'desc'  => __( 'Automated compliance & audit SaaS platform', 'aanur' ),
+					't1'    => __( 'SaaS Platform', 'aanur' ),
+					't2'    => __( 'Next.js & Cloud', 'aanur' ),
+					'url'   => 'auditshortcut.com',
+					'image' => get_template_directory_uri() . '/assets/images/case-studies/audit-shortcut.jpg',
 					'link'  => home_url( '/work/ledgerly/' ),
 				),
 				array(
-					'name'  => 'Pulse',
-					'desc'  => __( 'Fitness coaching app for iOS and Android', 'aanur' ),
-					't1'    => __( 'Flutter', 'aanur' ),
-					't2'    => __( 'UI/UX', 'aanur' ),
-					'bg'    => '#2A1D18',
-					'panel' => '#151922',
-					'line'  => '#343946',
+					'name'  => 'Golden Grove',
+					'desc'  => __( 'Functional wellness beverage & e-commerce brand', 'aanur' ),
+					't1'    => __( 'E-commerce', 'aanur' ),
+					't2'    => __( 'Shopify & Branding', 'aanur' ),
+					'url'   => 'goldengrove.co',
+					'image' => get_template_directory_uri() . '/assets/images/case-studies/golden-grove.jpg',
 					'link'  => home_url( '/work/' ),
 				),
 				array(
-					'name'  => 'Orbit',
-					'desc'  => __( 'Product analytics platform', 'aanur' ),
-					't1'    => __( 'UI/UX', 'aanur' ),
-					't2'    => __( 'Web app', 'aanur' ),
-					'bg'    => '#13261E',
-					'panel' => '#0B0D12',
-					'line'  => '#262A35',
+					'name'  => 'Aura Beauty',
+					'desc'  => __( 'Aesthetic skincare & salon booking platform', 'aanur' ),
+					't1'    => __( 'Booking System', 'aanur' ),
+					't2'    => __( 'UI/UX Design', 'aanur' ),
+					'url'   => 'aurabeautyspa.com',
+					'image' => get_template_directory_uri() . '/assets/images/case-studies/beauty-skincare.jpg',
 					'link'  => home_url( '/work/' ),
 				),
 				array(
-					'name'  => 'Fieldnote',
-					'desc'  => __( 'Marketing site and CMS for a research tool', 'aanur' ),
-					't1'    => __( 'Webflow', 'aanur' ),
-					't2'    => __( 'SEO', 'aanur' ),
-					'bg'    => '#E4E3DE',
-					'panel' => '#FFFFFF',
-					'line'  => '#E4E3DE',
+					'name'  => 'Electric Pro',
+					'desc'  => __( 'Commercial & residential electrical services portal', 'aanur' ),
+					't1'    => __( 'Service Portal', 'aanur' ),
+					't2'    => __( 'WordPress', 'aanur' ),
+					'url'   => 'electricsolution.io',
+					'image' => get_template_directory_uri() . '/assets/images/case-studies/electrical-services.jpg',
+					'link'  => home_url( '/work/' ),
+				),
+				array(
+					'name'  => 'Colorado Roofing',
+					'desc'  => __( 'High-conversion roofing & exterior contractor site', 'aanur' ),
+					't1'    => __( 'Local SEO', 'aanur' ),
+					't2'    => __( 'High-Converting Web', 'aanur' ),
+					'url'   => 'coloradoroofing.com',
+					'image' => get_template_directory_uri() . '/assets/images/case-studies/roofing-exterior.jpg',
+					'link'  => home_url( '/work/' ),
+				),
+				array(
+					'name'  => 'Magical Forest Resort',
+					'desc'  => __( 'Eco-luxury cabin booking & retreat hospitality site', 'aanur' ),
+					't1'    => __( 'Hospitality', 'aanur' ),
+					't2'    => __( 'Custom Booking', 'aanur' ),
+					'url'   => 'magicalforestresort.com',
+					'image' => get_template_directory_uri() . '/assets/images/case-studies/magical-resort.jpg',
 					'link'  => home_url( '/work/' ),
 				),
 			);
@@ -159,28 +173,34 @@ get_header( 'light' );
 			foreach ( $selected_works as $w ) :
 				?>
 				<article class="aanur-light-work-card">
-					<a href="<?php echo esc_url( $w['link'] ); ?>" style="text-decoration: none; color: inherit; display: block;" aria-label="<?php echo esc_attr( $w['name'] ); ?>">
-						<div style="height: 340px; border-radius: 20px; background: <?php echo esc_attr( $w['bg'] ); ?>; padding: 36px; display: flex; align-items: flex-end;">
-							<div style="width: 100%; height: 230px; background: <?php echo esc_attr( $w['panel'] ); ?>; border-radius: 12px 12px 0 0; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
-								<div style="height: 10px; width: 40%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 5px;"></div>
-								<div style="display: flex; gap: 10px; align-items: flex-end; height: 120px;">
-									<div style="flex: 1; height: 40%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
-									<div style="flex: 1; height: 65%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
-									<div style="flex: 1; height: 50%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 4px;"></div>
-									<div style="flex: 1; height: 90%; background: #E8461A; border-radius: 4px;"></div>
-								</div>
-								<div style="height: 10px; width: 70%; background: <?php echo esc_attr( $w['line'] ); ?>; border-radius: 5px;"></div>
+					<a href="<?php echo esc_url( $w['link'] ); ?>" class="aanur-case-mockup-frame" aria-label="<?php echo esc_attr( $w['name'] ); ?>">
+						<div class="aanur-case-browser-bar">
+							<span class="aanur-case-dot dot-red"></span>
+							<span class="aanur-case-dot dot-yellow"></span>
+							<span class="aanur-case-dot dot-green"></span>
+							<span class="aanur-case-url-badge"><?php echo esc_html( $w['url'] ); ?></span>
+							<span class="aanur-case-external-icon">↗</span>
+						</div>
+						<div class="aanur-case-scroll-viewport">
+							<img src="<?php echo esc_url( $w['image'] ); ?>" 
+							     alt="<?php echo esc_attr( $w['name'] ); ?>" 
+							     class="aanur-case-scroll-img" 
+							     loading="lazy" 
+							     width="800" 
+							     height="2400">
+							<div class="aanur-case-scroll-hint">
+								<span>Hover to scroll</span> ↓
 							</div>
 						</div>
 					</a>
-					<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap;">
-						<div>
+					<div class="aanur-case-meta">
+						<div style="flex: 1; min-width: 240px;">
 							<a href="<?php echo esc_url( $w['link'] ); ?>" style="text-decoration: none; color: inherit;">
-								<span class="d" style="font-size: 22px; font-weight: 700; color: #0B0D12;"><?php echo esc_html( $w['name'] ); ?></span>
+								<span class="d aanur-case-title"><?php echo esc_html( $w['name'] ); ?></span>
 							</a>
-							<span style="font-size: 14px; color: #4A4F5C; margin-left: 10px;"><?php echo esc_html( $w['desc'] ); ?></span>
+							<span class="aanur-case-desc"><?php echo esc_html( $w['desc'] ); ?></span>
 						</div>
-						<div style="display: flex; gap: 6px;">
+						<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
 							<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $w['t1'] ); ?></span></a>
 							<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $w['t2'] ); ?></span></a>
 						</div>

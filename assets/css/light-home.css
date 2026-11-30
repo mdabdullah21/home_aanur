@@ -299,20 +299,190 @@ body.aanur-light-theme {
 }
 
 /* ==========================================================================
-   Selected Work Cards Grid
+   Selected Work Cards Grid & Screenshot Hover-Scroll
    ========================================================================== */
 .aanur-light-work-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
+  gap: 40px 32px;
+}
+
+@media (max-width: 640px) {
+  .aanur-light-work-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }
 
 .aanur-light-work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .aanur-light-work-card:hover {
   transform: translateY(-4px);
+}
+
+/* Browser Mockup Window */
+.aanur-case-mockup-frame {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  background: #FFFFFF;
+  border: 1px solid #E4E3DE;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.aanur-light-work-card:hover .aanur-case-mockup-frame {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgba(232, 70, 26, 0.4);
+}
+
+/* Browser Chrome Top Bar */
+.aanur-case-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #EDECE6;
+  border-bottom: 1px solid #E4E3DE;
+}
+
+.aanur-case-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red { background: #FF5F56; }
+.dot-yellow { background: #FFBD2E; }
+.dot-green { background: #27C93F; }
+
+.aanur-case-url-badge {
+  margin-left: 10px;
+  font-size: 11px;
+  font-family: inherit;
+  font-weight: 500;
+  color: #4A4F5C;
+  background: #FFFFFF;
+  padding: 3px 12px;
+  border-radius: 6px;
+  border: 1px solid #E4E3DE;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aanur-case-external-icon {
+  margin-left: auto;
+  font-size: 14px;
+  color: #4A4F5C;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.aanur-light-work-card:hover .aanur-case-external-icon {
+  color: #E8461A;
+  transform: translate(2px, -2px);
+}
+
+/* Scroll Viewport Container */
+.aanur-case-scroll-viewport {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  background: #F4F3EF;
+}
+
+@media (max-width: 640px) {
+  .aanur-case-scroll-viewport {
+    height: 280px;
+  }
+}
+
+/* Full-Page Screenshot Scrolling on Hover */
+.aanur-case-scroll-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: translateY(0);
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.aanur-light-work-card:hover .aanur-case-scroll-img {
+  transform: translateY(calc(-100% + 380px));
+  transition: transform 6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (max-width: 640px) {
+  .aanur-light-work-card:hover .aanur-case-scroll-img {
+    transform: translateY(calc(-100% + 280px));
+    transition: transform 5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* Subtle Hover To Scroll Hint */
+.aanur-case-scroll-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(11, 13, 18, 0.75);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 5;
+}
+
+.aanur-light-work-card:hover .aanur-case-scroll-hint {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* Case Meta Info */
+.aanur-case-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.aanur-case-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0B0D12;
+  transition: color 0.2s ease;
+}
+
+.aanur-light-work-card:hover .aanur-case-title {
+  color: #E8461A;
+}
+
+.aanur-case-desc {
+  font-size: 15px;
+  color: #4A4F5C;
+  line-height: 1.5;
+  margin-top: 4px;
+  display: block;
 }
 
 /* ==========================================================================
