@@ -456,3 +456,149 @@ body.aanur-light-theme {
     padding: 48px 0 32px;
   }
 }
+
+/* ==========================================================================
+   Interactive Services Section with Cursor Hover Image Preview
+   ========================================================================== */
+.aanur-services-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.aanur-service-row {
+  position: relative;
+  display: flex;
+  gap: 32px;
+  border-top: 1px solid #E4E3DE;
+  padding: 36px 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 20px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.aanur-service-row:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  border-color: rgba(232, 70, 26, 0.35);
+  transform: translateX(8px);
+}
+
+.aanur-service-row-link-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  text-indent: -9999px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.aanur-service-num {
+  font-size: 15px;
+  color: var(--aanur-light-accent-text, #C2410C);
+  font-weight: 700;
+  width: 40px;
+  transition: transform 0.2s ease;
+}
+
+.aanur-service-row:hover .aanur-service-num {
+  transform: scale(1.15);
+}
+
+.aanur-service-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0B0D12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: color 0.2s ease;
+}
+
+.aanur-service-row:hover .aanur-service-title {
+  color: #E8461A;
+}
+
+.aanur-service-arrow {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-10px) translateY(5px);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #E8461A;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.aanur-service-row:hover .aanur-service-arrow {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+/* Floating Cursor Follower Preview Box */
+.aanur-service-cursor-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 210px;
+  border-radius: 20px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.08);
+  border: 3px solid #FFFFFF;
+  background: #0B0D12;
+  will-change: transform, opacity, left, top;
+}
+
+.aanur-service-cursor-preview.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.aanur-service-cursor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile & Tablet Fallback Thumbnail */
+.aanur-service-mobile-thumb {
+  display: none;
+  width: 100%;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 20px;
+  border: 1px solid #E4E3DE;
+}
+
+.aanur-service-mobile-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .aanur-service-cursor-preview {
+    display: none !important;
+  }
+  .aanur-service-mobile-thumb {
+    display: block;
+  }
+  .aanur-service-row:hover {
+    transform: none;
+  }
+}

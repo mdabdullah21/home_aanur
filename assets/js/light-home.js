@@ -174,4 +174,85 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // 5. Service Row Hover Image Preview (Cursor Follower)
+  const serviceRows = document.querySelectorAll('.aanur-service-row');
+  const previewBox = document.getElementById('aanur-service-cursor-preview');
+  const previewImg = document.getElementById('aanur-service-cursor-img');
+
+  if (serviceRows.length && previewBox && previewImg) {
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let isTracking = false;
+    let isHoveringRow = false;
+
+    // Preload service images into browser memory
+    serviceRows.forEach(function (row) {
+      const src = row.getAttribute('data-service-img');
+      if (src) {
+        const img = new Image();
+        img.src = src;
+      }
+    });
+
+    function renderCursor() {
+      // Smooth lerp (linear interpolation)
+      targetX += (mouseX - targetX) * 0.18;
+      targetY += (mouseY - targetY) * 0.18;
+      previewBox.style.left = targetX + 'px';
+      previewBox.style.top = targetY + 'px';
+
+      if (isTracking) {
+        requestAnimationFrame(renderCursor);
+      }
+    }
+
+    document.addEventListener('mousemove', function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (isHoveringRow && !isTracking) {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        isTracking = true;
+        requestAnimationFrame(renderCursor);
+      }
+    });
+
+    serviceRows.forEach(function (row) {
+      row.addEventListener('mouseenter', function (e) {
+        const imgSrc = row.getAttribute('data-service-img');
+        if (imgSrc) {
+          if (previewImg.src !== imgSrc) {
+            previewImg.src = imgSrc;
+          }
+          previewBox.classList.add('is-active');
+          isHoveringRow = true;
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!isTracking) {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            isTracking = true;
+            requestAnimationFrame(renderCursor);
+          }
+        }
+      });
+
+      row.addEventListener('mouseleave', function () {
+        isHoveringRow = false;
+        previewBox.classList.remove('is-active');
+      });
+    });
+
+    const servicesSection = document.getElementById('services');
+    if (servicesSection) {
+      servicesSection.addEventListener('mouseleave', function () {
+        isHoveringRow = false;
+        previewBox.classList.remove('is-active');
+        isTracking = false;
+      });
+    }
+  }
 });

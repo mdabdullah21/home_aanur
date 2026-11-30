@@ -262,6 +262,7 @@ get_header( 'light' );
 				'desc'  => __( 'Research-led design and Figma design systems that make complex software feel simple.', 'aanur' ),
 				'tags'  => array( 'User research', 'Wireframes', 'Design systems', 'Prototypes' ),
 				'link'  => home_url( '/services/ui-ux-design/' ),
+				'image' => get_template_directory_uri() . '/assets/images/ds.jpg',
 			),
 			array(
 				'n'     => '02',
@@ -269,6 +270,7 @@ get_header( 'light' );
 				'desc'  => __( 'Fast, editable marketing sites and custom WordPress themes, built to convert.', 'aanur' ),
 				'tags'  => array( 'Custom themes', 'Webflow CMS', 'Headless', 'Migrations' ),
 				'link'  => home_url( '/services/web-development/' ),
+				'image' => get_template_directory_uri() . '/assets/images/web.jpg',
 			),
 			array(
 				'n'     => '03',
@@ -276,6 +278,7 @@ get_header( 'light' );
 				'desc'  => __( 'Native-quality iOS and Android apps from one codebase, plus custom WordPress plugins and integrations.', 'aanur' ),
 				'tags'  => array( 'Flutter', 'Plugin development', 'REST & GraphQL' ),
 				'link'  => home_url( '/services/flutter-apps/' ),
+				'image' => get_template_directory_uri() . '/assets/images/mobile.jpg',
 			),
 			array(
 				'n'     => '04',
@@ -283,32 +286,51 @@ get_header( 'light' );
 				'desc'  => __( 'Search-first architecture, schema and Core Web Vitals work that turns traffic into revenue.', 'aanur' ),
 				'tags'  => array( 'Audits', 'Schema', 'Core Web Vitals', 'International SEO' ),
 				'link'  => home_url( '/services/technical-seo/' ),
+				'image' => get_template_directory_uri() . '/assets/images/seo.jpg',
 			),
 		);
+		?>
 
-		foreach ( $services_data as $s ) :
-			?>
-			<div style="display: flex; gap: 32px; border-top: 1px solid #E4E3DE; padding: 36px 0; flex-wrap: wrap; align-items: flex-start;">
-				<div style="font-size: 14px; color: var(--aanur-light-accent-text, #C2410C); font-weight: 700; width: 40px;">
-					<?php echo esc_html( $s['n'] ); ?>
+		<!-- Floating Cursor Follower Image Preview (Follows mouse on hover) -->
+		<div id="aanur-service-cursor-preview" class="aanur-service-cursor-preview" aria-hidden="true">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ds.jpg' ); ?>" alt="" id="aanur-service-cursor-img" class="aanur-service-cursor-img">
+		</div>
+
+		<div class="aanur-services-list">
+			<?php foreach ( $services_data as $s ) : ?>
+				<div class="aanur-service-row" data-service-img="<?php echo esc_url( $s['image'] ); ?>" data-service-title="<?php echo esc_attr( $s['title'] ); ?>">
+					<!-- Clickable Full-Row Overlay Link -->
+					<a href="<?php echo esc_url( $s['link'] ); ?>" class="aanur-service-row-link-overlay" aria-label="<?php echo esc_attr( $s['title'] ); ?>">
+						<?php echo esc_html( $s['title'] ); ?>
+					</a>
+
+					<div class="aanur-service-num">
+						<?php echo esc_html( $s['n'] ); ?>
+					</div>
+					<div style="flex: 2 1 380px;">
+						<h3 class="d aanur-service-title">
+							<a href="<?php echo esc_url( $s['link'] ); ?>" style="color: inherit; text-decoration: none;">
+								<?php echo esc_html( $s['title'] ); ?>
+							</a>
+							<span class="aanur-service-arrow" aria-hidden="true">↗</span>
+						</h3>
+						<p style="margin: 10px 0 0; color: #4A4F5C; font-size: 16px; line-height: 1.6; max-width: 520px;">
+							<?php echo esc_html( $s['desc'] ); ?>
+						</p>
+
+						<!-- Mobile & Tablet inline preview image -->
+						<div class="aanur-service-mobile-thumb">
+							<img src="<?php echo esc_url( $s['image'] ); ?>" alt="<?php echo esc_attr( $s['title'] ); ?>" loading="lazy" width="600" height="360">
+						</div>
+					</div>
+					<div style="flex: 1 1 280px; display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 3;">
+						<?php foreach ( $s['tags'] as $t ) : ?>
+							<a href="<?php echo esc_url( $s['link'] ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $t ); ?></span></a>
+						<?php endforeach; ?>
+					</div>
 				</div>
-				<div style="flex: 2 1 380px;">
-					<h3 class="d" style="margin: 0; font-size: 32px; font-weight: 700; color: #0B0D12;">
-						<a href="<?php echo esc_url( $s['link'] ); ?>" style="color: inherit; text-decoration: none;">
-							<?php echo esc_html( $s['title'] ); ?>
-						</a>
-					</h3>
-					<p style="margin: 10px 0 0; color: #4A4F5C; font-size: 16px; line-height: 1.6; max-width: 520px;">
-						<?php echo esc_html( $s['desc'] ); ?>
-					</p>
-				</div>
-				<div style="flex: 1 1 280px; display: flex; gap: 8px; flex-wrap: wrap;">
-					<?php foreach ( $s['tags'] as $t ) : ?>
-						<a href="<?php echo esc_url( $s['link'] ); ?>" style="text-decoration: none;"><span class="tag"><?php echo esc_html( $t ); ?></span></a>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		<?php endforeach; ?>
+			<?php endforeach; ?>
+		</div>
 	</section>
 
 	<!-- 6. Why Teams Choose Us Section -->
