@@ -292,13 +292,13 @@ class Aanur_Hero_Widget extends Widget_Base {
 		<section id="top" class="wrap aanur-light-hero">
 			<div style="display: flex; gap: 48px; align-items: flex-end; flex-wrap: wrap;">
 				<<?php echo $heading_tag; ?> class="d aanur-light-hero-title">
-					<?php echo esc_html( $heading_clean ); ?><?php if ( $has_dot ) : ?><span style="color: var(--aanur-light-accent-text, #C2410C);">.</span><?php endif; ?>
+					<?php echo esc_html( $heading_clean ); ?><?php if ( $has_dot ) : ?><span style="color: var(--aanur-light-accent-text, #B8340A);">.</span><?php endif; ?>
 				</<?php echo $heading_tag; ?>>
 
 				<div style="flex: 1 1 240px; font-size: 14px; line-height: 1.6; color: #4A4F5C;">
 					<?php if ( ! empty( $settings['studio_badge'] ) ) : ?>
 					<div style="display: flex; align-items: center; gap: 8px; color: #0B0D12; margin-bottom: 8px; font-weight: 500;">
-						<span style="width: 8px; height: 8px; border-radius: 50%; background: #E8461A; display: inline-block;"></span>
+						<span style="width: 8px; height: 8px; border-radius: 50%; background: #D94312; display: inline-block;"></span>
 						<?php echo esc_html( $settings['studio_badge'] ); ?>
 					</div>
 					<?php endif; ?>
@@ -327,7 +327,7 @@ class Aanur_Hero_Widget extends Widget_Base {
 					</a>
 					<?php endif; ?>
 					<?php if ( ! empty( $settings['btn_text'] ) ) : ?>
-					<a href="<?php echo esc_url( $pri_url ); ?>" style="background: #E8461A; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 24px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center;">
+					<a href="<?php echo esc_url( $pri_url ); ?>" style="background: #D94312; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 12px 24px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center;">
 						<?php echo esc_html( $settings['btn_text'] ); ?> &rarr;
 					</a>
 					<?php endif; ?>
@@ -382,7 +382,7 @@ class Aanur_Hero_Widget extends Widget_Base {
 									<div style="grid-column: span 3; background: #12151C; border: 1px solid #262A35; border-radius: 10px; height: 96px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
 										<div style="height: 8px; width: 60%; background: #262A35; border-radius: 4px;"></div>
 										<div style="height: 8px; width: 85%; background: #262A35; border-radius: 4px;"></div>
-										<div style="height: 8px; width: 40%; background: #E8461A; border-radius: 4px;"></div>
+										<div style="height: 8px; width: 40%; background: #D94312; border-radius: 4px;"></div>
 									</div>
 								</div>
 							<?php endif; ?>

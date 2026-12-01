@@ -333,7 +333,7 @@ class Aanur_Pricing_Table_Widget extends Widget_Base {
 						<?php echo esc_html( $settings['subtitle'] ); ?>
 					</p>
 					<?php if ( ! empty( $settings['compare_text'] ) ) : ?>
-					<a href="<?php echo esc_url( $cmp_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+					<a href="<?php echo esc_url( $cmp_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312; color: #0B0D12; text-decoration: none;">
 						<?php echo esc_html( $settings['compare_text'] ); ?>
 					</a>
 					<?php endif; ?>
@@ -358,7 +358,7 @@ class Aanur_Pricing_Table_Widget extends Widget_Base {
 					?>
 						<div style="background: #0B0D12; color: #F4F3EF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative;">
 							<?php if ( ! empty( $plan['badge_text'] ) ) : ?>
-							<div style="position: absolute; top: 24px; right: 24px; background: #E8461A; color: #0B0D12; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;">
+							<div style="position: absolute; top: 24px; right: 24px; background: #D94312; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;">
 								<?php echo esc_html( $plan['badge_text'] ); ?>
 							</div>
 							<?php endif; ?>

@@ -227,7 +227,7 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 			<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end;">
 				<div>
 					<?php if ( ! empty( $settings['rating_label'] ) ) : ?>
-					<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #C2410C; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px;">
+					<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #B8340A; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px;">
 						<span style="color: #FFB703;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
 						<span><?php echo esc_html( $settings['rating_label'] ); ?></span>
 					</div>

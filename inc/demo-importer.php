@@ -35,11 +35,11 @@ class Aanur_Demo_Importer {
 		global $pagenow;
 		if ( 'themes.php' === $pagenow && isset( $_GET['activated'] ) ) {
 			?>
-			<div class="notice notice-success is-dismissible" style="border-left-color: #E8461A;">
+			<div class="notice notice-success is-dismissible" style="border-left-color: #D94312;">
 				<p>
 					<strong><?php esc_html_e( 'Welcome to Aanur!', 'aanur' ); ?></strong>
 					<?php esc_html_e( 'Get your website up and running in seconds with our one-click setup.', 'aanur' ); ?>
-					<a href="<?php echo esc_url( admin_url( 'themes.php?page=aanur-setup' ) ); ?>" class="button button-primary" style="margin-left: 10px; background: #E8461A; border-color: #E8461A;">
+					<a href="<?php echo esc_url( admin_url( 'themes.php?page=aanur-setup' ) ); ?>" class="button button-primary" style="margin-left: 10px; background: #D94312; border-color: #D94312;">
 						<?php esc_html_e( 'Run Aanur Setup', 'aanur' ); ?>
 					</a>
 				</p>
@@ -54,16 +54,7 @@ class Aanur_Demo_Importer {
 		<div class="wrap" style="max-width: 900px; margin-top: 30px;">
 			<div style="background: #0B0D12; color: #F4F3EF; padding: 40px; border-radius: 16px; border: 1px solid #262A35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
 				<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 24px;">
-					<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-						<defs>
-							<linearGradient id="demo_ag" x1="0" y1="1" x2="1" y2="0">
-								<stop offset="0" stop-color="#E8461A"></stop>
-								<stop offset="1" stop-color="#C2410C"></stop>
-							</linearGradient>
-						</defs>
-						<path d="M4 28 L16 4 L28 28" fill="none" stroke="url(#demo_ag)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
-						<path d="M10 20 L22 20" stroke="url(#demo_ag)" stroke-width="3.6" stroke-linecap="round"></path>
-					</svg>
+					<?php echo function_exists( 'aanur_logo_mark_svg' ) ? aanur_logo_mark_svg( 42, '#D94312' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<h1 style="margin: 0; font-size: 28px; font-weight: 700; color: #F4F3EF;"><?php esc_html_e( 'Aanur Theme Setup & Demo Import', 'aanur' ); ?></h1>
 				</div>
 
@@ -72,10 +63,10 @@ class Aanur_Demo_Importer {
 				</p>
 
 				<?php if ( isset( $_GET['import_status'] ) && 'success' === $_GET['import_status'] ) : ?>
-					<div style="background: rgba(232, 70, 26, 0.12); border: 1px solid #E8461A; color: #F4F3EF; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
+					<div style="background: rgba(232, 70, 26, 0.12); border: 1px solid #D94312; color: #F4F3EF; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
 						<strong><?php esc_html_e( 'Demo setup completed successfully!', 'aanur' ); ?></strong>
 						<div style="margin-top: 12px; display: flex; gap: 12px;">
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" class="button" style="background: #E8461A; color: #FFFFFF; border: 0; font-weight: 600;">
+							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" class="button" style="background: #D94312; color: #FFFFFF; border: 0; font-weight: 600;">
 								<?php esc_html_e( 'View Live Site', 'aanur' ); ?> &rarr;
 							</a>
 							<?php
@@ -103,7 +94,7 @@ class Aanur_Demo_Importer {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="aanur_import_demo">
 					<?php wp_nonce_field( 'aanur_demo_import_nonce' ); ?>
-					<button type="submit" class="button button-primary" style="background: #E8461A; border-color: #E8461A; font-size: 16px; padding: 10px 24px; height: auto; border-radius: 999px; font-weight: 600; cursor: pointer;">
+					<button type="submit" class="button button-primary" style="background: #D94312; border-color: #D94312; font-size: 16px; padding: 10px 24px; height: auto; border-radius: 999px; font-weight: 600; cursor: pointer;">
 						<?php echo $imported ? esc_html__( 'Re-run One-Click Demo Setup', 'aanur' ) : esc_html__( 'Run One-Click Demo Setup', 'aanur' ); ?>
 					</button>
 				</form>

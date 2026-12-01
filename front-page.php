@@ -47,11 +47,11 @@ else :
 	<section id="top" class="wrap aanur-light-hero">
 		<div style="display: flex; gap: 48px; align-items: flex-end; flex-wrap: wrap;">
 			<h1 class="d aanur-light-hero-title">
-				<?php esc_html_e( 'We design, build and grow digital products', 'aanur' ); ?><span style="color: var(--aanur-light-accent-text, #C2410C);">.</span>
+				<?php esc_html_e( 'We design, build and grow digital products', 'aanur' ); ?><span style="color: var(--aanur-light-accent-text, #B8340A);">.</span>
 			</h1>
 			<div style="flex: 1 1 240px; font-size: 14px; line-height: 1.6; color: #4A4F5C;">
 				<div style="display: flex; align-items: center; gap: 8px; color: #0B0D12; margin-bottom: 8px; font-weight: 500;">
-					<span style="width: 8px; height: 8px; border-radius: 50%; background: #E8461A; display: inline-block;"></span>
+					<span style="width: 8px; height: 8px; border-radius: 50%; background: #D94312; display: inline-block;"></span>
 					<?php esc_html_e( 'Product & engineering studio', 'aanur' ); ?>
 				</div>
 				<?php esc_html_e( 'Working with teams in the US, UK, Canada, Australia, NZ, Switzerland & Korea', 'aanur' ); ?>
@@ -66,7 +66,7 @@ else :
 				<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" style="border: 1px solid #D3D1CA; font-weight: 600; font-size: 15px; padding: 12px 24px; min-height: 44px; border-radius: 999px; color: #0B0D12; background: transparent; display: inline-flex; align-items: center;">
 					<?php esc_html_e( 'See selected work', 'aanur' ); ?>
 				</a>
-				<a href="<?php echo esc_url( aanur_section_url( 'contact', '#contact' ) ); ?>" style="background: #E8461A; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 24px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center;">
+				<a href="<?php echo esc_url( aanur_section_url( 'contact', '#contact' ) ); ?>" style="background: #D94312; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 12px 24px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center;">
 					<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
 				</a>
 				<?php
@@ -108,7 +108,7 @@ else :
 						<div style="grid-column: span 3; background: #12151C; border: 1px solid #262A35; border-radius: 10px; height: 96px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
 							<div style="height: 8px; width: 60%; background: #262A35; border-radius: 4px;"></div>
 							<div style="height: 8px; width: 85%; background: #262A35; border-radius: 4px;"></div>
-							<div style="height: 8px; width: 40%; background: #E8461A; border-radius: 4px;"></div>
+							<div style="height: 8px; width: 40%; background: #D94312; border-radius: 4px;"></div>
 						</div>
 					</div>
 				</div>
@@ -142,7 +142,7 @@ else :
 			<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1;">
 				<?php esc_html_e( 'Selected work', 'aanur' ); ?>
 			</h2>
-			<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12;">
+			<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312; color: #0B0D12;">
 				<?php esc_html_e( 'All case studies →', 'aanur' ); ?>
 			</a>
 		</div>
@@ -305,7 +305,7 @@ else :
 				<p style="margin: 0; max-width: 380px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
 					<?php esc_html_e( 'Take one discipline or all four. Every project ships accessible, fast and search-ready.', 'aanur' ); ?>
 				</p>
-				<a href="<?php echo esc_url( aanur_section_url( 'services', '#services' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+				<a href="<?php echo esc_url( aanur_section_url( 'services', '#services' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312; color: #0B0D12; text-decoration: none;">
 					<?php esc_html_e( 'View all services →', 'aanur' ); ?>
 				</a>
 			</div>
@@ -424,7 +424,7 @@ else :
 				foreach ( $why_data as $y ) :
 					?>
 					<div style="border-top: 1px solid #E4E3DE; padding-top: 20px;">
-						<div style="font-size: 14px; color: var(--aanur-light-accent-text, #C2410C); font-weight: 700;">
+						<div style="font-size: 14px; color: var(--aanur-light-accent-text, #B8340A); font-weight: 700;">
 							<?php echo esc_html( $y['n'] ); ?>
 						</div>
 						<h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600; color: #0B0D12;">
@@ -451,7 +451,7 @@ else :
 				<p style="margin: 0; max-width: 420px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
 					<?php esc_html_e( 'Weekly demos, a shared roadmap and one product lead you talk to directly.', 'aanur' ); ?>
 				</p>
-				<a href="<?php echo esc_url( aanur_section_url( 'process', '#process' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+				<a href="<?php echo esc_url( aanur_section_url( 'process', '#process' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312; color: #0B0D12; text-decoration: none;">
 					<?php esc_html_e( 'Explore our process →', 'aanur' ); ?>
 				</a>
 			</div>
@@ -518,7 +518,7 @@ else :
 				<p style="margin: 0; max-width: 380px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
 					<?php esc_html_e( 'Fixed scope for projects, a monthly retainer for ongoing work. Prices in USD.', 'aanur' ); ?>
 				</p>
-				<a href="<?php echo esc_url( aanur_section_url( 'pricing', '#pricing' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+				<a href="<?php echo esc_url( aanur_section_url( 'pricing', '#pricing' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312; color: #0B0D12; text-decoration: none;">
 					<?php esc_html_e( 'Compare all pricing →', 'aanur' ); ?>
 				</a>
 			</div>
@@ -547,7 +547,7 @@ else :
 
 			<!-- Model 2: Product Build (Featured Dark Card) -->
 			<div style="background: #0B0D12; color: #F4F3EF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative;">
-				<div style="position: absolute; top: 24px; right: 24px; background: #E8461A; color: #0B0D12; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;">
+				<div style="position: absolute; top: 24px; right: 24px; background: #D94312; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;">
 					<?php esc_html_e( 'Most popular', 'aanur' ); ?>
 				</div>
 				<div>
@@ -636,7 +636,7 @@ else :
 	<section id="reviews" class="wrap aanur-light-reviews-section">
 		<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end;">
 			<div>
-				<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #C2410C; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px;">
+				<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #B8340A; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px;">
 					<span style="color: #FFB703;">★ ★ ★ ★ ★</span>
 					<span>5.0 / 5.0 Rating</span>
 				</div>
@@ -729,7 +729,7 @@ else :
 				</h2>
 				<p style="color: #4A4F5C; font-size: 15px; margin-top: 16px;">
 					<?php esc_html_e( 'Something else?', 'aanur' ); ?>
-					<a href="<?php echo esc_url( aanur_section_url( 'contact', '#contact' ) ); ?>" class="aanur-light-inline-link" style="color: #0B0D12; font-weight: 600; border-bottom: 2px solid #E8461A; text-decoration: none;">
+					<a href="<?php echo esc_url( aanur_section_url( 'contact', '#contact' ) ); ?>" class="aanur-light-inline-link" style="color: #0B0D12; font-weight: 600; border-bottom: 2px solid #D94312; text-decoration: none;">
 						<?php esc_html_e( 'Ask us.', 'aanur' ); ?>
 					</a>
 				</p>
@@ -782,7 +782,7 @@ else :
 		<div class="aanur-light-contact-box">
 			<div style="flex: 1 1 320px;">
 				<h2 class="d" style="margin: 0; font-size: clamp(38px, 4.5vw, 60px); font-weight: 700; line-height: 1;">
-					<?php esc_html_e( 'Let\'s build what\'s next', 'aanur' ); ?><span style="color: var(--aanur-light-accent-text, #C2410C);">.</span>
+					<?php esc_html_e( 'Let\'s build what\'s next', 'aanur' ); ?><span style="color: var(--aanur-light-accent-text, #B8340A);">.</span>
 				</h2>
 				<p style="color: #4A4F5C; font-size: 16px; line-height: 1.6; margin-top: 20px;">
 					<?php esc_html_e( 'Tell us about your product. We reply within one business day with next steps and a call slot in your time zone.', 'aanur' ); ?>
@@ -851,7 +851,7 @@ else :
 					<textarea class="in" id="inquiry-message" name="message" rows="4" placeholder="<?php esc_attr_e( 'Briefly describe your goals, timeline, and requirements...', 'aanur' ); ?>"></textarea>
 				</label>
 
-				<button type="submit" style="align-self: flex-start; background: #E8461A; color: #0B0D12; border: 0; font: inherit; font-weight: 600; font-size: 15px; padding: 15px 28px; border-radius: 999px; min-height: 48px; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;">
+				<button type="submit" style="align-self: flex-start; background: #D94312; color: #FFFFFF; border: 0; font: inherit; font-weight: 600; font-size: 15px; padding: 15px 28px; border-radius: 999px; min-height: 48px; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;">
 					<?php esc_html_e( 'Send enquiry →', 'aanur' ); ?>
 				</button>
 

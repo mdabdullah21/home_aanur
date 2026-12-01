@@ -67,7 +67,7 @@ $phases = array(
 						<?php esc_html_e( 'How we work', 'aanur' ); ?>
 					</span>
 					<h1 class="aanur-sub-hero-title">
-						<?php esc_html_e( 'Predictable delivery. No telephone games', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+						<?php esc_html_e( 'Predictable delivery. No telephone games', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 					</h1>
 				</div>
 
@@ -89,7 +89,7 @@ $phases = array(
 	<section class="wrap" style="margin-top: 56px;" aria-label="<?php esc_attr_e( 'Delivery Commitments', 'aanur' ); ?>">
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
 			<div class="aanur-light-card" style="padding: 24px;">
-				<span class="d" style="font-size: 32px; font-weight: 700; color: #C2410C; display: block;">Weekly</span>
+				<span class="d" style="font-size: 32px; font-weight: 700; color: #B8340A; display: block;">Weekly</span>
 				<strong style="display: block; font-size: 15px; color: #0B0D12; margin-top: 6px;"><?php esc_html_e( 'Recorded Staging Demos', 'aanur' ); ?></strong>
 				<p style="margin: 6px 0 0; font-size: 14px; color: #4A4F5C; line-height: 1.5;"><?php esc_html_e( 'Inspect real working software every week — not status slide decks.', 'aanur' ); ?></p>
 			</div>
@@ -119,7 +119,7 @@ $phases = array(
 				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: center;">
 					<div>
 						<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-							<span style="font-size: 15px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $ph['step'] . ' · ' . $ph['name'] ); ?></span>
+							<span style="font-size: 15px; font-weight: 700; color: #B8340A;"><?php echo esc_html( $ph['step'] . ' · ' . $ph['name'] ); ?></span>
 							<span class="tag"><?php echo esc_html( $ph['time'] ); ?></span>
 						</div>
 						<h2 class="d" style="margin: 0; font-size: clamp(24px, 2.8vw, 32px); font-weight: 700; color: #0B0D12;">
@@ -146,7 +146,7 @@ $phases = array(
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Global Timezone Rhythm', 'aanur' ); ?>">
 		<div class="aanur-dark-band" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; align-items: center;">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'Async &amp; Overlap', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #D94312;"><?php esc_html_e( 'Async &amp; Overlap', 'aanur' ); ?></span>
 				<h2 class="d" style="margin: 10px 0 14px; font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; line-height: 1.08; color: #F4F3EF;">
 					<?php esc_html_e( 'Seamless cadence across US, UK, EU &amp; APAC time zones.', 'aanur' ); ?>
 				</h2>

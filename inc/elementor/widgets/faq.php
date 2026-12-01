@@ -199,7 +199,7 @@ class Aanur_FAQ_Widget extends Widget_Base {
 					<p style="color: #4A4F5C; font-size: 15px; margin-top: 16px;">
 						<?php echo esc_html( $settings['subtitle'] ); ?>
 						<?php if ( ! empty( $settings['contact_link_text'] ) ) : ?>
-							<a href="<?php echo esc_url( $link_url ); ?>" class="aanur-light-inline-link" style="color: #0B0D12; font-weight: 600; border-bottom: 2px solid #E8461A; text-decoration: none;">
+							<a href="<?php echo esc_url( $link_url ); ?>" class="aanur-light-inline-link" style="color: #0B0D12; font-weight: 600; border-bottom: 2px solid #D94312; text-decoration: none;">
 								<?php echo esc_html( $settings['contact_link_text'] ); ?>
 							</a>
 						<?php endif; ?>

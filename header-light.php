@@ -115,6 +115,6 @@
 			<?php if ( ! empty( $portal_url ) ) : ?>
 			<a href="<?php echo esc_url( $portal_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Client Portal & Orders ↗', 'aanur' ); ?></a>
 			<?php endif; ?>
-			<a href="<?php echo esc_url( $cta_link ); ?>" style="color: #C2410C; font-weight: 700;"><?php echo esc_html( $cta_text ); ?> &rarr;</a>
+			<a href="<?php echo esc_url( $cta_link ); ?>" style="color: #B8340A; font-weight: 700;"><?php echo esc_html( $cta_text ); ?> &rarr;</a>
 		</div>
 	</header>

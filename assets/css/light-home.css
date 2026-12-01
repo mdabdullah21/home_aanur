@@ -7,9 +7,9 @@
   --aanur-light-bg: #F4F3EF;
   --aanur-light-text: #0B0D12;
   --aanur-light-muted: #4A4F5C;
-  --aanur-light-accent: #E8461A;
-  --aanur-light-accent-text: #C2410C;
-  --aanur-light-btn-text: #0B0D12;
+  --aanur-light-accent: #D94312;
+  --aanur-light-accent-text: #B8340A;
+  --aanur-light-btn-text: #FFFFFF;
   --aanur-light-border: #E4E3DE;
   --aanur-light-border-dark: #D3D1CA;
   --aanur-light-border-legal: #DCDAD3;
@@ -248,14 +248,16 @@ a.tag {
   justify-content: center;
   border: none;
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease;
+  box-shadow: inset 0px 4px 16px 0px rgba(255, 255, 255, 0.25), 0px 2px 8px 0px rgba(0, 0, 0, 0.26);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.22s ease;
 }
 
 .aanur-light-cta-btn:hover,
 .aanur-light-wrapper a.aanur-light-cta-btn:hover,
 .aanur-light-wrapper a.aanur-light-cta-btn:focus-visible {
-  background: #D63D12;
+  background: #B8340A;
   color: var(--aanur-light-btn-text);
+  box-shadow: inset 0px 4px 18px 0px rgba(255, 255, 255, 0.34), 0px 10px 24px 0px rgba(0, 0, 0, 0.28);
   transform: translateY(-1px);
   opacity: 1 !important;
 }
@@ -504,7 +506,7 @@ a.tag {
 }
 
 .aanur-light-work-card:hover .aanur-case-external-icon {
-  color: #E8461A;
+  color: #D94312;
   transform: translate(2px, -2px);
 }
 
@@ -606,7 +608,7 @@ a.tag {
 }
 
 .aanur-light-work-card:hover .aanur-case-title {
-  color: #E8461A;
+  color: #D94312;
 }
 
 .aanur-case-desc {
@@ -1060,14 +1062,14 @@ a.tag {
 
 .aanur-service-num {
   font-size: 15px;
-  color: var(--aanur-light-accent-text, #C2410C);
+  color: var(--aanur-light-accent-text, #B8340A);
   font-weight: 700;
   width: 40px;
   transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .aanur-service-row:hover .aanur-service-num {
-  color: #E8461A;
+  color: #D94312;
 }
 
 .aanur-service-title {
@@ -1082,7 +1084,7 @@ a.tag {
 }
 
 .aanur-service-row:hover .aanur-service-title {
-  color: #E8461A;
+  color: #D94312;
 }
 
 .aanur-service-arrow {
@@ -1090,7 +1092,7 @@ a.tag {
   opacity: 0;
   transform: translateX(-10px) translateY(5px);
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  color: #E8461A;
+  color: #D94312;
   font-size: 26px;
   line-height: 1;
 }
@@ -1183,7 +1185,7 @@ a.tag {
 .aanur-light-footer-link:focus-visible,
 .aanur-light-footer-menu a:hover,
 .aanur-light-footer-menu a:focus-visible {
-  color: #C2410C;
+  color: #B8340A;
 }
 
 .aanur-light-footer-link.aanur-roll-btn:hover,
@@ -1208,7 +1210,7 @@ a.tag {
 
 /* ==========================================================================
    Unified Light Brand System Across All Inner Pages (/services/, /about/, /contact/, 404, Blog)
-   Matches Cream #F4F3EF, Dark Ink #0B0D12, Orange #E8461A / #C2410C
+   Matches Cream #F4F3EF, Dark Ink #0B0D12, Orange #D94312 / #B8340A
    ========================================================================== */
 body.aanur-light-theme .aanur-page-shell {
   background: #F4F3EF;
@@ -1336,7 +1338,7 @@ body.aanur-light-theme .aanur-bottom-cta-box {
 }
 
 body.aanur-light-theme .aanur-bottom-cta-box::before {
-  background: #E8461A !important;
+  background: #D94312 !important;
 }
 
 body.aanur-light-theme .aanur-bottom-cta-box .label,
@@ -1367,7 +1369,7 @@ body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-period {
 }
 
 body.aanur-light-theme .aanur-featured-ribbon {
-  background: #E8461A !important;
+  background: #D94312 !important;
   color: #0B0D12 !important;
 }
 
@@ -1381,7 +1383,7 @@ body.aanur-light-theme .aanur-check-list li::before,
 body.aanur-light-theme .aanur-price-list li::before,
 body.aanur-light-theme .aanur-founder-role,
 body.aanur-light-theme .aanur-principle-num {
-  color: #C2410C !important;
+  color: #B8340A !important;
 }
 
 body.aanur-light-theme .aanur-deliverable-check,
@@ -1391,11 +1393,11 @@ body.aanur-light-theme .aanur-verified-pill,
 body.aanur-light-theme .aanur-availability-badge {
   background: rgba(232, 70, 26, 0.1) !important;
   border-color: rgba(232, 70, 26, 0.25) !important;
-  color: #C2410C !important;
+  color: #B8340A !important;
 }
 
 body.aanur-light-theme .aanur-pulse-dot {
-  background: #E8461A !important;
+  background: #D94312 !important;
   box-shadow: 0 0 8px rgba(232, 70, 26, 0.6) !important;
 }
 
@@ -1409,13 +1411,13 @@ body.aanur-light-theme .aanur-author-avatar-sm {
 body.aanur-light-theme .aanur-step-num-pill {
   background: #EDECE6 !important;
   border-color: #D3D1CA !important;
-  color: #C2410C !important;
+  color: #B8340A !important;
 }
 
 body.aanur-light-theme .aanur-reviews-cta-icon {
   background: rgba(232, 70, 26, 0.12) !important;
   border-color: rgba(232, 70, 26, 0.3) !important;
-  color: #C2410C !important;
+  color: #B8340A !important;
 }
 
 body.aanur-light-theme .aanur-bar-track {
@@ -1428,7 +1430,7 @@ body.aanur-light-theme .aanur-rating-pill strong {
 
 /* Unified Buttons & Inputs */
 body.aanur-light-theme .btn {
-  background: #E8461A;
+  background: #D94312;
   color: #0B0D12;
   min-height: 44px;
   font-size: 15px;
@@ -1452,7 +1454,7 @@ body.aanur-light-theme .btn.btn-outline:hover {
 
 body.aanur-light-theme .link {
   color: #0B0D12;
-  border-bottom: 2px solid #E8461A;
+  border-bottom: 2px solid #D94312;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1474,8 +1476,8 @@ body.aanur-light-theme .aanur-filter-btn.is-active {
 }
 
 body.aanur-light-theme .aanur-service-pill:hover {
-  border-color: #E8461A !important;
-  color: #C2410C !important;
+  border-color: #D94312 !important;
+  color: #B8340A !important;
 }
 
 body.aanur-light-theme .aanur-input,
@@ -1491,9 +1493,9 @@ body.aanur-light-theme .aanur-radio-chip span {
 
 body.aanur-light-theme .aanur-check-chip input:checked+span,
 body.aanur-light-theme .aanur-radio-chip input:checked+span {
-  border-color: #C2410C !important;
+  border-color: #B8340A !important;
   background: rgba(232, 70, 26, 0.1) !important;
-  color: #C2410C !important;
+  color: #B8340A !important;
 }
 
 body.aanur-light-theme .aanur-faq-accordion details {
@@ -1534,7 +1536,7 @@ body.aanur-light-theme .rank-math-breadcrumb a {
 
 body.aanur-light-theme .aanur-breadcrumbs a:hover,
 body.aanur-light-theme .rank-math-breadcrumb a:hover {
-  color: #C2410C;
+  color: #B8340A;
 }
 
 body.aanur-light-theme .rank-math-breadcrumb .last {
@@ -1599,7 +1601,7 @@ body.aanur-light-theme select:focus-visible,
 .aanur-reviews-more-btn:focus-visible,
 #aanur-whatsapp-widget a:focus-visible,
 #aanur-whatsapp-widget button:focus-visible {
-  outline: 2px solid #E8461A !important;
+  outline: 2px solid #D94312 !important;
   outline-offset: 3px !important;
 }
 
@@ -1717,7 +1719,7 @@ body.aanur-light-theme .aanur-article-content > p {
 .aanur-light-wrapper a.aanur-btn-primary-light,
 .aanur-light-wrapper a.aanur-btn-primary-light:visited {
   background: var(--aanur-light-accent);
-  color: var(--aanur-light-text);
+  color: var(--aanur-light-btn-text);
   font-weight: 600;
   font-size: 15px;
   padding: 12px 24px;
@@ -1730,14 +1732,16 @@ body.aanur-light-theme .aanur-article-content > p {
   gap: 8px;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  box-shadow: inset 0px 4px 16px 0px rgba(255, 255, 255, 0.25), 0px 2px 8px 0px rgba(0, 0, 0, 0.26);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.22s ease;
 }
 
 .aanur-btn-primary-light:hover,
 .aanur-light-wrapper a.aanur-btn-primary-light:hover,
 .aanur-light-wrapper a.aanur-btn-primary-light:focus-visible {
-  background: #D63D12;
-  color: var(--aanur-light-text);
+  background: #B8340A;
+  color: var(--aanur-light-btn-text);
+  box-shadow: inset 0px 4px 18px 0px rgba(255, 255, 255, 0.34), 0px 10px 24px 0px rgba(0, 0, 0, 0.28);
   opacity: 1 !important;
 }
 
@@ -2172,9 +2176,282 @@ body.aanur-light-theme .aanur-wa-send-btn {
   .aanur-wa-pill-btn:hover .aanur-roll-char,
   .aanur-btn-primary-light:hover .aanur-roll-char,
   .aanur-btn-outline-light:hover .aanur-roll-char,
-  .aanur-light-cta-btn:hover .aanur-roll-char {
+  .aanur-light-cta-btn:hover .aanur-roll-char,
+  .aanur-dock-cta:hover .aanur-roll-char {
     transform: none !important;
     transition: none !important;
     text-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   Trexalab Button & Card Box Shadows + Brand #D94312 Polish
+   ========================================================================== */
+.aanur-light-hero a[href*="contact"],
+#aanur-light-contact-form button[type="submit"],
+.aanur-light-wrapper a[style*="background: #D94312"] {
+  box-shadow: inset 0px 4px 16px 0px rgba(255, 255, 255, 0.25), 0px 2px 8px 0px rgba(0, 0, 0, 0.26) !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background-color 0.18s ease;
+}
+
+.aanur-light-hero a[href*="contact"]:hover,
+#aanur-light-contact-form button[type="submit"]:hover,
+.aanur-light-wrapper a[style*="background: #D94312"]:hover {
+  box-shadow: inset 0px 4px 18px 0px rgba(255, 255, 255, 0.34), 0px 10px 24px 0px rgba(0, 0, 0, 0.28) !important;
+  transform: translateY(-1px);
+  opacity: 1 !important;
+}
+
+.aanur-light-hero a[href*="work"],
+.aanur-wa-pill-btn.is-light,
+.aanur-wa-pill-btn.is-dark,
+.aanur-btn-outline-light,
+.chip,
+.aanur-reviews-more-btn,
+.aanur-light-header a[href*="portal"] {
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.10), inset 0px 2px 6px 0px rgba(255, 255, 255, 0.90) !important;
+  transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.18s ease;
+}
+
+.aanur-light-hero a[href*="work"]:hover,
+.aanur-btn-outline-light:hover,
+.chip:hover,
+.aanur-reviews-more-btn:hover,
+.aanur-light-header a[href*="portal"]:hover {
+  box-shadow: 0px 10px 22px 0px rgba(0, 0, 0, 0.13), inset 0px 2px 8px 0px rgba(255, 255, 255, 0.96) !important;
+  transform: translateY(-1px);
+  opacity: 1 !important;
+}
+
+.aanur-light-showreel-card,
+.aanur-case-mockup-frame,
+.aanur-light-review-card,
+.aanur-light-contact-box,
+.aanur-light-card,
+.aanur-cross-link-card {
+  box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.08), 0px 2px 4px 0px rgba(0, 0, 0, 0.06), inset 0px 4px 16px 0px rgba(255, 255, 255, 0.65) !important;
+}
+
+.aanur-light-work-card:hover .aanur-case-mockup-frame,
+.aanur-light-review-card:hover,
+.aanur-light-card:hover,
+.aanur-cross-link-card:hover {
+  box-shadow: 0px 18px 44px 0px rgba(0, 0, 0, 0.13), 0px 4px 10px 0px rgba(0, 0, 0, 0.08), inset 0px 4px 16px 0px rgba(255, 255, 255, 0.88) !important;
+}
+
+.aanur-dark-band,
+.aanur-dark-band-surface,
+body.aanur-light-theme .aanur-price-card.is-featured {
+  box-shadow: inset 0px 4px 16px 0px rgba(255, 255, 255, 0.16), 0px 14px 36px 0px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* ==========================================================================
+   Trexalab-Style Floating Bottom Dock Pill ("Logo | Book a call | Menu")
+   ========================================================================== */
+.aanur-dock-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 9980;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.aanur-dock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0px 12px 34px 0px rgba(0, 0, 0, 0.16), 0px 2px 6px 0px rgba(0, 0, 0, 0.10), inset 0px 2px 8px rgba(255, 255, 255, 0.95);
+}
+
+.aanur-dock-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0B0D12;
+  color: #D94312;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: inset 0px 4px 12px 0px rgba(255, 255, 255, 0.22), 0px 2px 6px 0px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease;
+}
+
+.aanur-dock-circle:hover,
+.aanur-dock-circle:focus-visible {
+  background: #171B24;
+  transform: translateY(-1px);
+  box-shadow: inset 0px 4px 14px 0px rgba(255, 255, 255, 0.30), 0px 6px 14px 0px rgba(0, 0, 0, 0.28);
+  opacity: 1 !important;
+}
+
+.aanur-dock-bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 16px;
+}
+
+.aanur-dock-bars span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #D94312;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+.aanur-dock-menu-btn.is-open .aanur-dock-bars span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.aanur-dock-menu-btn.is-open .aanur-dock-bars span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.aanur-dock-cta,
+a.aanur-dock-cta,
+a.aanur-dock-cta:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 14px;
+  background: #0B0D12;
+  color: #FFFFFF !important;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0px 4px 16px 0px rgba(255, 255, 255, 0.25), 0px 2px 8px 0px rgba(0, 0, 0, 0.26);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.18s ease;
+}
+
+.aanur-dock-cta .aanur-roll-char {
+  color: #FFFFFF;
+}
+
+.aanur-dock-cta:hover,
+.aanur-dock-cta:focus-visible,
+a.aanur-dock-cta:hover,
+a.aanur-dock-cta:focus-visible {
+  background: #171B24;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: inset 0px 4px 18px 0px rgba(255, 255, 255, 0.34), 0px 10px 22px 0px rgba(0, 0, 0, 0.28);
+  opacity: 1 !important;
+}
+
+.aanur-dock-cta:hover .aanur-roll-char,
+.aanur-dock-cta:focus-visible .aanur-roll-char {
+  transform: translate3d(0, -1.35em, 0);
+}
+
+/* Floating Quick Menu Popover above Dock */
+.aanur-dock-popover {
+  display: none;
+  width: min(300px, calc(100vw - 32px));
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0px 24px 60px rgba(0, 0, 0, 0.22), 0px 4px 12px rgba(0, 0, 0, 0.08), inset 0px 2px 8px rgba(255, 255, 255, 0.95);
+}
+
+.aanur-dock-popover.is-open {
+  display: block;
+}
+
+.aanur-dock-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(11, 13, 18, 0.08);
+  font-size: 13px;
+  font-weight: 700;
+  color: #4A4F5C;
+}
+
+.aanur-dock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #15803D;
+}
+
+.aanur-dock-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+}
+
+.aanur-dock-popover-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aanur-dock-popover-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: #0B0D12;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.aanur-dock-popover-links a:hover,
+.aanur-dock-popover-links a:focus-visible {
+  background: rgba(217, 67, 18, 0.10);
+  color: #B8340A;
+}
+
+.aanur-dock-popover-links a.aanur-dock-wa-row {
+  margin-top: 6px;
+  background: #0B0D12;
+  color: #FFFFFF;
+  justify-content: center;
+  box-shadow: inset 0px 3px 12px rgba(255, 255, 255, 0.22), 0px 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.aanur-dock-popover-links a.aanur-dock-wa-row:hover {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+@media (max-width: 640px) {
+  .aanur-dock-wrap {
+    bottom: 14px;
+  }
+
+  body.aanur-light-theme .aanur-wa-widget {
+    bottom: 82px !important;
+    right: 16px !important;
   }
 }

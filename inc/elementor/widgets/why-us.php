@@ -140,7 +140,7 @@ class Aanur_Why_Us_Widget extends Widget_Base {
 				<div style="flex: 2 1 600px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 32px;">
 					<?php foreach ( $settings['cards'] as $card ) : ?>
 						<div style="border-top: 1px solid #E4E3DE; padding-top: 20px;">
-							<div style="font-size: 14px; color: var(--aanur-light-accent-text, #C2410C); font-weight: 700;">
+							<div style="font-size: 14px; color: var(--aanur-light-accent-text, #B8340A); font-weight: 700;">
 								<?php echo esc_html( $card['number'] ); ?>
 							</div>
 							<h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600; color: #0B0D12;">

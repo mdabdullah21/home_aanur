@@ -39,18 +39,35 @@ function aanur_section_url( $page_slug, $home_anchor = '' ) {
 }
 
 /**
- * Render Brand Logo (Custom Logo or Monogram SVG + Text)
- * Unified Brand Orange (#E8461A) across homepage and all inner pages.
+ * Render Official Aanur Ribbon 'A' Brand Mark SVG (Traced from logo_2_orange_brand.pdf)
+ */
+function aanur_logo_mark_svg( $width = 36, $color = '#D94312', $class = '' ) {
+	$width  = absint( $width ) ?: 36;
+	$height = (int) round( $width * ( 521 / 915 ) );
+	$cls    = $class ? ' class="' . esc_attr( $class ) . '"' : '';
+	ob_start();
+	?>
+	<svg<?php echo $cls; ?> width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" viewBox="0 0 915 521" fill="none" aria-hidden="true" style="flex-shrink: 0; display: block;">
+		<g fill="<?php echo esc_attr( $color ); ?>">
+			<path d="M378,12 L533,12 L534,13 L544,13 L566,19 L583,29 L591,36 L601,48 L625,83 L902,497 L903,501 L893,507 L885,509 L763,509 L744,506 L732,502 L718,495 L703,484 L691,472 L675,452 L457,140 L406,73 L363,26 L362,19 L365,15 L369,13 L377,13 Z"/>
+			<path d="M345,156 L439,157 L440,162 L409,201 L256,432 L241,454 L226,472 L216,481 L200,492 L181,501 L159,507 L149,508 L28,508 L22,507 L16,504 L12,500 L12,496 L179,249 L210,206 L227,189 L236,182 L250,173 L265,166 L284,160 L303,157 L344,157 Z"/>
+			<path d="M460,317 L491,318 L508,321 L521,325 L547,338 L567,353 L578,364 L590,379 L671,494 L678,506 L675,509 L539,509 L530,508 L507,502 L491,494 L475,482 L452,456 L415,403 L392,378 L370,362 L348,352 L342,351 L339,347 L344,342 L356,336 L368,331 L395,323 L433,318 L459,318 Z"/>
+		</g>
+	</svg>
+	<?php
+	return trim( ob_get_clean() );
+}
+
+/**
+ * Render Brand Logo (Custom Logo or Official Brand Mark + Wordmark)
+ * Unified Official Brand Orange (#D94312) across homepage and all inner pages.
  */
 function aanur_site_logo() {
 	if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) {
 		the_custom_logo();
 	} else {
+		echo aanur_logo_mark_svg( 38, '#D94312' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		?>
-		<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink: 0">
-			<path d="M4 28 L16 4 L28 28" fill="none" stroke="#E8461A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-			<path d="M10 20 L22 20" stroke="#E8461A" stroke-width="4" stroke-linecap="round"></path>
-		</svg>
 		<span class="d aanur-brand-title"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?></span>
 		<?php
 	}
@@ -861,10 +878,7 @@ function aanur_whatsapp_widget() {
 			<div class="aanur-wa-header">
 				<div class="aanur-wa-avatar-wrap">
 					<div class="aanur-wa-avatar">
-						<svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
-							<path d="M4 28 L16 4 L28 28" fill="none" stroke="#E8461A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path>
-							<path d="M10 20 L22 20" stroke="#E8461A" stroke-width="3.8" stroke-linecap="round"></path>
-						</svg>
+						<?php echo aanur_logo_mark_svg( 24, '#D94312' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<span class="aanur-wa-status-online" title="<?php esc_attr_e( 'Online now', 'aanur' ); ?>"></span>
 					</div>
 					<div>
@@ -982,12 +996,12 @@ function aanur_render_related_disciplines( $exclude_slug = '' ) {
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Explore Core Disciplines', 'aanur' ); ?>">
 		<div class="aanur-section-head-split" style="margin-bottom: 24px;">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Studio Capabilities', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #B8340A;"><?php esc_html_e( 'Studio Capabilities', 'aanur' ); ?></span>
 				<h2 class="aanur-section-display" style="margin-top: 6px; font-size: clamp(28px, 3.6vw, 42px);">
-					<?php esc_html_e( 'All four disciplines under one roof', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+					<?php esc_html_e( 'All four disciplines under one roof', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 				</h2>
 			</div>
-			<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A;">
+			<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312;">
 				<?php esc_html_e( 'Explore all services →', 'aanur' ); ?>
 			</a>
 		</div>
@@ -1000,7 +1014,7 @@ function aanur_render_related_disciplines( $exclude_slug = '' ) {
 			?>
 			<a href="<?php echo esc_url( $d['url'] ); ?>" class="aanur-cross-link-card">
 				<div>
-					<span style="font-size: 14px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $d['num'] ); ?></span>
+					<span style="font-size: 14px; font-weight: 700; color: #B8340A;"><?php echo esc_html( $d['num'] ); ?></span>
 					<h3 class="d" style="margin: 10px 0 8px; font-size: 20px; font-weight: 700; color: #0B0D12;">
 						<?php echo esc_html( $d['title'] ); ?>
 					</h3>
@@ -1036,11 +1050,11 @@ function aanur_render_bottom_cta( $headline = '', $subcopy = '', $eyebrow = '' )
 		<div class="aanur-dark-band" style="display: flex; align-items: center; justify-content: space-between; gap: 36px; flex-wrap: wrap;">
 			<div style="flex: 2 1 420px;">
 				<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #AEB7C8; margin-bottom: 14px;">
-					<span style="width: 8px; height: 8px; border-radius: 50%; background: #E8461A; display: inline-block;"></span>
+					<span style="width: 8px; height: 8px; border-radius: 50%; background: #D94312; display: inline-block;"></span>
 					<?php echo esc_html( $eyebrow ); ?>
 				</div>
 				<h2 class="d" style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.05; color: #F4F3EF;">
-					<?php echo esc_html( rtrim( $headline, '.' ) ); ?><span style="color: #E8461A;">.</span>
+					<?php echo esc_html( rtrim( $headline, '.' ) ); ?><span style="color: #D94312;">.</span>
 				</h2>
 				<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.65; color: #AEB7C8; max-width: 60ch;">
 					<?php echo esc_html( $subcopy ); ?>
@@ -1057,5 +1071,58 @@ function aanur_render_bottom_cta( $headline = '', $subcopy = '', $eyebrow = '' )
 			</div>
 		</div>
 	</section>
+	<?php
+}
+
+/**
+ * Render Trexalab-Inspired Floating Bottom Dock Pill ("Logo | Book a call | Menu")
+ */
+function aanur_floating_dock() {
+	if ( is_page_template( 'template-home2.php' ) ) {
+		return;
+	}
+	$book_url   = function_exists( 'aanur_section_url' ) ? aanur_section_url( 'contact', '#contact' ) : home_url( '/contact/' );
+	$portal_url = get_theme_mod( 'aanur_portal_url', 'https://portal.aanur.com' );
+	$wa_digits  = preg_replace( '/[^0-9]/', '', (string) get_theme_mod( 'aanur_whatsapp_number', '15550199283' ) );
+	$wa_href    = $wa_digits ? 'https://wa.me/' . $wa_digits : $book_url;
+	?>
+	<div class="aanur-dock-wrap" id="aanur-floating-dock" role="navigation" aria-label="<?php esc_attr_e( 'Quick Studio Bar', 'aanur' ); ?>">
+		<!-- Quick Popover Menu above Dock -->
+		<div class="aanur-dock-popover" id="aanur-dock-popover" aria-hidden="true">
+			<div class="aanur-dock-popover-head">
+				<span><?php esc_html_e( 'Navigate Aanur', 'aanur' ); ?></span>
+				<span class="aanur-dock-status"><span class="aanur-dock-status-dot"></span><?php esc_html_e( 'Available', 'aanur' ); ?></span>
+			</div>
+			<div class="aanur-dock-popover-links">
+				<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>"><?php esc_html_e( 'Work & Case Studies', 'aanur' ); ?></a>
+				<a href="<?php echo esc_url( aanur_section_url( 'services', '#services' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a>
+				<a href="<?php echo esc_url( aanur_section_url( 'process', '#process' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a>
+				<a href="<?php echo esc_url( aanur_section_url( 'pricing', '#pricing' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a>
+				<a href="<?php echo esc_url( aanur_section_url( 'about', '#studio' ) ); ?>"><?php esc_html_e( 'About Studio', 'aanur' ); ?></a>
+				<?php if ( ! empty( $portal_url ) ) : ?>
+				<a href="<?php echo esc_url( $portal_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Client Portal & Orders ↗', 'aanur' ); ?></a>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( $wa_href ); ?>" target="_blank" rel="noopener noreferrer" class="aanur-dock-wa-row"><?php esc_html_e( 'Quick Chat · WhatsApp →', 'aanur' ); ?></a>
+			</div>
+		</div>
+
+		<!-- Floating White Frosted Pill Bar -->
+		<div class="aanur-dock-pill">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="aanur-dock-circle aanur-dock-logo-btn" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ?: 'Aanur' ); ?> home">
+				<?php echo aanur_logo_mark_svg( 22, '#D94312' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</a>
+
+			<a href="<?php echo esc_url( $book_url ); ?>" class="aanur-dock-cta">
+				<?php esc_html_e( 'Book a call', 'aanur' ); ?>
+			</a>
+
+			<button type="button" class="aanur-dock-circle aanur-dock-menu-btn" id="aanur-dock-menu-toggle" aria-expanded="false" aria-controls="aanur-dock-popover" aria-label="<?php esc_attr_e( 'Open quick navigation menu', 'aanur' ); ?>">
+				<span class="aanur-dock-bars" aria-hidden="true">
+					<span></span>
+					<span></span>
+				</span>
+			</button>
+		</div>
+	</div>
 	<?php
 }

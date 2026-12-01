@@ -107,7 +107,7 @@ $pillars = array(
 						<?php esc_html_e( 'What we do', 'aanur' ); ?>
 					</span>
 					<h1 class="aanur-sub-hero-title">
-						<?php esc_html_e( 'Four disciplines. One accountable team', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+						<?php esc_html_e( 'Four disciplines. One accountable team', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 					</h1>
 				</div>
 
@@ -142,9 +142,9 @@ $pillars = array(
 				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center;">
 					<div>
 						<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap;">
-							<span style="font-size: 15px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $p['num'] ); ?></span>
+							<span style="font-size: 15px; font-weight: 700; color: #B8340A;"><?php echo esc_html( $p['num'] ); ?></span>
 							<a href="<?php echo esc_url( $p['url'] . '#reviews' ); ?>" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: #F4F3EF; border: 1px solid #E4E3DE; font-size: 14px; color: #0B0D12; text-decoration: none; min-height: 44px;">
-								<span style="color: #E8461A;">&#9733;</span>
+								<span style="color: #D94312;">&#9733;</span>
 								<strong><?php echo esc_html( $p['rating'] ); ?></strong>
 								<span style="color: #4A4F5C;">(<?php echo esc_html( $p['reviews'] ); ?> reviews)</span>
 							</a>
@@ -165,7 +165,7 @@ $pillars = array(
 						<ul style="list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px;">
 							<?php foreach ( $p['items'] as $it ) : ?>
 							<li style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: #0B0D12;">
-								<span style="color: #E8461A; font-weight: 700;" aria-hidden="true">&#10003;</span>
+								<span style="color: #D94312; font-weight: 700;" aria-hidden="true">&#10003;</span>
 								<span><?php echo esc_html( $it ); ?></span>
 							</li>
 							<?php endforeach; ?>
@@ -202,7 +202,7 @@ $pillars = array(
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Engineering Standards', 'aanur' ); ?>">
 		<div class="aanur-dark-band">
 			<div style="max-width: 66ch; margin-bottom: 36px;">
-				<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'One Accountable Pod', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #D94312;"><?php esc_html_e( 'One Accountable Pod', 'aanur' ); ?></span>
 				<h2 class="d" style="margin: 10px 0 0; font-size: clamp(28px, 3.8vw, 44px); font-weight: 700; line-height: 1.08; color: #F4F3EF;">
 					<?php esc_html_e( 'Zero translation loss between Figma, production code, and search rankings.', 'aanur' ); ?>
 				</h2>

@@ -310,7 +310,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '.aanur-wa-trigger-btn .aanur-wa-trigger-label',
       '.aanur-tf-email-btn',
       '.aanur-light-footer-link',
-      '.aanur-light-footer-menu a'
+      '.aanur-light-footer-menu a',
+      '.aanur-dock-cta'
     ].join(', ');
 
     document.querySelectorAll(rollSelectors).forEach(function (el) {
@@ -350,6 +351,42 @@ document.addEventListener('DOMContentLoaded', function () {
           el.classList.add('aanur-roll-btn');
           el.dataset.rollInit = '1';
         }
+      }
+    });
+  }
+
+  // 8. Floating Bottom Dock Quick Menu Toggle
+  const dockToggle = document.getElementById('aanur-dock-menu-toggle');
+  const dockPopover = document.getElementById('aanur-dock-popover');
+  if (dockToggle && dockPopover) {
+    function setDockOpen(open) {
+      dockPopover.classList.toggle('is-open', open);
+      dockToggle.classList.toggle('is-open', open);
+      dockToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      dockPopover.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    dockToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setDockOpen(!dockPopover.classList.contains('is-open'));
+    });
+
+    dockPopover.querySelectorAll('a').forEach(function (lnk) {
+      lnk.addEventListener('click', function () {
+        setDockOpen(false);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (dockPopover.classList.contains('is-open') && !dockPopover.contains(e.target) && !dockToggle.contains(e.target)) {
+        setDockOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dockPopover.classList.contains('is-open')) {
+        setDockOpen(false);
+        dockToggle.focus();
       }
     });
   }

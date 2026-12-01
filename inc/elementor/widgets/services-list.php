@@ -244,7 +244,7 @@ class Aanur_Services_List_Widget extends Widget_Base {
 						<?php echo esc_html( $settings['section_subtitle'] ); ?>
 					</p>
 					<?php if ( ! empty( $settings['all_link_text'] ) ) : ?>
-					<a href="<?php echo esc_url( $all_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+					<a href="<?php echo esc_url( $all_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312; color: #0B0D12; text-decoration: none;">
 						<?php echo esc_html( $settings['all_link_text'] ); ?>
 					</a>
 					<?php endif; ?>

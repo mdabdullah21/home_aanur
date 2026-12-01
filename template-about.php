@@ -32,7 +32,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<?php esc_html_e( 'The Studio', 'aanur' ); ?>
 					</span>
 					<h1 class="aanur-sub-hero-title">
-						<?php esc_html_e( 'Technology. Built for what’s next', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+						<?php esc_html_e( 'Technology. Built for what’s next', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 					</h1>
 				</div>
 
@@ -55,7 +55,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 		<div class="aanur-light-card" style="padding: clamp(28px, 4.5vw, 52px);">
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: start;">
 				<div style="grid-column: span 1;">
-					<span style="font-size: 14px; font-weight: 600; color: #C2410C; display: block; margin-bottom: 16px;"><?php esc_html_e( 'Our Purpose', 'aanur' ); ?></span>
+					<span style="font-size: 14px; font-weight: 600; color: #B8340A; display: block; margin-bottom: 16px;"><?php esc_html_e( 'Our Purpose', 'aanur' ); ?></span>
 					<blockquote class="d" style="margin: 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: #0B0D12;">
 						&ldquo;<?php esc_html_e( 'Most growing teams juggle a designer, a dev shop, and an SEO agency—losing clarity at every handoff. Aanur owns the full product cycle so what we design is what ships, and what ships gets found.', 'aanur' ); ?>&rdquo;
 					</blockquote>
@@ -66,7 +66,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<div style="width: 52px; height: 52px; border-radius: 50%; background: #0B0D12; color: #F4F3EF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; flex-shrink: 0;">KI</div>
 						<div>
 							<strong style="display: block; font-size: 18px; color: #0B0D12;">Md. Khairul Islam</strong>
-							<span style="font-size: 14px; color: #C2410C; font-weight: 600;"><?php esc_html_e( 'Founder &amp; Product Lead', 'aanur' ); ?></span>
+							<span style="font-size: 14px; color: #B8340A; font-weight: 600;"><?php esc_html_e( 'Founder &amp; Product Lead', 'aanur' ); ?></span>
 						</div>
 					</div>
 					<p style="margin: 0; font-size: 15px; color: #3A3F4B; line-height: 1.65;">
@@ -101,9 +101,9 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'How Aanur Works Differently', 'aanur' ); ?>">
 		<div class="aanur-section-head-split">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Why Founders Choose Us', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #B8340A;"><?php esc_html_e( 'Why Founders Choose Us', 'aanur' ); ?></span>
 				<h2 class="aanur-section-display" style="margin-top: 8px;">
-					<?php esc_html_e( 'Built to eliminate agency bloat', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+					<?php esc_html_e( 'Built to eliminate agency bloat', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 				</h2>
 			</div>
 		</div>
@@ -119,7 +119,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 			foreach ( $pillars_about as $pa ) :
 			?>
 			<div class="aanur-light-card">
-				<span style="font-size: 14px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $pa[0] ); ?></span>
+				<span style="font-size: 14px; font-weight: 700; color: #B8340A;"><?php echo esc_html( $pa[0] ); ?></span>
 				<h3 class="d" style="margin: 12px 0 10px; font-size: 22px; font-weight: 700; color: #0B0D12;"><?php echo esc_html( $pa[1] ); ?></h3>
 				<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A4F5C;"><?php echo esc_html( $pa[2] ); ?></p>
 			</div>
@@ -131,9 +131,9 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Quality Benchmarks', 'aanur' ); ?>">
 		<div class="aanur-dark-band" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: center;">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'Engineering Benchmarks', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #D94312;"><?php esc_html_e( 'Engineering Benchmarks', 'aanur' ); ?></span>
 				<h2 class="d" style="margin: 10px 0 16px; font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; line-height: 1.08; color: #F4F3EF;">
-					<?php esc_html_e( 'Speed and accessibility are not optional add-ons', 'aanur' ); ?><span style="color: #E8461A;">.</span>
+					<?php esc_html_e( 'Speed and accessibility are not optional add-ons', 'aanur' ); ?><span style="color: #D94312;">.</span>
 				</h2>
 				<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #AEB7C8;">
 					<?php esc_html_e( 'Slow sites bleed conversions and inaccessible interfaces exclude users. Every Aanur launch passes real-device Lighthouse and screen-reader audits before shipping.', 'aanur' ); ?>
@@ -142,7 +142,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
 				<div class="aanur-dark-band-surface" style="text-align: center;">
-					<span class="d" style="font-size: 40px; font-weight: 700; color: #E8461A; display: block;">&lt; 1.8s</span>
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #D94312; display: block;">&lt; 1.8s</span>
 					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'Largest Contentful Paint', 'aanur' ); ?></span>
 				</div>
 				<div class="aanur-dark-band-surface" style="text-align: center;">

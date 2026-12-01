@@ -215,7 +215,7 @@ class Aanur_Contact_Widget extends Widget_Base {
 			<div class="aanur-light-contact-box">
 				<div style="flex: 1 1 320px;">
 					<<?php echo $title_tag; ?> class="d" style="margin: 0; font-size: clamp(38px, 4.5vw, 60px); font-weight: 700; line-height: 1; color: #0B0D12;">
-						<?php echo nl2br( esc_html( $clean_title ) ); ?><?php if ( $has_dot ) : ?><span style="color: var(--aanur-light-accent-text, #C2410C);">.</span><?php endif; ?>
+						<?php echo nl2br( esc_html( $clean_title ) ); ?><?php if ( $has_dot ) : ?><span style="color: var(--aanur-light-accent-text, #B8340A);">.</span><?php endif; ?>
 					</<?php echo $title_tag; ?>>
 					<p style="color: #4A4F5C; font-size: 16px; line-height: 1.6; margin-top: 20px;">
 						<?php echo esc_html( $settings['subtitle'] ); ?>
@@ -284,7 +284,7 @@ class Aanur_Contact_Widget extends Widget_Base {
 							<textarea class="in" id="inquiry-message" name="message" rows="4" placeholder="<?php esc_attr_e( 'Briefly describe your goals, timeline, and requirements...', 'aanur' ); ?>"></textarea>
 						</label>
 
-						<button type="submit" style="align-self: flex-start; background: #E8461A; color: #0B0D12; border: 0; font: inherit; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 999px; min-height: 48px; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;">
+						<button type="submit" style="align-self: flex-start; background: #D94312; color: #FFFFFF; border: 0; font: inherit; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 999px; min-height: 48px; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;">
 							<?php echo esc_html( $settings['submit_btn_text'] ); ?>
 						</button>
 

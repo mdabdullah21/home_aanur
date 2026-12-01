@@ -10,7 +10,7 @@ get_header( 'light' );
 
 <div class="wrap" style="padding: 120px 0 140px; min-height: 70vh; display: flex; align-items: center; justify-content: center;">
 	<div style="text-align: center; max-width: 680px; width: 100%;">
-		<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C2410C; margin-bottom: 12px;">
+		<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B8340A; margin-bottom: 12px;">
 			<?php esc_html_e( 'Error 404', 'aanur' ); ?>
 		</p>
 		<h1 class="d" style="font-size: clamp(64px, 10vw, 120px); font-weight: 800; line-height: 0.95; margin: 0 0 16px; color: #0B0D12; letter-spacing: -0.04em;">
@@ -35,7 +35,7 @@ get_header( 'light' );
 
 		<!-- Quick Destination Links -->
 		<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn" style="background: #E8461A; color: #0B0D12; font-weight: 600; padding: 14px 24px; border-radius: 999px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn" style="background: #D94312; color: #FFFFFF; font-weight: 600; padding: 14px 24px; border-radius: 999px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">
 				<?php esc_html_e( 'Return home', 'aanur' ); ?> &rarr;
 			</a>
 			<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="btn btn-outline" style="border: 1px solid #D3D1CA; color: #0B0D12; font-weight: 600; padding: 14px 24px; border-radius: 999px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">

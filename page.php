@@ -27,7 +27,7 @@ get_header();
 						<?php printf( esc_html__( 'Last updated: %s', 'aanur' ), esc_html( get_the_modified_date( 'F j, Y' ) ) ); ?>
 					</span>
 					<h1 class="d" style="margin: 0; font-size: clamp(38px, 5vw, 60px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; color: #0B0D12;">
-						<?php the_title(); ?><span style="color: #C2410C;">.</span>
+						<?php the_title(); ?><span style="color: #B8340A;">.</span>
 					</h1>
 					<?php if ( has_excerpt() ) : ?>
 					<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.6; color: #3A3F4B; max-width: 65ch;">

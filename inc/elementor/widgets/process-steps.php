@@ -207,7 +207,7 @@ class Aanur_Process_Steps_Widget extends Widget_Base {
 						<?php echo esc_html( $settings['subtitle'] ); ?>
 					</p>
 					<?php if ( ! empty( $settings['link_text'] ) ) : ?>
-					<a href="<?php echo esc_url( $proc_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+					<a href="<?php echo esc_url( $proc_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312; color: #0B0D12; text-decoration: none;">
 						<?php echo esc_html( $settings['link_text'] ); ?>
 					</a>
 					<?php endif; ?>

@@ -23,7 +23,7 @@ get_header();
 						<?php esc_html_e( 'Insights Archive', 'aanur' ); ?>
 					</span>
 					<h1 class="aanur-sub-hero-title" style="max-width: 18ch;">
-						<?php the_archive_title(); ?><span style="color: #C2410C;">.</span>
+						<?php the_archive_title(); ?><span style="color: #B8340A;">.</span>
 					</h1>
 				</div>
 
@@ -54,7 +54,7 @@ get_header();
 						</a>
 						<?php else : ?>
 						<a href="<?php the_permalink(); ?>" style="display: flex; align-items: center; justify-content: center; background: #EDECE6; aspect-ratio: 16 / 10; border-bottom: 1px solid #E4E3DE; text-decoration: none;">
-							<span class="d" style="font-weight: 700; color: #0B0D12; font-size: 24px;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?><span style="color: #E8461A;">.</span></span>
+							<span class="d" style="font-weight: 700; color: #0B0D12; font-size: 24px;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?><span style="color: #D94312;">.</span></span>
 						</a>
 						<?php endif; ?>
 
@@ -74,7 +74,7 @@ get_header();
 					</div>
 
 					<div style="padding: 16px 28px 24px; display: flex; align-items: center; justify-content: space-between;">
-						<a href="<?php the_permalink(); ?>" class="aanur-light-inline-link" style="font-size: 14px; font-weight: 600; color: #0B0D12; border-bottom: 2px solid #E8461A; min-height: 44px; display: inline-flex; align-items: center;">
+						<a href="<?php the_permalink(); ?>" class="aanur-light-inline-link" style="font-size: 14px; font-weight: 600; color: #0B0D12; border-bottom: 2px solid #D94312; min-height: 44px; display: inline-flex; align-items: center;">
 							<?php esc_html_e( 'Read article →', 'aanur' ); ?>
 						</a>
 						<span style="font-size: 14px; color: #4A4F5C;"><?php the_author(); ?></span>

@@ -35,7 +35,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<?php esc_html_e( 'Currently booking new sprints', 'aanur' ); ?>
 					</span>
 					<h1 class="aanur-sub-hero-title">
-						<?php esc_html_e( 'Let’s build what’s next', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+						<?php esc_html_e( 'Let’s build what’s next', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 					</h1>
 				</div>
 
@@ -55,7 +55,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 			<!-- Left Column: Direct Studio Info & What Happens Next -->
 			<div style="flex: 1 1 340px; display: grid; gap: 24px;">
 				<div class="aanur-light-card">
-					<span style="font-size: 14px; font-weight: 600; color: #C2410C; display: block; margin-bottom: 10px;"><?php esc_html_e( 'Direct Studio Channels', 'aanur' ); ?></span>
+					<span style="font-size: 14px; font-weight: 600; color: #B8340A; display: block; margin-bottom: 10px;"><?php esc_html_e( 'Direct Studio Channels', 'aanur' ); ?></span>
 					<h2 class="d" style="margin: 0 0 12px; font-size: 24px; font-weight: 700; color: #0B0D12;">
 						<?php esc_html_e( 'Reach our leads directly', 'aanur' ); ?>
 					</h2>
@@ -72,7 +72,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						</div>
 						<div style="padding-bottom: 14px; border-bottom: 1px solid #E4E3DE;">
 							<span style="font-size: 14px; color: #4A4F5C; display: block;"><?php esc_html_e( 'WhatsApp Live Desk', 'aanur' ); ?></span>
-							<a href="<?php echo esc_url( 'https://wa.me/' . $wa_digits ); ?>" target="_blank" rel="noopener noreferrer" style="font-size: 17px; font-weight: 600; color: #C2410C; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none;">
+							<a href="<?php echo esc_url( 'https://wa.me/' . $wa_digits ); ?>" target="_blank" rel="noopener noreferrer" style="font-size: 17px; font-weight: 600; color: #B8340A; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none;">
 								<?php echo esc_html( $wa_number ); ?> &#8599;
 							</a>
 						</div>
@@ -90,7 +90,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 				</div>
 
 				<div class="aanur-dark-band" style="padding: 28px;">
-					<span style="font-size: 14px; font-weight: 600; color: #E8461A; display: block; margin-bottom: 12px;"><?php esc_html_e( 'What happens next', 'aanur' ); ?></span>
+					<span style="font-size: 14px; font-weight: 600; color: #D94312; display: block; margin-bottom: 12px;"><?php esc_html_e( 'What happens next', 'aanur' ); ?></span>
 					<div style="display: grid; gap: 16px;">
 						<div>
 							<strong style="color: #F4F3EF; display: block; font-size: 15px;">01. <?php esc_html_e( 'Brief review (< 24h)', 'aanur' ); ?></strong>

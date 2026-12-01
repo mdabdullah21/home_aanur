@@ -33,7 +33,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<?php esc_html_e( 'Engagement models · USD', 'aanur' ); ?>
 					</span>
 					<h1 class="aanur-sub-hero-title">
-						<?php esc_html_e( 'Transparent investment. Zero hidden fees', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+						<?php esc_html_e( 'Transparent investment. Zero hidden fees', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 					</h1>
 				</div>
 
@@ -136,14 +136,14 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 	<section class="wrap" style="margin-top: 80px;" aria-label="<?php esc_attr_e( 'Plan Feature Comparison', 'aanur' ); ?>">
 		<div class="aanur-light-card" style="overflow-x: auto;">
 			<h2 class="d" style="margin: 0 0 24px; font-size: 28px; font-weight: 700; color: #0B0D12;">
-				<?php esc_html_e( 'Compare engagement capabilities', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+				<?php esc_html_e( 'Compare engagement capabilities', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 			</h2>
 			<table style="width: 100%; border-collapse: collapse; min-width: 600px; font-size: 15px;">
 				<thead>
 					<tr style="border-bottom: 2px solid #E4E3DE; text-align: left;">
 						<th style="padding: 14px 12px; color: #0B0D12;"><?php esc_html_e( 'Deliverable / Standard', 'aanur' ); ?></th>
 						<th style="padding: 14px 12px; text-align: center; color: #0B0D12;"><?php esc_html_e( 'Sprint', 'aanur' ); ?></th>
-						<th style="padding: 14px 12px; text-align: center; color: #C2410C;"><?php esc_html_e( 'Product Build', 'aanur' ); ?></th>
+						<th style="padding: 14px 12px; text-align: center; color: #B8340A;"><?php esc_html_e( 'Product Build', 'aanur' ); ?></th>
 						<th style="padding: 14px 12px; text-align: center; color: #0B0D12;"><?php esc_html_e( 'Retainer', 'aanur' ); ?></th>
 					</tr>
 				</thead>
@@ -161,7 +161,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 					<tr style="border-bottom: 1px solid #E4E3DE;">
 						<td style="padding: 14px 12px; color: #0B0D12; font-weight: 500;"><?php echo wp_kses_post( $row[0] ); ?></td>
 						<td style="padding: 14px 12px; text-align: center; color: #4A4F5C;"><?php echo wp_kses_post( $row[1] ); ?></td>
-						<td style="padding: 14px 12px; text-align: center; color: #C2410C; font-weight: 700;"><?php echo wp_kses_post( $row[2] ); ?></td>
+						<td style="padding: 14px 12px; text-align: center; color: #B8340A; font-weight: 700;"><?php echo wp_kses_post( $row[2] ); ?></td>
 						<td style="padding: 14px 12px; text-align: center; color: #4A4F5C;"><?php echo wp_kses_post( $row[3] ); ?></td>
 					</tr>
 					<?php endforeach; ?>

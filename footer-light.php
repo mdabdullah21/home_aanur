@@ -27,10 +27,7 @@
 				<div class="aanur-tf-brand-col">
 					<div class="aanur-tf-brand-top">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="aanur-tf-logo-link" aria-label="<?php echo esc_attr( $brand_name ); ?> home">
-							<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-								<path d="M4 28 L16 4 L28 28" fill="none" stroke="#E8461A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-								<path d="M10 20 L22 20" stroke="#E8461A" stroke-width="4" stroke-linecap="round"></path>
-							</svg>
+							<?php echo aanur_logo_mark_svg( 42, '#D94312' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<span class="d aanur-tf-logo-text"><?php echo esc_html( $brand_name ); ?></span>
 						</a>
 
@@ -153,6 +150,11 @@
 </div> <!-- .aanur-light-wrapper -->
 
 <?php
+// Aanur Floating Bottom Dock Pill ("Book a call")
+if ( function_exists( 'aanur_floating_dock' ) ) {
+	aanur_floating_dock();
+}
+
 // Aanur WhatsApp Live Chat Widget on Homepage
 if ( function_exists( 'aanur_whatsapp_widget' ) ) {
 	aanur_whatsapp_widget();

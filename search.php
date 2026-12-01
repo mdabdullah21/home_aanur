@@ -49,7 +49,7 @@ get_header();
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'aanur-light-card' ); ?> style="display: flex; flex-direction: column; justify-content: space-between; padding: 28px; gap: 16px;">
 					<div>
 						<div style="font-size: 14px; color: #4A4F5C; margin-bottom: 10px;">
-							<span style="color: #C2410C; font-weight: 600;"><?php echo esc_html( ucfirst( get_post_type() ) ); ?></span>
+							<span style="color: #B8340A; font-weight: 600;"><?php echo esc_html( ucfirst( get_post_type() ) ); ?></span>
 							<span> &bull; </span>
 							<span><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></span>
 						</div>
@@ -61,7 +61,7 @@ get_header();
 						</p>
 					</div>
 
-					<a href="<?php the_permalink(); ?>" class="aanur-light-inline-link" style="font-size: 14px; font-weight: 600; color: #0B0D12; border-bottom: 2px solid #E8461A; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center;">
+					<a href="<?php the_permalink(); ?>" class="aanur-light-inline-link" style="font-size: 14px; font-weight: 600; color: #0B0D12; border-bottom: 2px solid #D94312; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center;">
 						<?php esc_html_e( 'View entry →', 'aanur' ); ?>
 					</a>
 				</article>

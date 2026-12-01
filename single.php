@@ -27,7 +27,7 @@ get_header();
 				<div style="margin-top: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
 					<?php if ( ! empty( $categories ) ) : ?>
 						<?php foreach ( $categories as $cat ) : ?>
-							<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>" class="tag" style="border-color: rgba(232, 70, 26, 0.35); color: #C2410C; background: rgba(232, 70, 26, 0.08); min-height: 44px;">
+							<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>" class="tag" style="border-color: rgba(232, 70, 26, 0.35); color: #B8340A; background: rgba(232, 70, 26, 0.08); min-height: 44px;">
 								<?php echo esc_html( $cat->name ); ?>
 							</a>
 						<?php endforeach; ?>
@@ -140,9 +140,9 @@ get_header();
 		<section class="wrap" style="margin-top: 88px; padding-top: 56px; border-top: 1px solid #E4E3DE;" aria-label="<?php esc_attr_e( 'Related Articles', 'aanur' ); ?>">
 			<div class="aanur-section-head-split" style="margin-bottom: 28px;">
 				<h2 class="aanur-section-display" style="font-size: clamp(28px, 3.6vw, 40px);">
-					<?php esc_html_e( 'More from the studio', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+					<?php esc_html_e( 'More from the studio', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 				</h2>
-				<a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ?: home_url( '/' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A;">
+				<a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ?: home_url( '/' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312;">
 					<?php esc_html_e( 'All insights →', 'aanur' ); ?>
 				</a>
 			</div>
@@ -163,7 +163,7 @@ get_header();
 							<?php echo esc_html( wp_trim_words( get_the_excerpt(), 18 ) ); ?>
 						</p>
 					</div>
-					<a href="<?php the_permalink(); ?>" class="aanur-light-inline-link" style="font-size: 14px; font-weight: 600; color: #0B0D12; border-bottom: 2px solid #E8461A; align-self: flex-start;">
+					<a href="<?php the_permalink(); ?>" class="aanur-light-inline-link" style="font-size: 14px; font-weight: 600; color: #0B0D12; border-bottom: 2px solid #D94312; align-self: flex-start;">
 						<?php esc_html_e( 'Read article →', 'aanur' ); ?>
 					</a>
 				</article>

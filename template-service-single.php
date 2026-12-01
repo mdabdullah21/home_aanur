@@ -48,14 +48,14 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 							<?php echo wp_kses_post( $service['hero_badge'] ); ?>
 						</span>
 						<a href="#reviews" class="aanur-rating-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4E3DE; min-height: 44px; text-decoration: none; color: #0B0D12;">
-							<span style="color: #E8461A; font-size: 15px;" aria-hidden="true">&#9733;</span>
+							<span style="color: #D94312; font-size: 15px;" aria-hidden="true">&#9733;</span>
 							<strong style="font-size: 14px;"><?php echo esc_html( $reviews_data['average'] ); ?></strong>
 							<span style="font-size: 14px; color: #4A4F5C;">(<?php echo esc_html( $reviews_data['total'] ); ?> reviews)</span>
 						</a>
 					</div>
 
 					<h1 class="aanur-sub-hero-title" style="max-width: 14ch;">
-						<?php echo esc_html( rtrim( $service['title'], '.' ) ); ?><span style="color: #C2410C;">.</span>
+						<?php echo esc_html( rtrim( $service['title'], '.' ) ); ?><span style="color: #B8340A;">.</span>
 					</h1>
 
 					<p class="aanur-sub-lead" style="margin-top: 24px; max-width: 60ch;">
@@ -65,7 +65,7 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 
 				<div class="aanur-sub-hero-rail">
 					<div class="aanur-light-card">
-						<span style="font-size: 14px; font-weight: 600; color: #C2410C; display: block; margin-bottom: 8px;">
+						<span style="font-size: 14px; font-weight: 600; color: #B8340A; display: block; margin-bottom: 8px;">
 							<?php esc_html_e( 'Fixed-Scope Sprint', 'aanur' ); ?>
 						</span>
 						<h2 class="d" style="margin: 0 0 10px; font-size: 22px; font-weight: 700; color: #0B0D12;">
@@ -101,9 +101,9 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 	<section class="wrap" style="margin-top: 80px;" aria-label="<?php esc_attr_e( 'Core Deliverables', 'aanur' ); ?>">
 		<div class="aanur-section-head-split">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Core Deliverables', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #B8340A;"><?php esc_html_e( 'Core Deliverables', 'aanur' ); ?></span>
 				<h2 class="aanur-section-display" style="margin-top: 8px;">
-					<?php esc_html_e( 'What we build &amp; ship', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+					<?php esc_html_e( 'What we build &amp; ship', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 				</h2>
 			</div>
 			<p style="margin: 0; max-width: 48ch; font-size: 16px; color: #4A4F5C; line-height: 1.6;">
@@ -117,7 +117,7 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 			?>
 			<div class="aanur-light-card" style="padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
 				<div style="display: flex; align-items: center; justify-content: space-between;">
-					<span style="font-size: 14px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $num ); ?></span>
+					<span style="font-size: 14px; font-weight: 700; color: #B8340A;"><?php echo esc_html( $num ); ?></span>
 					<span style="color: #166534; font-weight: 700; font-size: 16px;" aria-hidden="true">&#10003;</span>
 				</div>
 				<p style="margin: 0; font-size: 16px; font-weight: 600; color: #0B0D12; line-height: 1.5;">
@@ -133,9 +133,9 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 		<div class="aanur-dark-band">
 			<div class="aanur-section-head-split" style="margin-bottom: 40px;">
 				<div>
-					<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'Methodology', 'aanur' ); ?></span>
+					<span style="font-size: 14px; font-weight: 600; color: #D94312;"><?php esc_html_e( 'Methodology', 'aanur' ); ?></span>
 					<h2 class="d" style="margin: 8px 0 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.05; color: #F4F3EF;">
-						<?php esc_html_e( 'How we execute this discipline', 'aanur' ); ?><span style="color: #E8461A;">.</span>
+						<?php esc_html_e( 'How we execute this discipline', 'aanur' ); ?><span style="color: #D94312;">.</span>
 					</h2>
 				</div>
 				<p style="margin: 0; max-width: 44ch; font-size: 15px; color: #AEB7C8; line-height: 1.6;">
@@ -146,7 +146,7 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
 				<?php foreach ( $service['process'] as $prc ) : ?>
 				<div class="aanur-dark-band-surface">
-					<span style="font-size: 14px; font-weight: 700; color: #E8461A;"><?php echo esc_html( $prc['step'] ); ?></span>
+					<span style="font-size: 14px; font-weight: 700; color: #D94312;"><?php echo esc_html( $prc['step'] ); ?></span>
 					<h3 class="d" style="margin: 12px 0 10px; font-size: 20px; font-weight: 700; color: #F4F3EF;">
 						<?php echo esc_html( $prc['title'] ); ?>
 					</h3>
@@ -175,12 +175,12 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Featured Client Work', 'aanur' ); ?>">
 		<div class="aanur-section-head-split">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Proof of Craft', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #B8340A;"><?php esc_html_e( 'Proof of Craft', 'aanur' ); ?></span>
 				<h2 class="aanur-section-display" style="margin-top: 8px;">
-					<?php esc_html_e( 'Live launches from this discipline', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+					<?php esc_html_e( 'Live launches from this discipline', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 				</h2>
 			</div>
-			<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A;">
+			<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #D94312;">
 				<?php esc_html_e( 'View all selected work →', 'aanur' ); ?>
 			</a>
 		</div>
@@ -235,13 +235,13 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 	<section id="reviews" class="wrap aanur-reviews-hub-section" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Client Reviews', 'aanur' ); ?>">
 		<div class="aanur-section-head-split">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Verified Client Feedback', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #B8340A;"><?php esc_html_e( 'Verified Client Feedback', 'aanur' ); ?></span>
 				<h2 class="aanur-section-display" style="margin-top: 8px;">
-					<?php printf( esc_html__( 'Reviews for %s', 'aanur' ), esc_html( $service['title'] ) ); ?><span style="color: #C2410C;">.</span>
+					<?php printf( esc_html__( 'Reviews for %s', 'aanur' ), esc_html( $service['title'] ) ); ?><span style="color: #B8340A;">.</span>
 				</h2>
 			</div>
 			<button type="button" class="aanur-btn-outline-light aanur-open-review-modal-btn" aria-haspopup="dialog" aria-controls="aanur-review-modal">
-				<span style="color: #E8461A;">&#9733;</span> <?php esc_html_e( 'Write a client review', 'aanur' ); ?>
+				<span style="color: #D94312;">&#9733;</span> <?php esc_html_e( 'Write a client review', 'aanur' ); ?>
 			</button>
 		</div>
 
@@ -252,7 +252,7 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 					<span class="d" style="font-size: 56px; font-weight: 700; line-height: 1; color: #0B0D12;"><?php echo esc_html( $reviews_data['average'] ); ?></span>
 					<span style="font-size: 18px; color: #4A4F5C; font-weight: 600;">/ 5.0</span>
 				</div>
-				<div style="color: #E8461A; font-size: 20px; margin: 10px 0;" aria-label="<?php printf( esc_attr__( 'Rated %s out of 5 stars', 'aanur' ), esc_attr( $reviews_data['average'] ) ); ?>">
+				<div style="color: #D94312; font-size: 20px; margin: 10px 0;" aria-label="<?php printf( esc_attr__( 'Rated %s out of 5 stars', 'aanur' ), esc_attr( $reviews_data['average'] ) ); ?>">
 					&#9733;&#9733;&#9733;&#9733;&#9733;
 				</div>
 				<p style="margin: 0; font-size: 15px; color: #4A4F5C; line-height: 1.6;">
@@ -271,7 +271,7 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 					<div class="aanur-rating-bar-row">
 						<span class="aanur-bar-star-label" style="font-size: 14px; color: #0B0D12;"><?php echo esc_html( $star ); ?> <?php esc_html_e( 'Stars', 'aanur' ); ?></span>
 						<div class="aanur-bar-track" style="background: #EDECE6;">
-							<div class="aanur-bar-fill" style="width: <?php echo esc_attr( $pct ); ?>%; background: #E8461A;"></div>
+							<div class="aanur-bar-fill" style="width: <?php echo esc_attr( $pct ); ?>%; background: #D94312;"></div>
 						</div>
 						<span class="aanur-bar-percent" style="font-size: 14px; color: #4A4F5C;"><?php echo esc_html( $pct ); ?>%</span>
 					</div>
@@ -286,7 +286,7 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 			<article class="aanur-light-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
 				<div>
 					<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-						<span style="color: #E8461A; font-size: 15px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+						<span style="color: #D94312; font-size: 15px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
 						<span style="font-size: 14px; color: #4A4F5C;"><?php echo esc_html( $rev['date'] ); ?></span>
 					</div>
 					<h4 class="d" style="margin: 0 0 10px; font-size: 19px; font-weight: 700; color: #0B0D12; line-height: 1.3;">
@@ -319,7 +319,7 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 		<div class="aanur-modal-dialog">
 			<div class="aanur-modal-header">
 				<div>
-					<span class="label" style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Share Your Experience', 'aanur' ); ?></span>
+					<span class="label" style="color: #B8340A; font-size: 14px;"><?php esc_html_e( 'Share Your Experience', 'aanur' ); ?></span>
 					<h3 id="aanur-modal-title" style="font-size: 22px; font-weight: 600; color: #0B0D12; margin: 4px 0 0; letter-spacing: -0.02em;">
 						<?php esc_html_e( 'Submit a Verified Client Review', 'aanur' ); ?>
 					</h3>
@@ -424,9 +424,9 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Service FAQ', 'aanur' ); ?>">
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px;">
 			<div>
-				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Common Questions', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #B8340A;"><?php esc_html_e( 'Common Questions', 'aanur' ); ?></span>
 				<h2 class="aanur-section-display" style="margin-top: 8px; font-size: clamp(32px, 3.8vw, 44px);">
-					<?php printf( esc_html__( 'Questions about %s', 'aanur' ), esc_html( $service['title'] ) ); ?><span style="color: #C2410C;">.</span>
+					<?php printf( esc_html__( 'Questions about %s', 'aanur' ), esc_html( $service['title'] ) ); ?><span style="color: #B8340A;">.</span>
 				</h2>
 				<p style="margin: 16px 0 0; font-size: 16px; color: #4A4F5C; line-height: 1.6; max-width: 40ch;">
 					<?php esc_html_e( 'Need specifics on sprint timelines, handoff, or pricing? Ask our product lead directly.', 'aanur' ); ?>

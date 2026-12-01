@@ -90,7 +90,7 @@ $projects = array(
 						<?php esc_html_e( 'Selected Work · 2020–2026', 'aanur' ); ?>
 					</span>
 					<h1 class="aanur-sub-hero-title">
-						<?php esc_html_e( 'Products designed, engineered &amp; grown', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+						<?php esc_html_e( 'Products designed, engineered &amp; grown', 'aanur' ); ?><span style="color: #B8340A;">.</span>
 					</h1>
 				</div>
 
@@ -175,7 +175,7 @@ $projects = array(
 	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Measurable Studio Outcomes', 'aanur' ); ?>">
 		<div class="aanur-dark-band">
 			<div style="max-width: 68ch; margin-bottom: 36px;">
-				<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'Measured Outcomes', 'aanur' ); ?></span>
+				<span style="font-size: 14px; font-weight: 600; color: #D94312;"><?php esc_html_e( 'Measured Outcomes', 'aanur' ); ?></span>
 				<h2 class="d" style="margin: 10px 0 0; font-size: clamp(28px, 3.8vw, 44px); font-weight: 700; line-height: 1.08; color: #F4F3EF;">
 					<?php esc_html_e( 'We measure craft by conversion lift, sub-second speed, and organic demand.', 'aanur' ); ?>
 				</h2>
@@ -187,7 +187,7 @@ $projects = array(
 					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'Target mobile Largest Contentful Paint', 'aanur' ); ?></span>
 				</div>
 				<div class="aanur-dark-band-surface">
-					<span class="d" style="font-size: 40px; font-weight: 700; color: #E8461A; display: block;">100%</span>
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #D94312; display: block;">100%</span>
 					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'WCAG 2.2 AA accessibility compliance', 'aanur' ); ?></span>
 				</div>
 				<div class="aanur-dark-band-surface">
