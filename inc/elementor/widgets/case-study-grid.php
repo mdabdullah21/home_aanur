@@ -364,8 +364,9 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 								     alt="<?php echo esc_attr( $item['title'] . ' - ' . $item['subtitle'] ); ?>" 
 								     class="aanur-case-scroll-img" 
 								     loading="lazy" 
-								     width="800" 
-								     height="2400">
+								     decoding="async"
+								     width="1200" 
+								     height="3000">
 								<div class="aanur-case-scroll-hint">
 									<span>Hover to scroll</span> ↓
 								</div>

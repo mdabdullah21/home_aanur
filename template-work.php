@@ -146,8 +146,8 @@ $projects = array(
 						     class="aanur-case-scroll-img"
 						     loading="lazy"
 						     decoding="async"
-						     width="800"
-						     height="2400">
+						     width="1200"
+						     height="3000">
 						<div class="aanur-case-scroll-hint">
 							<span><?php esc_html_e( 'Hover to scroll', 'aanur' ); ?></span> &darr;
 						</div>

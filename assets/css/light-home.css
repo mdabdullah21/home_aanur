@@ -34,9 +34,13 @@ body.aanur-light-theme {
 .aanur-light-wrapper {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--aanur-light-text);
-  background: var(--aanur-light-bg);
+  background:
+    radial-gradient(900px circle at 10% 6%, rgba(232, 70, 26, 0.055), transparent 55%),
+    radial-gradient(800px circle at 90% 18%, rgba(11, 13, 18, 0.045), transparent 55%),
+    radial-gradient(900px circle at 50% 65%, rgba(232, 70, 26, 0.035), transparent 60%),
+    var(--aanur-light-bg);
   width: 100%;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .aanur-light-wrapper * {
@@ -77,11 +81,14 @@ body.aanur-light-theme {
   font-weight: 500;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(11, 13, 18, 0.15);
+  border: 1px solid rgba(11, 13, 18, 0.12);
   color: #4A4F5C;
   line-height: 1.3;
   text-decoration: none;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   transition: all 0.15s ease;
   user-select: none;
 }
@@ -164,17 +171,34 @@ a.tag {
 }
 
 /* ==========================================================================
-   Header Styles
+   Header Styles (Sticky Frosted Glass Navbar)
    ========================================================================== */
 .aanur-light-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-top: 24px;
-  padding-bottom: 24px;
-  position: relative;
+  position: sticky;
+  top: 14px;
+  margin: 14px auto 0;
+  padding: 12px 24px;
+  border-radius: 20px;
+  background: rgba(244, 243, 239, 0.72);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 32px rgba(11, 13, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   z-index: 999;
+}
+
+@media (max-width: 768px) {
+  .aanur-light-header {
+    top: 10px;
+    margin: 10px 16px 0;
+    padding: 10px 16px;
+    border-radius: 16px;
+    width: auto;
+  }
 }
 
 .aanur-light-nav {
@@ -268,14 +292,16 @@ a.tag {
 .aanur-light-mobile-drawer {
   display: none;
   position: absolute;
-  top: 100%;
-  left: 20px;
-  right: 20px;
-  background: #FFFFFF;
-  border: 1px solid #E4E3DE;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 50px rgba(11, 13, 18, 0.14);
   flex-direction: column;
   gap: 16px;
   z-index: 1000;
@@ -345,11 +371,14 @@ a.tag {
 }
 
 /* ==========================================================================
-   Showcase / Showreel Card
+   Showcase / Showreel Card (Frosted Glass Surface)
    ========================================================================== */
 .aanur-light-showreel-card {
-  background: #EDECE6;
-  border: 1px solid #E4E3DE;
+  background: rgba(237, 236, 230, 0.72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 48px rgba(11, 13, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   border-radius: 28px;
   padding: 40px 40px 0;
   overflow: hidden;
@@ -403,27 +432,29 @@ a.tag {
   position: relative;
   display: block;
   text-decoration: none;
-  background: #FFFFFF;
-  border: 1px solid #E4E3DE;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 12px 32px rgba(11, 13, 18, 0.05), 0 0 0 1px rgba(11, 13, 18, 0.06);
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .aanur-light-work-card:hover .aanur-case-mockup-frame {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
-  border-color: rgba(232, 70, 26, 0.4);
+  box-shadow: 0 22px 52px rgba(11, 13, 18, 0.1), 0 0 0 1px rgba(232, 70, 26, 0.35);
+  border-color: rgba(232, 70, 26, 0.45);
 }
 
-/* Browser Chrome Top Bar */
+/* Browser Chrome Top Bar (Translucent Glass Chrome) */
 .aanur-case-browser-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 12px 18px;
-  background: #EDECE6;
-  border-bottom: 1px solid #E4E3DE;
+  background: rgba(237, 236, 230, 0.82);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-bottom: 1px solid rgba(11, 13, 18, 0.07);
 }
 
 .aanur-case-dot {
@@ -636,8 +667,11 @@ a.tag {
 }
 
 .aanur-light-review-card {
-  background: #FFFFFF;
-  border: 1px solid #E4E3DE;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px rgba(11, 13, 18, 0.04), 0 0 0 1px rgba(11, 13, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   border-radius: 24px;
   padding: 32px;
   display: flex;
@@ -732,8 +766,11 @@ a.tag {
    Contact Form Section
    ========================================================================== */
 .aanur-light-contact-box {
-  background: #FFFFFF;
-  border: 1px solid #E4E3DE;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 56px rgba(11, 13, 18, 0.05), 0 0 0 1px rgba(11, 13, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   border-radius: 32px;
   padding: 64px;
   display: flex;
@@ -987,8 +1024,10 @@ a.tag {
 }
 
 .aanur-service-row:hover {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  box-shadow: 0 12px 32px rgba(11, 13, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   border-color: rgba(232, 70, 26, 0.35);
   transform: translateX(8px);
 }
@@ -1679,14 +1718,17 @@ body.aanur-light-theme .aanur-article-content > p {
 }
 
 .aanur-btn-outline-light {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--aanur-light-text);
   font-weight: 600;
   font-size: 15px;
   padding: 12px 24px;
   min-height: 44px;
   border-radius: 999px;
-  border: 1px solid var(--aanur-light-border-dark);
+  border: 1px solid rgba(11, 13, 18, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1698,20 +1740,25 @@ body.aanur-light-theme .aanur-article-content > p {
 
 .aanur-btn-outline-light:hover {
   border-color: var(--aanur-light-text);
-  background: rgba(11, 13, 18, 0.03);
+  background: rgba(255, 255, 255, 0.8);
 }
 
 /* Signature Dark Contrast Band (Mirrors Homepage Standards & Showcase) */
 .aanur-dark-band {
-  background: var(--aanur-light-dark-bg);
+  background:
+    radial-gradient(600px circle at 10% 10%, rgba(232, 70, 26, 0.14), transparent 55%),
+    var(--aanur-light-dark-bg);
   color: var(--aanur-light-dark-text);
   border-radius: 24px;
   padding: clamp(32px, 5vw, 56px);
 }
 
 .aanur-dark-band-surface {
-  background: var(--aanur-light-dark-card);
-  border: 1px solid var(--aanur-light-dark-border);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   border-radius: 16px;
   padding: 24px;
 }
@@ -1736,8 +1783,11 @@ body.aanur-light-theme .aanur-article-content > p {
 }
 
 .aanur-light-card {
-  background: var(--aanur-light-card-white);
-  border: 1px solid var(--aanur-light-border);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px rgba(11, 13, 18, 0.04), 0 0 0 1px rgba(11, 13, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   border-radius: 20px;
   padding: 32px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1865,17 +1915,19 @@ body.aanur-light-theme .aanur-article-content > p {
   flex-shrink: 0;
 }
 
-/* Floating Quick Chat Trigger Pill & Light Drawer */
+/* Floating Quick Chat Trigger Pill & Light Drawer (Frosted Glass) */
 body.aanur-light-theme .aanur-wa-trigger-btn {
   width: auto;
   height: 52px;
   padding: 0 20px 0 14px;
   border-radius: 999px;
   gap: 10px;
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
   color: #0B0D12;
-  border: 1px solid #D3D1CA;
-  box-shadow: 0 12px 32px rgba(11, 13, 18, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 36px rgba(11, 13, 18, 0.14), 0 0 0 1px rgba(11, 13, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 body.aanur-light-theme .aanur-wa-trigger-btn .aanur-wa-icon-main {
@@ -1918,9 +1970,11 @@ body.aanur-light-theme .aanur-wa-notif-dot {
 }
 
 body.aanur-light-theme .aanur-wa-card {
-  background: #FFFFFF;
-  border: 1px solid #D3D1CA;
-  box-shadow: 0 24px 60px rgba(11, 13, 18, 0.2);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 24px 60px rgba(11, 13, 18, 0.2), 0 0 0 1px rgba(11, 13, 18, 0.08);
 }
 
 body.aanur-light-theme .aanur-wa-header {

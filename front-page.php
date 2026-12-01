@@ -222,8 +222,9 @@ else :
 							     alt="<?php echo esc_attr( $w['name'] ); ?>" 
 							     class="aanur-case-scroll-img" 
 							     loading="lazy" 
-							     width="800" 
-							     height="2400">
+							     decoding="async"
+							     width="1200" 
+							     height="3000">
 							<div class="aanur-case-scroll-hint">
 								<span>Hover to scroll</span> ↓
 							</div>
