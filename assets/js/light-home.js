@@ -278,4 +278,76 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
+
+  // 7. Trexalab-Style Staggered Rolling Text Button Hover Animation
+  if (!prefersReducedMotion) {
+    function buildRollChars(text) {
+      const wrap = document.createElement('span');
+      wrap.className = 'aanur-roll-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      const chars = Array.from(text);
+      chars.forEach(function (ch, idx) {
+        const sp = document.createElement('span');
+        sp.className = 'aanur-roll-char';
+        sp.style.setProperty('--char-idx', String(idx));
+        sp.textContent = ch === ' ' ? '\u00A0' : ch;
+        wrap.appendChild(sp);
+      });
+      return wrap;
+    }
+
+    const rollSelectors = [
+      '.aanur-wa-pill-btn',
+      '.aanur-btn-primary-light',
+      '.aanur-btn-outline-light',
+      '.aanur-light-cta-btn',
+      '.aanur-light-hero a[href*="contact"]',
+      '.aanur-light-hero a[href*="work"]',
+      '.aanur-light-hero a[href*="services"]',
+      '.aanur-light-showreel-card a',
+      '.aanur-light-pricing-grid a',
+      '#aanur-light-contact-form button[type="submit"]',
+      '.aanur-wa-trigger-btn .aanur-wa-trigger-label'
+    ].join(', ');
+
+    document.querySelectorAll(rollSelectors).forEach(function (el) {
+      if (el.dataset.rollInit === '1') return;
+
+      // Special case: WhatsApp Pill / Direct Buttons with icon + text span
+      if (el.classList.contains('aanur-wa-pill-btn')) {
+        const labelSpan = el.querySelector('span:not(.aanur-wa-pill-icon)');
+        if (labelSpan && labelSpan.textContent.trim().length > 0) {
+          const text = labelSpan.textContent.trim();
+          if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', text);
+          labelSpan.textContent = '';
+          labelSpan.appendChild(buildRollChars(text));
+          el.classList.add('aanur-roll-btn');
+          el.dataset.rollInit = '1';
+        }
+        return;
+      }
+
+      // Trigger pill text span
+      if (el.classList.contains('aanur-wa-trigger-label')) {
+        const text = el.textContent.trim();
+        if (!text) return;
+        el.textContent = '';
+        el.appendChild(buildRollChars(text));
+        el.dataset.rollInit = '1';
+        return;
+      }
+
+      // Standard single-line text CTA links & buttons (skip icon-only or multi-block elements)
+      if (el.children.length === 0) {
+        const text = el.textContent.trim();
+        if (text.length > 0 && text.length <= 48) {
+          if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', text);
+          el.textContent = '';
+          el.appendChild(buildRollChars(text));
+          el.classList.add('aanur-roll-btn');
+          el.dataset.rollInit = '1';
+        }
+      }
+    });
+  }
 });
