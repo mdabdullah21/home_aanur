@@ -20,10 +20,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var originalBtnText = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
         submitBtn.innerHTML = 'Sending...';
       }
 
       responseBox.style.display = 'none';
+      responseBox.setAttribute('role', 'status');
+      responseBox.setAttribute('aria-live', 'polite');
       responseBox.className = 'aanur-form-response';
 
       var formData = new FormData(form);
@@ -42,29 +45,30 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (data) {
         if (data.success) {
           responseBox.style.display = 'block';
-          responseBox.style.background = 'rgba(34, 211, 238, 0.1)';
-          responseBox.style.border = '1px solid #22D3EE';
-          responseBox.style.color = '#22D3EE';
+          responseBox.style.background = 'rgba(22, 101, 52, 0.1)';
+          responseBox.style.border = '1px solid #166534';
+          responseBox.style.color = '#166534';
           responseBox.textContent = data.data.message || 'Thank you! Your message has been sent successfully.';
           form.reset();
         } else {
           responseBox.style.display = 'block';
-          responseBox.style.background = 'rgba(239, 68, 68, 0.1)';
-          responseBox.style.border = '1px solid #ef4444';
-          responseBox.style.color = '#f87171';
+          responseBox.style.background = 'rgba(185, 28, 28, 0.08)';
+          responseBox.style.border = '1px solid #B91C1C';
+          responseBox.style.color = '#B91C1C';
           responseBox.textContent = data.data.message || 'An error occurred. Please try again or email us directly.';
         }
       })
       .catch(function () {
         responseBox.style.display = 'block';
-        responseBox.style.background = 'rgba(239, 68, 68, 0.1)';
-        responseBox.style.border = '1px solid #ef4444';
-        responseBox.style.color = '#f87171';
+        responseBox.style.background = 'rgba(185, 28, 28, 0.08)';
+        responseBox.style.border = '1px solid #B91C1C';
+        responseBox.style.color = '#B91C1C';
         responseBox.textContent = 'Network error. Please try again or reach out at hello@aanur.com';
       })
       .finally(function () {
         if (submitBtn) {
           submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
           submitBtn.innerHTML = originalBtnText;
         }
       });

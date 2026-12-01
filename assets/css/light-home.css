@@ -258,6 +258,7 @@ a.tag {
   .aanur-light-nav {
     display: none;
   }
+
   .aanur-light-menu-toggle {
     display: flex;
     flex-direction: column;
@@ -431,9 +432,17 @@ a.tag {
   display: inline-block;
 }
 
-.dot-red { background: #FF5F56; }
-.dot-yellow { background: #FFBD2E; }
-.dot-green { background: #27C93F; }
+.dot-red {
+  background: #FF5F56;
+}
+
+.dot-yellow {
+  background: #FFBD2E;
+}
+
+.dot-green {
+  background: #27C93F;
+}
 
 .aanur-case-url-badge {
   margin-left: 10px;
@@ -531,6 +540,7 @@ a.tag {
   .aanur-case-scroll-hint {
     display: none !important;
   }
+
   .aanur-light-footer,
   .aanur-footer {
     padding-bottom: 104px !important;
@@ -793,11 +803,11 @@ a.tag {
   color: var(--aanur-light-accent-text, #C2410C);
   font-weight: 700;
   width: 40px;
-  transition: transform 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .aanur-service-row:hover .aanur-service-num {
-  transform: scale(1.15);
+  color: #E8461A;
 }
 
 .aanur-service-title {
@@ -883,14 +893,15 @@ a.tag {
   .aanur-service-cursor-preview {
     display: none !important;
   }
+
   .aanur-service-mobile-thumb {
     display: block;
   }
+
   .aanur-service-row:hover {
     transform: none;
   }
 }
-
 /* ==========================================================================
    Footer Tap Targets & Navigation Lists
    ========================================================================== */
@@ -1252,5 +1263,58 @@ body.aanur-light-theme .aanur-modal-close-btn {
   body.aanur-light-theme .aanur-review-item-card,
   body.aanur-light-theme .aanur-bottom-cta-box {
     padding: 24px 20px !important;
+  }
+  body.aanur-light-theme {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* UI/UX Pro Max: Accessible Focus Rings, Cursor Pointers & Reduced Motion */
+body.aanur-light-theme a:focus-visible,
+body.aanur-light-theme button:focus-visible,
+body.aanur-light-theme input:focus-visible,
+body.aanur-light-theme textarea:focus-visible,
+body.aanur-light-theme select:focus-visible,
+.aanur-work-card:focus-visible,
+.aanur-light-service-row:focus-visible,
+.aanur-light-faq-btn:focus-visible,
+.aanur-chip:focus-visible,
+.aanur-reviews-more-btn:focus-visible,
+#aanur-whatsapp-widget a:focus-visible,
+#aanur-whatsapp-widget button:focus-visible {
+  outline: 2px solid #E8461A !important;
+  outline-offset: 3px !important;
+}
+
+.aanur-work-card,
+.aanur-light-service-row,
+.aanur-service-row,
+.aanur-service-row-link-overlay,
+.aanur-light-faq-btn,
+.faq-btn,
+.aanur-chip,
+.chip,
+.aanur-reviews-more-btn,
+.aanur-light-nav-toggle {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.aanur-light-theme *,
+  body.aanur-light-theme *::before,
+  body.aanur-light-theme *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .aanur-work-shot,
+  .aanur-work-card:hover .aanur-work-shot {
+    transition: none !important;
+    transform: none !important;
+  }
+  .aanur-whatsapp-pulse {
+    animation: none !important;
   }
 }

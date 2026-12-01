@@ -233,22 +233,22 @@ class Aanur_Contact_Widget extends Widget_Base {
 				<?php else : ?>
 					<form id="aanur-light-contact-form" style="flex: 1.4 1 420px; display: flex; flex-direction: column; gap: 20px;">
 						<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-							<label class="lbl">
+							<label class="lbl" for="inquiry-name">
 								<?php esc_html_e( 'Name', 'aanur' ); ?>
 								<input class="in" type="text" id="inquiry-name" name="name" required placeholder="<?php esc_attr_e( 'Your name', 'aanur' ); ?>">
 							</label>
-							<label class="lbl">
+							<label class="lbl" for="inquiry-email">
 								<?php esc_html_e( 'Work email', 'aanur' ); ?>
 								<input class="in" type="email" id="inquiry-email" name="email" required placeholder="<?php esc_attr_e( 'you@company.com', 'aanur' ); ?>">
 							</label>
 						</div>
 
-						<label class="lbl">
+						<label class="lbl" for="inquiry-company">
 							<?php esc_html_e( 'Company', 'aanur' ); ?>
 							<input class="in" type="text" id="inquiry-company" name="company" placeholder="<?php esc_attr_e( 'Your company or project name', 'aanur' ); ?>">
 						</label>
 
-						<div class="lbl">
+						<div class="lbl" role="group" aria-label="<?php esc_attr_e( 'Budget (USD)', 'aanur' ); ?>">
 							<?php esc_html_e( 'Budget (USD)', 'aanur' ); ?>
 							<input type="hidden" id="selected-budget" name="budget" value="<?php echo esc_attr( $default_budget ); ?>">
 							<div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -259,7 +259,7 @@ class Aanur_Contact_Widget extends Widget_Base {
 						</div>
 
 						<?php if ( ! empty( $settings['services_list'] ) ) : ?>
-						<div class="lbl">
+						<div class="lbl" role="group" aria-label="<?php esc_attr_e( 'What do you need?', 'aanur' ); ?>">
 							<?php esc_html_e( 'What do you need?', 'aanur' ); ?>
 							<div style="display: flex; gap: 8px; flex-wrap: wrap;">
 								<?php foreach ( $settings['services_list'] as $s_item ) : ?>
@@ -269,7 +269,7 @@ class Aanur_Contact_Widget extends Widget_Base {
 						</div>
 						<?php endif; ?>
 
-						<label class="lbl">
+						<label class="lbl" for="inquiry-message">
 							<?php esc_html_e( 'About the project', 'aanur' ); ?>
 							<textarea class="in" id="inquiry-message" name="message" rows="4" placeholder="<?php esc_attr_e( 'Briefly describe your goals, timeline, and requirements...', 'aanur' ); ?>"></textarea>
 						</label>
@@ -278,7 +278,7 @@ class Aanur_Contact_Widget extends Widget_Base {
 							<?php echo esc_html( $settings['submit_btn_text'] ); ?>
 						</button>
 
-						<div id="aanur-contact-response" style="margin-top: 10px; font-size: 14px; font-weight: 500; display: none;"></div>
+						<div id="aanur-contact-response" role="status" aria-live="polite" style="margin-top: 10px; font-size: 14px; font-weight: 500; display: none;"></div>
 					</form>
 				<?php endif; ?>
 			</div>

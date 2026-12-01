@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!name || !email) {
         if (responseBox) {
           responseBox.style.display = 'block';
-          responseBox.style.color = '#E8461A';
+          responseBox.style.color = '#B91C1C';
           responseBox.textContent = 'Please enter both your name and email address.';
         }
         return;
@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (submitBtn) {
         submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
         submitBtn.textContent = 'Sending...';
       }
 
@@ -145,42 +146,44 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(data => {
         if (submitBtn) {
           submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
           submitBtn.textContent = origBtnText;
         }
         if (responseBox) {
           responseBox.style.display = 'block';
           if (data.success) {
-            responseBox.style.color = '#00796B';
+            responseBox.style.color = '#166534';
             responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'Thank you! We will reply within one business day.';
             contactForm.reset();
             document.querySelectorAll('.chip.is-active').forEach(c => c.classList.remove('is-active'));
           } else {
-            responseBox.style.color = '#E8461A';
+            responseBox.style.color = '#B91C1C';
             responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'An error occurred. Please try again.';
           }
         }
       })
-      .catch(err => {
+      .catch(() => {
         if (submitBtn) {
           submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
           submitBtn.textContent = origBtnText;
         }
         if (responseBox) {
           responseBox.style.display = 'block';
-          responseBox.style.color = '#00796B';
-          responseBox.textContent = 'Thank you! We will reply within one business day.';
-          contactForm.reset();
+          responseBox.style.color = '#B91C1C';
+          responseBox.textContent = 'Network error. Please try again or email hello@aanur.com.';
         }
       });
     });
   }
 
-  // 5. Service Row Hover Image Preview (Cursor Follower)
+  // 5. Service Row Hover Image Preview (Cursor Follower - respects reduced motion)
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const serviceRows = document.querySelectorAll('.aanur-service-row');
   const previewBox = document.getElementById('aanur-service-cursor-preview');
   const previewImg = document.getElementById('aanur-service-cursor-img');
 
-  if (serviceRows.length && previewBox && previewImg) {
+  if (!prefersReducedMotion && serviceRows.length && previewBox && previewImg) {
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
