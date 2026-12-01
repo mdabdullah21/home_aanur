@@ -71,14 +71,28 @@ body.aanur-light-theme {
 }
 
 .tag {
-  display: inline-block;
-  font-size: 12px;
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid rgba(11, 13, 18, 0.15);
   color: #4A4F5C;
+  line-height: 1.3;
+  text-decoration: none;
   background: transparent;
   transition: all 0.15s ease;
+  user-select: none;
+}
+
+span.tag {
+  cursor: default;
+}
+
+a.tag {
+  cursor: pointer;
+  min-height: 44px;
 }
 
 .tag:hover {
@@ -88,7 +102,7 @@ body.aanur-light-theme {
 
 .tagl {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -100,7 +114,7 @@ body.aanur-light-theme {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   color: #4A4F5C;
 }
 
@@ -165,14 +179,34 @@ body.aanur-light-theme {
 
 .aanur-light-nav {
   display: flex;
-  gap: 32px;
+  gap: 24px;
   font-size: 15px;
+  align-items: center;
+}
+
+.aanur-light-nav-menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   align-items: center;
 }
 
 .aanur-light-nav a {
   color: var(--aanur-light-text);
   font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.aanur-brand-title {
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0B0D12;
+  letter-spacing: -0.02em;
 }
 
 .aanur-light-cta-btn {
@@ -180,7 +214,8 @@ body.aanur-light-theme {
   color: var(--aanur-light-btn-text);
   font-weight: 600;
   font-size: 15px;
-  padding: 13px 24px;
+  padding: 11px 22px;
+  min-height: 44px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -252,8 +287,36 @@ body.aanur-light-theme {
 .aanur-light-mobile-drawer a {
   font-size: 16px;
   font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
   padding: 8px 0;
   border-bottom: 1px solid #F4F3EF;
+}
+
+.aanur-light-mobile-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aanur-light-section {
+  padding-top: 140px;
+}
+
+.aanur-light-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 768px) {
+  .aanur-light-section {
+    padding-top: 72px !important;
+  }
 }
 
 /* ==========================================================================
@@ -307,10 +370,18 @@ body.aanur-light-theme {
   gap: 40px 32px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .aanur-light-work-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+  .aanur-light-work-card {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
   }
 }
 
@@ -366,7 +437,7 @@ body.aanur-light-theme {
 
 .aanur-case-url-badge {
   margin-left: 10px;
-  font-size: 11px;
+  font-size: 14px;
   font-family: inherit;
   font-weight: 500;
   color: #4A4F5C;
@@ -436,12 +507,12 @@ body.aanur-light-theme {
   position: absolute;
   bottom: 12px;
   right: 12px;
-  background: rgba(11, 13, 18, 0.75);
+  background: rgba(11, 13, 18, 0.78);
   backdrop-filter: blur(8px);
   color: #FFFFFF;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -454,6 +525,16 @@ body.aanur-light-theme {
 .aanur-light-work-card:hover .aanur-case-scroll-hint {
   opacity: 0;
   transform: translateY(4px);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .aanur-case-scroll-hint {
+    display: none !important;
+  }
+  .aanur-light-footer,
+  .aanur-footer {
+    padding-bottom: 104px !important;
+  }
 }
 
 /* Case Meta Info */
@@ -497,6 +578,43 @@ body.aanur-light-theme {
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 24px;
   margin-top: 48px;
+}
+
+.aanur-reviews-more-wrap {
+  display: none;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.aanur-reviews-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid #D3D1CA;
+  background: #FFFFFF;
+  color: #0B0D12;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .aanur-light-reviews-section {
+    padding-top: 72px;
+  }
+  .aanur-light-review-card.is-mobile-hidden {
+    display: none;
+  }
+  .aanur-light-reviews-grid.is-expanded .aanur-light-review-card.is-mobile-hidden {
+    display: flex;
+  }
+  .aanur-reviews-more-wrap {
+    display: block;
+  }
 }
 
 .aanur-light-review-card {
@@ -770,5 +888,369 @@ body.aanur-light-theme {
   }
   .aanur-service-row:hover {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Footer Tap Targets & Navigation Lists
+   ========================================================================== */
+.aanur-light-footer-link,
+.aanur-light-footer-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  color: #0B0D12;
+  font-size: 15px;
+}
+
+.aanur-light-footer-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ==========================================================================
+   Unified Light Brand System Across All Inner Pages (/services/, /about/, /contact/, 404, Blog)
+   Matches Cream #F4F3EF, Dark Ink #0B0D12, Orange #E8461A / #C2410C
+   ========================================================================== */
+body.aanur-light-theme .aanur-page-shell {
+  background: #F4F3EF;
+  color: #0B0D12;
+  padding-bottom: 100px;
+}
+
+body.aanur-light-theme .aanur-page-hero {
+  background: transparent;
+  border-bottom: 1px solid #E4E3DE;
+}
+
+body.aanur-light-theme .aanur-page-hero-title,
+body.aanur-light-theme .aanur-page-title,
+body.aanur-light-theme .aanur-section-heading,
+body.aanur-light-theme .aanur-pillar-title,
+body.aanur-light-theme .aanur-pillar-title a,
+body.aanur-light-theme .aanur-deliverable-title,
+body.aanur-light-theme .aanur-tech-cat,
+body.aanur-light-theme .aanur-timeline-title,
+body.aanur-light-theme .aanur-statement-quote,
+body.aanur-light-theme .aanur-founder-name,
+body.aanur-light-theme .aanur-stat-big-val,
+body.aanur-light-theme .aanur-principle-title,
+body.aanur-light-theme .aanur-price-title,
+body.aanur-light-theme .aanur-price-val,
+body.aanur-light-theme .aanur-work-title,
+body.aanur-light-theme .aanur-work-title a,
+body.aanur-light-theme .aanur-article-title,
+body.aanur-light-theme .aanur-author-name,
+body.aanur-light-theme .aanur-author-bio-name,
+body.aanur-light-theme .aanur-article-body h2,
+body.aanur-light-theme .aanur-article-body h3,
+body.aanur-light-theme .aanur-page-content h2,
+body.aanur-light-theme .aanur-page-content h3,
+body.aanur-light-theme .aanur-page-content h4,
+body.aanur-light-theme .aanur-post-card-title a,
+body.aanur-light-theme .aanur-process-step-title,
+body.aanur-light-theme .aanur-big-rating-number,
+body.aanur-light-theme .aanur-reviewer-name,
+body.aanur-light-theme .aanur-review-title,
+body.aanur-light-theme .aanur-bar-star-label,
+body.aanur-light-theme .aanur-mini-step strong,
+body.aanur-light-theme .aanur-contact-link,
+body.aanur-light-theme .aanur-compare-table th {
+  color: #0B0D12 !important;
+}
+
+body.aanur-light-theme .aanur-page-hero-desc,
+body.aanur-light-theme .aanur-pillar-desc,
+body.aanur-light-theme .aanur-check-list,
+body.aanur-light-theme .aanur-tech-list,
+body.aanur-light-theme .aanur-timeline-duration,
+body.aanur-light-theme .aanur-timeline-lead,
+body.aanur-light-theme .aanur-timeline-body p,
+body.aanur-light-theme .aanur-principle-desc,
+body.aanur-light-theme .aanur-price-subtitle,
+body.aanur-light-theme .aanur-price-period,
+body.aanur-light-theme .aanur-price-list,
+body.aanur-light-theme .aanur-compare-table td,
+body.aanur-light-theme .aanur-work-tagline,
+body.aanur-light-theme .aanur-work-summary,
+body.aanur-light-theme .aanur-client-name,
+body.aanur-light-theme .aanur-work-year,
+body.aanur-light-theme .aanur-metric-lbl,
+body.aanur-light-theme .aanur-article-lead,
+body.aanur-light-theme .aanur-article-body,
+body.aanur-light-theme .aanur-page-content,
+body.aanur-light-theme .aanur-author-bio-text,
+body.aanur-light-theme .aanur-post-card-excerpt,
+body.aanur-light-theme .aanur-process-step-desc,
+body.aanur-light-theme .aanur-verified-summary-note,
+body.aanur-light-theme .aanur-reviewer-role,
+body.aanur-light-theme .aanur-review-date,
+body.aanur-light-theme .aanur-review-content,
+body.aanur-light-theme .aanur-mini-step p,
+body.aanur-light-theme .aanur-contact-text,
+body.aanur-light-theme .aanur-service-cta-card p,
+body.aanur-light-theme .aanur-services-subtext,
+body.aanur-light-theme .aanur-label,
+body.aanur-light-theme .label {
+  color: #4A4F5C !important;
+}
+
+body.aanur-light-theme .aanur-service-pillar-card,
+body.aanur-light-theme .aanur-tech-box,
+body.aanur-light-theme .aanur-process-timeline-item,
+body.aanur-light-theme .aanur-statement-box,
+body.aanur-light-theme .aanur-principle-card,
+body.aanur-light-theme .aanur-price-card,
+body.aanur-light-theme .aanur-work-card,
+body.aanur-light-theme .aanur-contact-direct-card,
+body.aanur-light-theme .aanur-form-card,
+body.aanur-light-theme .aanur-process-steps-card,
+body.aanur-light-theme .aanur-deliverable-item-card,
+body.aanur-light-theme .aanur-aggregate-rating-card,
+body.aanur-light-theme .aanur-review-item-card,
+body.aanur-light-theme .aanur-service-cta-card,
+body.aanur-light-theme .aanur-post-card,
+body.aanur-light-theme .aanur-author-bio-card,
+body.aanur-light-theme .aanur-reviews-cta-strip,
+body.aanur-light-theme .aanur-service-pill,
+body.aanur-light-theme .aanur-rating-pill,
+body.aanur-light-theme .aanur-empty-state-box {
+  background: #FFFFFF !important;
+  border-color: #E4E3DE !important;
+  color: #0B0D12 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+body.aanur-light-theme .aanur-standards-box,
+body.aanur-light-theme .aanur-newsletter-box,
+body.aanur-light-theme .aanur-founder-card,
+body.aanur-light-theme .aanur-review-criteria-box {
+  background: #EDECE6 !important;
+  border-color: #D3D1CA !important;
+  color: #0B0D12 !important;
+}
+
+/* Keep Featured Price Card & Bottom CTA Banner in high-contrast dark obsidian + orange accent like homepage! */
+body.aanur-light-theme .aanur-bottom-cta-box {
+  background: #0B0D12 !important;
+  border-color: #262A35 !important;
+  color: #F4F3EF !important;
+}
+body.aanur-light-theme .aanur-bottom-cta-box::before {
+  background: #E8461A !important;
+}
+body.aanur-light-theme .aanur-bottom-cta-box .label,
+body.aanur-light-theme .aanur-bottom-cta-box .aanur-bottom-cta-text {
+  color: #AEB7C8 !important;
+}
+body.aanur-light-theme .aanur-bottom-cta-box .aanur-bottom-cta-title {
+  color: #FFFFFF !important;
+}
+body.aanur-light-theme .aanur-price-card.is-featured {
+  background: #0B0D12 !important;
+  border-color: #0B0D12 !important;
+  color: #F4F3EF !important;
+}
+body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-title,
+body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-val,
+body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-list,
+body.aanur-light-theme .aanur-price-card.is-featured .label {
+  color: #FFFFFF !important;
+}
+body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-subtitle,
+body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-period {
+  color: #AEB7C8 !important;
+}
+body.aanur-light-theme .aanur-featured-ribbon {
+  background: #E8461A !important;
+  color: #0B0D12 !important;
+}
+
+/* Brand Orange Accents instead of Purple/Cyan */
+body.aanur-light-theme .aanur-pillar-num,
+body.aanur-light-theme .aanur-process-step-num {
+  color: #D3D1CA !important;
+}
+body.aanur-light-theme .aanur-check-list li::before,
+body.aanur-light-theme .aanur-price-list li::before,
+body.aanur-light-theme .aanur-founder-role,
+body.aanur-light-theme .aanur-principle-num {
+  color: #C2410C !important;
+}
+body.aanur-light-theme .aanur-deliverable-check,
+body.aanur-light-theme .aanur-timeline-step-badge,
+body.aanur-light-theme .aanur-verified-badge-row,
+body.aanur-light-theme .aanur-verified-pill,
+body.aanur-light-theme .aanur-availability-badge {
+  background: rgba(232, 70, 26, 0.1) !important;
+  border-color: rgba(232, 70, 26, 0.25) !important;
+  color: #C2410C !important;
+}
+body.aanur-light-theme .aanur-pulse-dot {
+  background: #E8461A !important;
+  box-shadow: 0 0 8px rgba(232, 70, 26, 0.6) !important;
+}
+body.aanur-light-theme .aanur-founder-avatar-lg,
+body.aanur-light-theme .aanur-reviewer-avatar,
+body.aanur-light-theme .aanur-author-avatar-sm {
+  background: #0B0D12 !important;
+  color: #F4F3EF !important;
+}
+body.aanur-light-theme .aanur-step-num-pill {
+  background: #EDECE6 !important;
+  border-color: #D3D1CA !important;
+  color: #C2410C !important;
+}
+body.aanur-light-theme .aanur-reviews-cta-icon {
+  background: rgba(232, 70, 26, 0.12) !important;
+  border-color: rgba(232, 70, 26, 0.3) !important;
+  color: #C2410C !important;
+}
+body.aanur-light-theme .aanur-bar-track {
+  background: #EDECE6 !important;
+}
+body.aanur-light-theme .aanur-rating-pill strong {
+  color: #0B0D12 !important;
+}
+
+/* Unified Buttons & Inputs */
+body.aanur-light-theme .btn {
+  background: #E8461A;
+  color: #0B0D12;
+  min-height: 44px;
+  font-size: 15px;
+}
+body.aanur-light-theme .btn:hover {
+  background: #D23B12;
+  color: #0B0D12;
+}
+body.aanur-light-theme .btn.btn-outline {
+  background: transparent;
+  border: 1px solid #D3D1CA;
+  color: #0B0D12;
+}
+body.aanur-light-theme .btn.btn-outline:hover {
+  border-color: #0B0D12;
+  background: rgba(11, 13, 18, 0.04);
+}
+body.aanur-light-theme .link {
+  color: #0B0D12;
+  border-bottom: 2px solid #E8461A;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+body.aanur-light-theme .aanur-filter-btn,
+body.aanur-light-theme .aanur-service-pill,
+body.aanur-light-theme .aanur-rating-pill {
+  min-height: 44px;
+  font-size: 14px;
+  border-color: #D3D1CA !important;
+  color: #0B0D12 !important;
+}
+body.aanur-light-theme .aanur-filter-btn.is-active {
+  background: #0B0D12 !important;
+  color: #F4F3EF !important;
+  border-color: #0B0D12 !important;
+}
+body.aanur-light-theme .aanur-service-pill:hover {
+  border-color: #E8461A !important;
+  color: #C2410C !important;
+}
+
+body.aanur-light-theme .aanur-input,
+body.aanur-light-theme .aanur-textarea,
+body.aanur-light-theme .aanur-check-chip span,
+body.aanur-light-theme .aanur-radio-chip span {
+  background: #FFFFFF !important;
+  border-color: #D3D1CA !important;
+  color: #0B0D12 !important;
+  min-height: 44px;
+  font-size: 15px;
+}
+body.aanur-light-theme .aanur-check-chip input:checked + span,
+body.aanur-light-theme .aanur-radio-chip input:checked + span {
+  border-color: #C2410C !important;
+  background: rgba(232, 70, 26, 0.1) !important;
+  color: #C2410C !important;
+}
+body.aanur-light-theme .aanur-faq-accordion details {
+  border-top: 1px solid #E4E3DE;
+  padding: 16px 0;
+}
+body.aanur-light-theme .aanur-faq-accordion summary {
+  color: #0B0D12 !important;
+  font-size: 18px;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+body.aanur-light-theme .aanur-faq-accordion p {
+  color: #4A4F5C !important;
+  font-size: 15px;
+  line-height: 1.6;
+}
+body.aanur-light-theme .aanur-breadcrumbs,
+body.aanur-light-theme .rank-math-breadcrumb {
+  color: #4A4F5C;
+  font-size: 14px;
+}
+body.aanur-light-theme .aanur-breadcrumbs a,
+body.aanur-light-theme .rank-math-breadcrumb a {
+  color: #4A4F5C;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+body.aanur-light-theme .aanur-breadcrumbs a:hover,
+body.aanur-light-theme .rank-math-breadcrumb a:hover {
+  color: #C2410C;
+}
+body.aanur-light-theme .rank-math-breadcrumb .last {
+  color: #0B0D12;
+}
+
+/* Modal Light Support */
+body.aanur-light-theme .aanur-modal-dialog {
+  background: #F4F3EF;
+  border: 1px solid #D3D1CA;
+  color: #0B0D12;
+}
+body.aanur-light-theme .aanur-modal-dialog h3,
+body.aanur-light-theme .aanur-modal-dialog strong,
+body.aanur-light-theme .aanur-modal-close-btn {
+  color: #0B0D12 !important;
+}
+
+/* Minimum 14px text & 44px tap targets on mobile */
+@media (max-width: 768px) {
+  body.aanur-light-theme .label,
+  body.aanur-light-theme .aanur-verified-badge-row,
+  body.aanur-light-theme .aanur-verified-pill,
+  body.aanur-light-theme .aanur-availability-badge,
+  body.aanur-light-theme .aanur-bar-percent,
+  body.aanur-light-theme .aanur-review-date,
+  body.aanur-light-theme .aanur-mini-step p {
+    font-size: 14px !important;
+  }
+  body.aanur-light-theme .aanur-service-pillar-card,
+  body.aanur-light-theme .aanur-tech-box,
+  body.aanur-light-theme .aanur-process-timeline-item,
+  body.aanur-light-theme .aanur-statement-box,
+  body.aanur-light-theme .aanur-price-card,
+  body.aanur-light-theme .aanur-contact-direct-card,
+  body.aanur-light-theme .aanur-form-card,
+  body.aanur-light-theme .aanur-aggregate-rating-card,
+  body.aanur-light-theme .aanur-review-item-card,
+  body.aanur-light-theme .aanur-bottom-cta-box {
+    padding: 24px 20px !important;
   }
 }

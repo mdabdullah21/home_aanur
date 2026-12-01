@@ -35,11 +35,11 @@ class Aanur_Demo_Importer {
 		global $pagenow;
 		if ( 'themes.php' === $pagenow && isset( $_GET['activated'] ) ) {
 			?>
-			<div class="notice notice-success is-dismissible" style="border-left-color: #635BFF;">
+			<div class="notice notice-success is-dismissible" style="border-left-color: #E8461A;">
 				<p>
 					<strong><?php esc_html_e( 'Welcome to Aanur!', 'aanur' ); ?></strong>
 					<?php esc_html_e( 'Get your website up and running in seconds with our one-click setup.', 'aanur' ); ?>
-					<a href="<?php echo esc_url( admin_url( 'themes.php?page=aanur-setup' ) ); ?>" class="button button-primary" style="margin-left: 10px; background: #635BFF; border-color: #635BFF;">
+					<a href="<?php echo esc_url( admin_url( 'themes.php?page=aanur-setup' ) ); ?>" class="button button-primary" style="margin-left: 10px; background: #E8461A; border-color: #E8461A;">
 						<?php esc_html_e( 'Run Aanur Setup', 'aanur' ); ?>
 					</a>
 				</p>
@@ -57,8 +57,8 @@ class Aanur_Demo_Importer {
 					<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
 						<defs>
 							<linearGradient id="demo_ag" x1="0" y1="1" x2="1" y2="0">
-								<stop offset="0" stop-color="#635BFF"></stop>
-								<stop offset="1" stop-color="#22D3EE"></stop>
+								<stop offset="0" stop-color="#E8461A"></stop>
+								<stop offset="1" stop-color="#C2410C"></stop>
 							</linearGradient>
 						</defs>
 						<path d="M4 28 L16 4 L28 28" fill="none" stroke="url(#demo_ag)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -72,10 +72,10 @@ class Aanur_Demo_Importer {
 				</p>
 
 				<?php if ( isset( $_GET['import_status'] ) && 'success' === $_GET['import_status'] ) : ?>
-					<div style="background: rgba(34, 211, 238, 0.1); border: 1px solid #22D3EE; color: #22D3EE; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
+					<div style="background: rgba(232, 70, 26, 0.12); border: 1px solid #E8461A; color: #F4F3EF; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
 						<strong><?php esc_html_e( 'Demo setup completed successfully!', 'aanur' ); ?></strong>
 						<div style="margin-top: 12px; display: flex; gap: 12px;">
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" class="button" style="background: #22D3EE; color: #0B0D12; border: 0; font-weight: 600;">
+							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" class="button" style="background: #E8461A; color: #FFFFFF; border: 0; font-weight: 600;">
 								<?php esc_html_e( 'View Live Site', 'aanur' ); ?> &rarr;
 							</a>
 							<?php
@@ -103,7 +103,7 @@ class Aanur_Demo_Importer {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="aanur_import_demo">
 					<?php wp_nonce_field( 'aanur_demo_import_nonce' ); ?>
-					<button type="submit" class="button button-primary" style="background: #635BFF; border-color: #635BFF; font-size: 16px; padding: 10px 24px; height: auto; border-radius: 999px; font-weight: 600; cursor: pointer;">
+					<button type="submit" class="button button-primary" style="background: #E8461A; border-color: #E8461A; font-size: 16px; padding: 10px 24px; height: auto; border-radius: 999px; font-weight: 600; cursor: pointer;">
 						<?php echo $imported ? esc_html__( 'Re-run One-Click Demo Setup', 'aanur' ) : esc_html__( 'Run One-Click Demo Setup', 'aanur' ); ?>
 					</button>
 				</form>
@@ -340,10 +340,14 @@ class Aanur_Demo_Importer {
 			update_post_meta( $page_id, '_elementor_version', '3.20.0' );
 			update_post_meta( $page_id, '_elementor_data', wp_slash( wp_json_encode( $elements ) ) );
 			update_post_meta( $page_id, '_elementor_page_settings', array( 'template' => 'page-full-width.php' ) );
+			delete_post_meta( $page_id, '_elementor_element_cache' );
+			delete_post_meta( $page_id, '_elementor_css' );
+			clean_post_cache( $page_id );
 
 			// Set as static front page
 			update_option( 'show_on_front', 'page' );
 			update_option( 'page_on_front', $page_id );
+			update_option( 'aanur_light_home_elementor_synced_v2', 1 );
 		}
 	}
 }

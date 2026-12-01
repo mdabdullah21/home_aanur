@@ -43,9 +43,8 @@ get_header();
 							<?php the_post_thumbnail( 'medium_large' ); ?>
 						</a>
 						<?php else : ?>
-						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb" style="display: flex; align-items: center; justify-content: center; background: #131722; position: relative; overflow: hidden;">
-							<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(99, 91, 255, 0.2), transparent 70%);"></div>
-							<span style="font-weight: 700; color: #22D3EE; font-size: 24px; font-family: var(--aanur-font-heading); position: relative;"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb" style="display: flex; align-items: center; justify-content: center; background: #EDECE6; position: relative; overflow: hidden;">
+							<span class="d" style="font-weight: 700; color: #E8461A; font-size: 24px; position: relative;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?></span>
 						</a>
 						<?php endif; ?>
 

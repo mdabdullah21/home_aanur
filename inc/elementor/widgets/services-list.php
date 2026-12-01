@@ -1,6 +1,6 @@
 <?php
 /**
- * Aanur Services List Widget
+ * Aanur Services List Widget (Light Homepage & Cursor Preview Editable)
  *
  * @package Aanur
  */
@@ -77,7 +77,25 @@ class Aanur_Services_List_Widget extends Widget_Base {
 			array(
 				'label'   => esc_html__( 'Section Subtext', 'aanur' ),
 				'type'    => Controls_Manager::TEXTAREA,
-				'default' => 'Take one discipline or all three. Every project ships accessible, fast and search-ready.',
+				'default' => 'Take one discipline or all four. Every project ships accessible, fast and search-ready.',
+			)
+		);
+
+		$this->add_control(
+			'all_link_text',
+			array(
+				'label'   => esc_html__( 'All Services Link Text', 'aanur' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => 'View all services →',
+			)
+		);
+
+		$this->add_control(
+			'all_link_url',
+			array(
+				'label'   => esc_html__( 'All Services Link URL', 'aanur' ),
+				'type'    => Controls_Manager::URL,
+				'default' => array( 'url' => '/services/' ),
 			)
 		);
 
@@ -133,7 +151,7 @@ class Aanur_Services_List_Widget extends Widget_Base {
 		$repeater->add_control(
 			'image',
 			array(
-				'label'   => esc_html__( 'Thumbnail Image', 'aanur' ),
+				'label'   => esc_html__( 'Hover Preview Image', 'aanur' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => array( 'url' => '' ),
 			)
@@ -151,9 +169,9 @@ class Aanur_Services_List_Widget extends Widget_Base {
 		$repeater->add_control(
 			'link',
 			array(
-				'label'   => esc_html__( 'Link URL', 'aanur' ),
+				'label'   => esc_html__( 'Service Page URL', 'aanur' ),
 				'type'    => Controls_Manager::URL,
-				'default' => array( 'url' => '#contact' ),
+				'default' => array( 'url' => '/services/ui-ux-design/' ),
 			)
 		);
 
@@ -170,7 +188,7 @@ class Aanur_Services_List_Widget extends Widget_Base {
 						'description'         => 'Research-led design and Figma design systems that make complex software feel simple.',
 						'tags'                => 'User research, Wireframes, Design systems, Prototypes',
 						'fallback_image_name' => 'ds.jpg',
-						'link'                => array( 'url' => '#contact' ),
+						'link'                => array( 'url' => '/services/ui-ux-design/' ),
 					),
 					array(
 						'number'              => '02',
@@ -178,15 +196,15 @@ class Aanur_Services_List_Widget extends Widget_Base {
 						'description'         => 'Fast, editable marketing sites and custom WordPress themes, built to convert.',
 						'tags'                => 'Custom themes, Webflow CMS, Headless, Migrations',
 						'fallback_image_name' => 'web.jpg',
-						'link'                => array( 'url' => '#contact' ),
+						'link'                => array( 'url' => '/services/wordpress-development/' ),
 					),
 					array(
 						'number'              => '03',
 						'title'               => 'Flutter apps & plugins',
 						'description'         => 'Native-quality iOS and Android apps from one codebase, plus custom WordPress plugins and integrations.',
 						'tags'                => 'Flutter, Plugin development, REST & GraphQL',
-						'fallback_image_name' => 'code.jpg',
-						'link'                => array( 'url' => '#contact' ),
+						'fallback_image_name' => 'mobile.jpg',
+						'link'                => array( 'url' => '/services/flutter-app-development/' ),
 					),
 					array(
 						'number'              => '04',
@@ -194,7 +212,7 @@ class Aanur_Services_List_Widget extends Widget_Base {
 						'description'         => 'Search-first architecture, schema and Core Web Vitals work that turns traffic into revenue.',
 						'tags'                => 'Audits, Schema, Core Web Vitals, International SEO',
 						'fallback_image_name' => 'seo.jpg',
-						'link'                => array( 'url' => '#contact' ),
+						'link'                => array( 'url' => '/services/technical-seo/' ),
 					),
 				),
 				'title_field' => '{{{ number }}} — {{{ title }}}',
@@ -209,25 +227,45 @@ class Aanur_Services_List_Widget extends Widget_Base {
 
 		$section_id = ! empty( $settings['section_id'] ) ? esc_attr( $settings['section_id'] ) : 'services';
 		$title_tag  = ! empty( $settings['heading_tag'] ) ? esc_attr( $settings['heading_tag'] ) : 'h2';
+		$all_url    = ! empty( $settings['all_link_url']['url'] ) ? $settings['all_link_url']['url'] : '/services/';
+		if ( str_starts_with( $all_url, '/' ) && ! str_starts_with( $all_url, '//' ) ) {
+			$all_url = home_url( $all_url );
+		}
 		?>
-		<section id="<?php echo $section_id; ?>" class="wrap aanur-services-section">
-			<div class="g12 aanur-services-header-grid">
-				<<?php echo $title_tag; ?> class="c7 aanur-section-heading">
-					<?php echo esc_html( $settings['section_title'] ); ?>
-				</<?php echo $title_tag; ?>>
-				<p class="c5 aanur-services-subtext">
-					<?php echo esc_html( $settings['section_subtitle'] ); ?>
-				</p>
+		<section id="<?php echo $section_id; ?>" class="wrap aanur-light-section">
+			<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 48px;">
+				<div>
+					<<?php echo $title_tag; ?> class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1; color: #0B0D12;">
+						<?php echo esc_html( $settings['section_title'] ); ?>
+					</<?php echo $title_tag; ?>>
+				</div>
+				<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;">
+					<p style="margin: 0; max-width: 380px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
+						<?php echo esc_html( $settings['section_subtitle'] ); ?>
+					</p>
+					<?php if ( ! empty( $settings['all_link_text'] ) ) : ?>
+					<a href="<?php echo esc_url( $all_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+						<?php echo esc_html( $settings['all_link_text'] ); ?>
+					</a>
+					<?php endif; ?>
+				</div>
+			</div>
+
+			<div id="aanur-service-cursor-preview" class="aanur-service-cursor-preview" aria-hidden="true">
+				<img src="<?php echo esc_url( AANUR_URI . '/assets/images/ds.jpg' ); ?>" alt="<?php esc_attr_e( 'Product & UI/UX design preview by Aanur Studio', 'aanur' ); ?>" id="aanur-service-cursor-img" class="aanur-service-cursor-img" loading="lazy" width="320" height="210">
 			</div>
 
 			<?php if ( ! empty( $settings['services'] ) ) : ?>
-			<div class="aanur-services-list-container">
+			<div class="aanur-services-list">
 				<?php
 				foreach ( $settings['services'] as $item ) :
-					$link_url = ! empty( $item['link']['url'] ) ? esc_url( $item['link']['url'] ) : '#contact';
-					$img_url  = '';
+					$link_url = ! empty( $item['link']['url'] ) ? $item['link']['url'] : '/services/';
+					if ( str_starts_with( $link_url, '/' ) && ! str_starts_with( $link_url, '//' ) ) {
+						$link_url = home_url( $link_url );
+					}
+					$img_url = '';
 					if ( ! empty( $item['image']['url'] ) ) {
-						$img_url = esc_url( $item['image']['url'] );
+						$img_url = $item['image']['url'];
 					} elseif ( ! empty( $item['fallback_image_name'] ) ) {
 						$img_url = AANUR_URI . '/assets/images/' . esc_attr( $item['fallback_image_name'] );
 					}
@@ -237,23 +275,39 @@ class Aanur_Services_List_Widget extends Widget_Base {
 						$tags = array_map( 'trim', explode( ',', $item['tags'] ) );
 					}
 					?>
-					<a href="<?php echo $link_url; ?>" class="svc aanur-service-row">
-						<span class="c1 hide-m aanur-service-num"><?php echo esc_html( $item['number'] ); ?></span>
-						<div class="c6 aanur-service-info">
-							<h3 class="svc-t aanur-service-title"><?php echo esc_html( $item['title'] ); ?></h3>
-							<p class="aanur-service-desc"><?php echo esc_html( $item['description'] ); ?></p>
-							<?php if ( ! empty( $tags ) ) : ?>
-							<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;">
-								<?php foreach ( $tags as $tag_item ) : ?>
-									<span class="tag"><?php echo esc_html( $tag_item ); ?></span>
-								<?php endforeach; ?>
+					<div class="aanur-service-row" data-service-img="<?php echo esc_url( $img_url ); ?>" data-service-title="<?php echo esc_attr( $item['title'] ); ?>">
+						<a href="<?php echo esc_url( $link_url ); ?>" class="aanur-service-row-link-overlay" aria-label="<?php echo esc_attr( $item['title'] ); ?>">
+							<?php echo esc_html( $item['title'] ); ?>
+						</a>
+
+						<div class="aanur-service-num">
+							<?php echo esc_html( $item['number'] ); ?>
+						</div>
+						<div style="flex: 2 1 380px;">
+							<h3 class="d aanur-service-title">
+								<a href="<?php echo esc_url( $link_url ); ?>" style="color: inherit; text-decoration: none;">
+									<?php echo esc_html( $item['title'] ); ?>
+								</a>
+								<span class="aanur-service-arrow" aria-hidden="true">↗</span>
+							</h3>
+							<p style="margin: 10px 0 0; color: #4A4F5C; font-size: 16px; line-height: 1.6; max-width: 520px;">
+								<?php echo esc_html( $item['description'] ); ?>
+							</p>
+
+							<?php if ( $img_url ) : ?>
+							<div class="aanur-service-mobile-thumb">
+								<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" loading="lazy" width="600" height="360">
 							</div>
 							<?php endif; ?>
 						</div>
-						<div class="hide-m aanur-service-thumb" style="grid-column: 9 / span 4;">
-							<img src="<?php echo $img_url; ?>" alt="<?php echo esc_attr( sprintf( __( '%s service preview by Aanur Studio', 'aanur' ), $item['title'] ) ); ?>" loading="lazy" decoding="async" width="600" height="300">
+						<?php if ( ! empty( $tags ) ) : ?>
+						<div style="flex: 1 1 280px; display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1;">
+							<?php foreach ( $tags as $tag_item ) : ?>
+								<span class="tag"><?php echo esc_html( $tag_item ); ?></span>
+							<?php endforeach; ?>
 						</div>
-					</a>
+						<?php endif; ?>
+					</div>
 				<?php endforeach; ?>
 			</div>
 			<?php endif; ?>

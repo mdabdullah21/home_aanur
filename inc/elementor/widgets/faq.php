@@ -1,6 +1,6 @@
 <?php
 /**
- * Aanur FAQ Accordion Widget with Automatic JSON-LD FAQPage Schema
+ * Aanur FAQ Accordion Widget (Light Homepage & Elementor Editable)
  *
  * @package Aanur
  */
@@ -85,7 +85,7 @@ class Aanur_FAQ_Widget extends Widget_Base {
 			array(
 				'label'   => esc_html__( 'Contact Link Text', 'aanur' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Ask us',
+				'default' => 'Ask us.',
 			)
 		);
 
@@ -149,7 +149,7 @@ class Aanur_FAQ_Widget extends Widget_Base {
 					array(
 						'question' => 'Do you work with clients outside Bangladesh?',
 						'answer'   => 'Yes. Most of our clients are in the USA, UK, Canada, Australia, New Zealand, Switzerland and South Korea, and we keep scheduled overlap hours for each time zone.',
-						'is_open'  => 'yes',
+						'is_open'  => '',
 					),
 					array(
 						'question' => 'Can you handle design, development and SEO together?',
@@ -168,7 +168,7 @@ class Aanur_FAQ_Widget extends Widget_Base {
 					),
 					array(
 						'question' => 'How long does a project take?',
-						'answer'   => '[0–0] weeks for a website and [0–0] weeks for an MVP app. You get a fixed timeline after discovery.',
+						'answer'   => 'You get a fixed timeline after discovery. Typical ranges: 3–6 weeks for a website and 6–10 weeks for an MVP app.',
 						'is_open'  => '',
 					),
 				),
@@ -183,31 +183,34 @@ class Aanur_FAQ_Widget extends Widget_Base {
 		$settings   = $this->get_settings_for_display();
 		$section_id = ! empty( $settings['section_id'] ) ? esc_attr( $settings['section_id'] ) : 'faq';
 		$title_tag  = ! empty( $settings['heading_tag'] ) ? esc_attr( $settings['heading_tag'] ) : 'h2';
-		$link_url   = ! empty( $settings['contact_link_url']['url'] ) ? esc_url( $settings['contact_link_url']['url'] ) : '#contact';
+		$link_url   = ! empty( $settings['contact_link_url']['url'] ) ? $settings['contact_link_url']['url'] : '#contact';
+		if ( '#contact' === $link_url && function_exists( 'aanur_section_url' ) ) {
+			$link_url = aanur_section_url( 'contact', '#contact' );
+		}
 
 		$schema_entities = array();
 		?>
-		<section id="<?php echo $section_id; ?>" class="wrap aanur-faq-section">
-			<div class="g12">
-				<div class="c4">
-					<<?php echo $title_tag; ?> class="aanur-section-heading">
+		<section id="<?php echo $section_id; ?>" class="wrap aanur-light-section">
+			<div style="display: flex; gap: 48px; flex-wrap: wrap;">
+				<div style="flex: 1 1 280px;">
+					<<?php echo $title_tag; ?> class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1; color: #0B0D12;">
 						<?php echo esc_html( $settings['title'] ); ?>
 					</<?php echo $title_tag; ?>>
-					<p class="aanur-faq-subtext">
+					<p style="color: #4A4F5C; font-size: 15px; margin-top: 16px;">
 						<?php echo esc_html( $settings['subtitle'] ); ?>
 						<?php if ( ! empty( $settings['contact_link_text'] ) ) : ?>
-							<a href="<?php echo $link_url; ?>"><?php echo esc_html( $settings['contact_link_text'] ); ?></a>.
+							<a href="<?php echo esc_url( $link_url ); ?>" class="aanur-light-inline-link" style="color: #0B0D12; font-weight: 600; border-bottom: 2px solid #E8461A; text-decoration: none;">
+								<?php echo esc_html( $settings['contact_link_text'] ); ?>
+							</a>
 						<?php endif; ?>
 					</p>
 				</div>
 
 				<?php if ( ! empty( $settings['faqs'] ) ) : ?>
-				<div class="c8 aanur-faq-accordion">
+				<div style="flex: 2 1 600px;">
 					<?php
-					foreach ( $settings['faqs'] as $index => $item ) :
-						$is_open = ( 'yes' === $item['is_open'] ) ? ' open' : '';
-
-						// Prepare JSON-LD schema entity
+					foreach ( $settings['faqs'] as $item ) :
+						$open = ( 'yes' === $item['is_open'] );
 						$schema_entities[] = array(
 							'@type'          => 'Question',
 							'name'           => $item['question'],
@@ -217,15 +220,15 @@ class Aanur_FAQ_Widget extends Widget_Base {
 							),
 						);
 						?>
-						<details<?php echo $is_open; ?> class="aanur-faq-item">
-							<summary class="aanur-faq-summary">
-								<?php echo esc_html( $item['question'] ); ?>
-								<span class="pm aanur-faq-icon" aria-hidden="true">+</span>
-							</summary>
-							<p class="aanur-faq-answer">
+						<div class="aanur-light-faq-item">
+							<button type="button" class="aanur-light-faq-btn" aria-expanded="<?php echo $open ? 'true' : 'false'; ?>">
+								<span><?php echo esc_html( $item['question'] ); ?></span>
+								<span class="aanur-light-faq-icon"><?php echo $open ? '−' : '+'; ?></span>
+							</button>
+							<div class="aanur-light-faq-answer<?php echo $open ? ' is-open' : ''; ?>">
 								<?php echo esc_html( $item['answer'] ); ?>
-							</p>
-						</details>
+							</div>
+						</div>
 					<?php endforeach; ?>
 				</div>
 				<?php endif; ?>
@@ -233,8 +236,7 @@ class Aanur_FAQ_Widget extends Widget_Base {
 		</section>
 
 		<?php
-		// Automated FAQPage JSON-LD Schema (Disabled when Rank Math / Yoast / AIOSEO is active to avoid duplicate schema)
-		$has_seo_plugin = defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath' ) || defined( 'WPSEO_VERSION' ) || class_exists( 'WPSEO_Options' ) || function_exists( 'aioseo' );
+		$has_seo_plugin = function_exists( 'aanur_has_seo_plugin' ) ? aanur_has_seo_plugin() : ( defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath' ) || defined( 'WPSEO_VERSION' ) );
 		if ( ! empty( $schema_entities ) && ! $has_seo_plugin && apply_filters( 'aanur_enable_faq_schema', true ) ) :
 			$faq_schema = array(
 				'@context'   => 'https://schema.org',

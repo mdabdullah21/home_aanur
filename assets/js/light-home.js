@@ -223,9 +223,13 @@ document.addEventListener('DOMContentLoaded', function () {
     serviceRows.forEach(function (row) {
       row.addEventListener('mouseenter', function (e) {
         const imgSrc = row.getAttribute('data-service-img');
+        const rowTitle = row.getAttribute('data-service-title');
         if (imgSrc) {
           if (previewImg.src !== imgSrc) {
             previewImg.src = imgSrc;
+          }
+          if (rowTitle) {
+            previewImg.alt = rowTitle + ' preview by Aanur Studio';
           }
           previewBox.classList.add('is-active');
           isHoveringRow = true;
@@ -255,4 +259,20 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
   }
+
+  // 6. Mobile Testimonials Show More Toggle
+  const reviewsMoreBtns = document.querySelectorAll('.aanur-reviews-more-btn');
+  reviewsMoreBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const section = btn.closest('.aanur-light-reviews-section') || document;
+      const grid = section.querySelector('.aanur-light-reviews-grid');
+      if (grid) {
+        const expanded = grid.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const showLabel = btn.getAttribute('data-show-text') || 'Show all reviews';
+        const hideLabel = btn.getAttribute('data-hide-text') || 'Show fewer reviews';
+        btn.textContent = expanded ? hideLabel : showLabel;
+      }
+    });
+  });
 });

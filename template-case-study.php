@@ -25,7 +25,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 			<div class="aanur-cs-hero-grid g12" style="margin-top: 24px; align-items: end;">
 				<div class="c8">
 					<div class="aanur-cs-pills" style="margin-bottom: 16px;">
-						<span class="tag" style="background: rgba(99, 91, 255, 0.15); border-color: #635BFF; color: #22D3EE;">Fintech &amp; Treasury</span>
+						<span class="tag" style="background: rgba(232, 70, 26, 0.12); border-color: rgba(232, 70, 26, 0.35); color: #C2410C;">Fintech &amp; Treasury</span>
 						<span class="tag">Product Design</span>
 						<span class="tag">Design System</span>
 					</div>

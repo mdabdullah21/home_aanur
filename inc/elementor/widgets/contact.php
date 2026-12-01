@@ -1,6 +1,6 @@
 <?php
 /**
- * Aanur Contact Form Section Widget
+ * Aanur Contact Form Section Widget (Light Homepage & Elementor Editable)
  *
  * @package Aanur
  */
@@ -93,9 +93,9 @@ class Aanur_Contact_Widget extends Widget_Base {
 		$this->add_control(
 			'email_address',
 			array(
-				'label'   => esc_html__( 'Email Address Display', 'aanur' ),
+				'label'   => esc_html__( 'Email Address', 'aanur' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => '[hello@aanur.com]',
+				'default' => 'hello@aanur.com',
 			)
 		);
 
@@ -138,10 +138,10 @@ class Aanur_Contact_Widget extends Widget_Base {
 		$this->add_control(
 			'budget_options',
 			array(
-				'label'       => esc_html__( 'Budget Options (One per line)', 'aanur' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'default'     => "[Range 1]\n[Range 2]\n[Range 3]",
-				'condition'   => array(
+				'label'     => esc_html__( 'Budget Options (One per line)', 'aanur' ),
+				'type'      => Controls_Manager::TEXTAREA,
+				'default'   => "Under $5k\n$5k – $15k\n$15k – $40k\n$40k+",
+				'condition' => array(
 					'form_mode' => 'builtin',
 				),
 			)
@@ -182,7 +182,7 @@ class Aanur_Contact_Widget extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Submit Button Text', 'aanur' ),
 				'type'      => Controls_Manager::TEXT,
-				'default'   => 'Send enquiry',
+				'default'   => 'Send enquiry →',
 				'condition' => array(
 					'form_mode' => 'builtin',
 				),
@@ -197,90 +197,90 @@ class Aanur_Contact_Widget extends Widget_Base {
 		$section_id = ! empty( $settings['section_id'] ) ? esc_attr( $settings['section_id'] ) : 'contact';
 		$title_tag  = ! empty( $settings['heading_tag'] ) ? esc_attr( $settings['heading_tag'] ) : 'h2';
 
+		$raw_title   = ! empty( $settings['title'] ) ? $settings['title'] : "Let's build what's next.";
+		$clean_title = rtrim( $raw_title, '.' );
+		$has_dot     = substr( trim( $raw_title ), -1 ) === '.';
+
 		$budgets = array();
 		if ( ! empty( $settings['budget_options'] ) ) {
 			$budgets = array_filter( array_map( 'trim', explode( "\n", str_replace( "\r", '', $settings['budget_options'] ) ) ) );
 		}
+		if ( empty( $budgets ) ) {
+			$budgets = array( 'Under $5k', '$5k – $15k', '$15k – $40k', '$40k+' );
+		}
+		$default_budget = isset( $budgets[1] ) ? $budgets[1] : $budgets[0];
+		$email_addr     = trim( (string) $settings['email_address'], '[]' );
 		?>
-		<section id="<?php echo $section_id; ?>" class="aanur-contact-section">
-			<div class="wrap aanur-contact-wrap">
-				<div class="g12">
-					<div class="c5 aanur-contact-info-col">
-						<<?php echo $title_tag; ?> class="aanur-contact-title">
-							<?php echo nl2br( esc_html( $settings['title'] ) ); ?>
-						</<?php echo $title_tag; ?>>
-
-						<p class="aanur-contact-desc">
-							<?php echo esc_html( $settings['subtitle'] ); ?>
-						</p>
-
-						<div class="aanur-contact-email-box">
-							<span><?php echo esc_html( $settings['email_label'] ); ?></span>
-							<a href="mailto:<?php echo esc_attr( trim( $settings['email_address'], '[]' ) ); ?>">
-								<?php echo esc_html( $settings['email_address'] ); ?>
-							</a>
-						</div>
+		<section id="<?php echo $section_id; ?>" class="wrap aanur-light-section" style="padding-bottom: clamp(64px, 8vw, 120px);">
+			<div class="aanur-light-contact-box">
+				<div style="flex: 1 1 320px;">
+					<<?php echo $title_tag; ?> class="d" style="margin: 0; font-size: clamp(38px, 4.5vw, 60px); font-weight: 700; line-height: 1; color: #0B0D12;">
+						<?php echo nl2br( esc_html( $clean_title ) ); ?><?php if ( $has_dot ) : ?><span style="color: var(--aanur-light-accent-text, #C2410C);">.</span><?php endif; ?>
+					</<?php echo $title_tag; ?>>
+					<p style="color: #4A4F5C; font-size: 16px; line-height: 1.6; margin-top: 20px;">
+						<?php echo esc_html( $settings['subtitle'] ); ?>
+					</p>
+					<div style="margin-top: 32px; font-size: 14px; color: #4A4F5C; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
+						<?php echo esc_html( $settings['email_label'] ); ?>
 					</div>
-
-					<div class="c7">
-						<?php if ( 'shortcode' === $settings['form_mode'] && ! empty( $settings['form_shortcode'] ) ) : ?>
-							<?php echo do_shortcode( $settings['form_shortcode'] ); ?>
-						<?php else : ?>
-							<form class="aanur-contact-form aanur-ajax-contact-form" method="post" action="">
-								<label for="home-contact-name" class="aanur-form-field">
-									<span><?php esc_html_e( 'Name', 'aanur' ); ?></span>
-									<input type="text" id="home-contact-name" name="name" placeholder="Jane Cooper" required>
-								</label>
-
-								<label for="home-contact-email" class="aanur-form-field">
-									<span><?php esc_html_e( 'Work email', 'aanur' ); ?></span>
-									<input type="email" id="home-contact-email" name="email" placeholder="jane@company.com" required>
-								</label>
-
-								<label for="home-contact-company" class="aanur-form-field">
-									<span><?php esc_html_e( 'Company', 'aanur' ); ?></span>
-									<input type="text" id="home-contact-company" name="company" placeholder="Company name">
-								</label>
-
-								<label for="home-contact-budget" class="aanur-form-field">
-									<span><?php esc_html_e( 'Budget', 'aanur' ); ?></span>
-									<select id="home-contact-budget" name="budget">
-										<?php foreach ( $budgets as $b_opt ) : ?>
-											<option value="<?php echo esc_attr( $b_opt ); ?>"><?php echo esc_html( $b_opt ); ?></option>
-										<?php endforeach; ?>
-									</select>
-								</label>
-
-								<?php if ( ! empty( $settings['services_list'] ) ) : ?>
-								<fieldset class="aanur-form-fieldset">
-									<legend class="aanur-form-legend"><?php esc_html_e( 'What do you need?', 'aanur' ); ?></legend>
-									<div class="aanur-checkbox-group">
-										<?php foreach ( $settings['services_list'] as $s_idx => $s_item ) :
-											$s_id = 'home-svc-' . $s_idx;
-										?>
-											<label for="<?php echo esc_attr( $s_id ); ?>" class="aanur-checkbox-pill">
-												<input type="checkbox" id="<?php echo esc_attr( $s_id ); ?>" name="services[]" value="<?php echo esc_attr( $s_item['service_name'] ); ?>">
-												<span><?php echo esc_html( $s_item['service_name'] ); ?></span>
-											</label>
-										<?php endforeach; ?>
-									</div>
-								</fieldset>
-								<?php endif; ?>
-
-								<label for="home-contact-desc" class="aanur-form-field" style="grid-column: 1 / -1;">
-									<span><?php esc_html_e( 'About the project', 'aanur' ); ?></span>
-									<textarea id="home-contact-desc" name="description" rows="3" placeholder="Goals, timeline, links"></textarea>
-								</label>
-
-								<div class="aanur-form-submit-row">
-									<button type="submit" class="btn" style="border: 0;">
-										<?php echo esc_html( $settings['submit_btn_text'] ); ?> <span aria-hidden="true">&rarr;</span>
-									</button>
-								</div>
-							</form>
-						<?php endif; ?>
-					</div>
+					<a href="mailto:<?php echo esc_attr( $email_addr ); ?>" class="aanur-light-inline-link" style="font-size: 20px; font-weight: 700; color: #0B0D12; margin-top: 4px;">
+						<?php echo esc_html( $email_addr ); ?>
+					</a>
 				</div>
+
+				<?php if ( 'shortcode' === $settings['form_mode'] && ! empty( $settings['form_shortcode'] ) ) : ?>
+					<div style="flex: 1.4 1 420px;"><?php echo do_shortcode( $settings['form_shortcode'] ); ?></div>
+				<?php else : ?>
+					<form id="aanur-light-contact-form" style="flex: 1.4 1 420px; display: flex; flex-direction: column; gap: 20px;">
+						<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+							<label class="lbl">
+								<?php esc_html_e( 'Name', 'aanur' ); ?>
+								<input class="in" type="text" id="inquiry-name" name="name" required placeholder="<?php esc_attr_e( 'Your name', 'aanur' ); ?>">
+							</label>
+							<label class="lbl">
+								<?php esc_html_e( 'Work email', 'aanur' ); ?>
+								<input class="in" type="email" id="inquiry-email" name="email" required placeholder="<?php esc_attr_e( 'you@company.com', 'aanur' ); ?>">
+							</label>
+						</div>
+
+						<label class="lbl">
+							<?php esc_html_e( 'Company', 'aanur' ); ?>
+							<input class="in" type="text" id="inquiry-company" name="company" placeholder="<?php esc_attr_e( 'Your company or project name', 'aanur' ); ?>">
+						</label>
+
+						<div class="lbl">
+							<?php esc_html_e( 'Budget (USD)', 'aanur' ); ?>
+							<input type="hidden" id="selected-budget" name="budget" value="<?php echo esc_attr( $default_budget ); ?>">
+							<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+								<?php foreach ( $budgets as $b_idx => $b_opt ) : ?>
+									<button type="button" class="chip aanur-budget-chip<?php echo ( $b_opt === $default_budget ) ? ' is-active' : ''; ?>" data-value="<?php echo esc_attr( $b_opt ); ?>"><?php echo esc_html( $b_opt ); ?></button>
+								<?php endforeach; ?>
+							</div>
+						</div>
+
+						<?php if ( ! empty( $settings['services_list'] ) ) : ?>
+						<div class="lbl">
+							<?php esc_html_e( 'What do you need?', 'aanur' ); ?>
+							<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+								<?php foreach ( $settings['services_list'] as $s_item ) : ?>
+									<button type="button" class="chip aanur-service-chip" data-value="<?php echo esc_attr( $s_item['service_name'] ); ?>"><?php echo esc_html( $s_item['service_name'] ); ?></button>
+								<?php endforeach; ?>
+							</div>
+						</div>
+						<?php endif; ?>
+
+						<label class="lbl">
+							<?php esc_html_e( 'About the project', 'aanur' ); ?>
+							<textarea class="in" id="inquiry-message" name="message" rows="4" placeholder="<?php esc_attr_e( 'Briefly describe your goals, timeline, and requirements...', 'aanur' ); ?>"></textarea>
+						</label>
+
+						<button type="submit" style="align-self: flex-start; background: #E8461A; color: #0B0D12; border: 0; font: inherit; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 999px; min-height: 48px; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;">
+							<?php echo esc_html( $settings['submit_btn_text'] ); ?>
+						</button>
+
+						<div id="aanur-contact-response" style="margin-top: 10px; font-size: 14px; font-weight: 500; display: none;"></div>
+					</form>
+				<?php endif; ?>
 			</div>
 		</section>
 		<?php

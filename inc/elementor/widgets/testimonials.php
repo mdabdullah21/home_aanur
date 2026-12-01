@@ -1,9 +1,6 @@
 <?php
 /**
- * Aanur Testimonials & Reviews Widget
- *
- * Supports both manual client quotes and live automatic review import
- * from any external WordPress REST API endpoint.
+ * Aanur Testimonials & Reviews Widget (Light Homepage & Elementor Editable)
  *
  * @package Aanur
  */
@@ -35,12 +32,39 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 	}
 
 	protected function register_controls() {
-		// Remote Reviews API Section
+		// Header & Remote API Section
 		$this->start_controls_section(
 			'section_remote_api',
 			array(
-				'label' => esc_html__( 'Live WordPress Review API', 'aanur' ),
+				'label' => esc_html__( 'Section Header & Live Review API', 'aanur' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
+		);
+
+		$this->add_control(
+			'rating_label',
+			array(
+				'label'   => esc_html__( 'Rating Eyebrow', 'aanur' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => '5.0 / 5.0 Rating',
+			)
+		);
+
+		$this->add_control(
+			'section_title',
+			array(
+				'label'   => esc_html__( 'Section Title', 'aanur' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => 'What clients say',
+			)
+		);
+
+		$this->add_control(
+			'section_subtitle',
+			array(
+				'label'   => esc_html__( 'Section Subtitle', 'aanur' ),
+				'type'    => Controls_Manager::TEXTAREA,
+				'default' => 'Real feedback from founder partnerships across the USA, UK, Canada, Australia, and worldwide.',
 			)
 		);
 
@@ -53,7 +77,6 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 				'label_off'    => esc_html__( 'No', 'aanur' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'description'  => esc_html__( 'Automatically import and display reviews from any WordPress REST API.', 'aanur' ),
 			)
 		);
 
@@ -85,81 +108,13 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 			)
 		);
 
-		$this->add_control(
-			'show_stars',
-			array(
-				'label'        => esc_html__( 'Show 5-Star Ratings', 'aanur' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'aanur' ),
-				'label_off'    => esc_html__( 'No', 'aanur' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
-			)
-		);
-
 		$this->end_controls_section();
 
-		// Main Quote Section
-		$this->start_controls_section(
-			'section_main_quote',
-			array(
-				'label' => esc_html__( 'Featured Client Quote (Fallback/Manual)', 'aanur' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			)
-		);
-
-		$this->add_control(
-			'label_text',
-			array(
-				'label'   => esc_html__( 'Eyebrow Label', 'aanur' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => 'Clients on working with us',
-			)
-		);
-
-		$this->add_control(
-			'main_quote',
-			array(
-				'label'   => esc_html__( 'Main Quote Text', 'aanur' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'default' => '"Aanur designed our fintech app in Figma and delivered the Flutter codebase two weeks ahead of schedule. Their team has zero translation loss between design and code."',
-			)
-		);
-
-		$this->add_control(
-			'client_initials',
-			array(
-				'label'   => esc_html__( 'Client Initials (Avatar)', 'aanur' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => 'MV',
-			)
-		);
-
-		$this->add_control(
-			'client_name',
-			array(
-				'label'   => esc_html__( 'Client Name', 'aanur' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => 'Marcus Vance',
-			)
-		);
-
-		$this->add_control(
-			'client_role',
-			array(
-				'label'   => esc_html__( 'Client Role & Company', 'aanur' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => 'Founder & CEO, Ledgerly · United States',
-			)
-		);
-
-		$this->end_controls_section();
-
-		// Secondary Quotes
+		// Manual Reviews List (Used when API disabled or as manual override)
 		$this->start_controls_section(
 			'section_secondary_quotes',
 			array(
-				'label' => esc_html__( 'Secondary Quotes (Manual List)', 'aanur' ),
+				'label' => esc_html__( 'Manual Reviews List', 'aanur' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			)
 		);
@@ -169,9 +124,9 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 		$repeater->add_control(
 			'quote',
 			array(
-				'label'   => esc_html__( 'Quote', 'aanur' ),
+				'label'   => esc_html__( 'Review Quote', 'aanur' ),
 				'type'    => Controls_Manager::TEXTAREA,
-				'default' => '"Working with Aanur was a breath of fresh air. Instead of five layers of account managers, we communicated directly with senior designers and engineers."',
+				'default' => 'Aanur designed our fintech app in Figma and delivered the Flutter codebase two weeks ahead of schedule.',
 			)
 		);
 
@@ -180,7 +135,7 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 			array(
 				'label'   => esc_html__( 'Client Name', 'aanur' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Elena Rostova',
+				'default' => 'Marcus Vance',
 			)
 		);
 
@@ -189,31 +144,49 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 			array(
 				'label'   => esc_html__( 'Role & Company', 'aanur' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'VP Engineering, Nova Pay',
+				'default' => 'Founder & CEO, Ledgerly',
+			)
+		);
+
+		$repeater->add_control(
+			'avatar',
+			array(
+				'label'   => esc_html__( 'Client Avatar (Optional)', 'aanur' ),
+				'type'    => Controls_Manager::MEDIA,
+				'default' => array( 'url' => '' ),
+			)
+		);
+
+		$repeater->add_control(
+			'source_url',
+			array(
+				'label'   => esc_html__( 'Verification Link (Clutch / LinkedIn)', 'aanur' ),
+				'type'    => Controls_Manager::URL,
+				'default' => array( 'url' => 'https://clutch.co/profile/aanur' ),
 			)
 		);
 
 		$this->add_control(
 			'secondary_quotes',
 			array(
-				'label'       => esc_html__( 'Short Quotes Grid', 'aanur' ),
+				'label'       => esc_html__( 'Custom Reviews', 'aanur' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => array(
 					array(
-						'quote' => '"Working with Aanur was a breath of fresh air. Instead of five layers of account managers, we communicated directly with senior designers and engineers."',
+						'quote' => 'Aanur designed our fintech app in Figma and delivered the Flutter codebase two weeks ahead of schedule. Their team has zero translation loss between design and code.',
+						'name'  => 'Marcus Vance',
+						'role'  => 'Founder & CEO',
+					),
+					array(
+						'quote' => 'Working with Aanur was a breath of fresh air. Instead of five layers of account managers, we communicated directly with senior designers and engineers.',
 						'name'  => 'Elena Rostova',
 						'role'  => 'VP Engineering, Nova Pay',
 					),
 					array(
-						'quote' => '"Our Core Web Vitals improved from failing 48 to a consistent 99/100 across mobile and desktop. Organic traffic grew 180% within three months."',
+						'quote' => 'Our Core Web Vitals improved from failing 48 to a consistent 99/100 across mobile and desktop. Organic traffic grew 180% within three months.',
 						'name'  => 'Julian Thorne',
 						'role'  => 'Head of Growth, Aurora Health',
-					),
-					array(
-						'quote' => '"The interactive UI components and design system tokens Aanur crafted allowed our dev team to scale features 3x faster without breaking brand consistency."',
-						'name'  => 'David Chen',
-						'role'  => 'Co-Founder, Kinetix AI',
 					),
 				),
 				'title_field' => '{{{ name }}}',
@@ -226,130 +199,106 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
-		// Fetch remote reviews if enabled
-		$remote_reviews = array();
+		$reviews = array();
 		if ( 'yes' === $settings['use_remote_api'] && class_exists( 'Aanur_Review_Importer' ) ) {
 			$api_url = ! empty( $settings['api_endpoint'] ) ? trim( $settings['api_endpoint'] ) : '';
 			$limit   = ! empty( $settings['reviews_limit'] ) ? intval( $settings['reviews_limit'] ) : 6;
-			$remote_reviews = Aanur_Review_Importer::get_reviews( $api_url, $limit );
+			$reviews = Aanur_Review_Importer::get_reviews( $api_url, $limit );
 		}
 
-		$has_remote = ! empty( $remote_reviews );
-		$show_stars = ( 'yes' === $settings['show_stars'] );
+		if ( empty( $reviews ) && ! empty( $settings['secondary_quotes'] ) ) {
+			foreach ( $settings['secondary_quotes'] as $sq ) {
+				$reviews[] = array(
+					'name'       => $sq['name'],
+					'role'       => $sq['role'],
+					'quote'      => $sq['quote'],
+					'rating'     => 5,
+					'avatar'     => ! empty( $sq['avatar']['url'] ) ? $sq['avatar']['url'] : '',
+					'source_url' => ! empty( $sq['source_url']['url'] ) ? $sq['source_url']['url'] : '',
+				);
+			}
+		}
+
+		$clutch_url   = get_theme_mod( 'aanur_social_clutch', 'https://clutch.co/profile/aanur' );
+		$linkedin_url = get_theme_mod( 'aanur_social_linkedin', 'https://linkedin.com/company/aanur' );
+		$reviews_cnt  = count( $reviews );
 		?>
-		<section aria-label="<?php esc_attr_e( 'Testimonials', 'aanur' ); ?>" class="aanur-testimonials-section">
-			<div class="wrap aanur-testimonials-wrap">
-				<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; flex-wrap: wrap; gap: 16px;">
-					<?php if ( ! empty( $settings['label_text'] ) ) : ?>
-					<p class="label aanur-testimonials-label" style="margin-bottom: 0;">
-						<?php echo esc_html( $settings['label_text'] ); ?>
-					</p>
-					<?php endif; ?>
-
-					<?php if ( $has_remote && $show_stars ) : ?>
-					<div class="aanur-rating-pill" style="background: rgba(0,0,0,0.06); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;">
-						<span style="color: #ffb703; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-						<strong style="color: var(--aanur-text-cream); font-size: 13px;">5.0 / 5.0</strong>
-						<span style="color: var(--aanur-muted-cream); font-size: 12px;"><?php esc_html_e( '(Verified Client Reviews)', 'aanur' ); ?></span>
+		<section id="reviews" class="wrap aanur-light-reviews-section" aria-label="<?php esc_attr_e( 'Testimonials', 'aanur' ); ?>">
+			<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end;">
+				<div>
+					<?php if ( ! empty( $settings['rating_label'] ) ) : ?>
+					<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #C2410C; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px;">
+						<span style="color: #FFB703;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
+						<span><?php echo esc_html( $settings['rating_label'] ); ?></span>
 					</div>
 					<?php endif; ?>
+					<h2 class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1; color: #0B0D12;">
+						<?php echo esc_html( ! empty( $settings['section_title'] ) ? $settings['section_title'] : 'What clients say' ); ?>
+					</h2>
 				</div>
-
-				<?php if ( $has_remote ) : 
-					// Feature the first remote review as the hero quote
-					$featured = array_shift( $remote_reviews );
-					?>
-					<figure style="margin: 0">
-						<?php if ( $show_stars ) : ?>
-						<div style="margin-bottom: 18px; color: #ffb703; font-size: 18px; letter-spacing: 2px;">
-							<?php echo str_repeat( '&#9733;', intval( $featured['rating'] ) ); ?>
-						</div>
-						<?php endif; ?>
-
-						<blockquote class="aanur-testimonials-main-quote">
-							&ldquo;<?php echo esc_html( $featured['quote'] ); ?>&rdquo;
-						</blockquote>
-						<figcaption class="aanur-testimonials-main-caption">
-							<?php if ( ! empty( $featured['avatar'] ) ) : ?>
-								<img src="<?php echo esc_url( $featured['avatar'] ); ?>" 
-								     alt="<?php echo esc_attr( $featured['name'] ); ?>" 
-								     class="aanur-client-avatar" style="object-fit: cover;">
-							<?php else : ?>
-								<span aria-hidden="true" class="aanur-client-avatar">
-									<?php echo esc_html( $featured['initials'] ); ?>
-								</span>
-							<?php endif; ?>
-							<span>
-								<strong style="font-weight: 600"><?php echo esc_html( $featured['name'] ); ?></strong><br>
-								<span style="color: var(--aanur-muted-cream)"><?php echo esc_html( $featured['role'] ); ?></span>
-							</span>
-						</figcaption>
-					</figure>
-
-					<?php if ( ! empty( $remote_reviews ) ) : ?>
-					<div class="aanur-testimonials-grid">
-						<?php foreach ( $remote_reviews as $rev ) : ?>
-							<figure class="aanur-testimonial-short-card">
-								<?php if ( $show_stars ) : ?>
-								<div style="color: #ffb703; font-size: 14px; letter-spacing: 2px;">
-									<?php echo str_repeat( '&#9733;', intval( $rev['rating'] ) ); ?>
-								</div>
-								<?php endif; ?>
-
-								<blockquote class="aanur-testimonial-short-quote">
-									&ldquo;<?php echo esc_html( $rev['quote'] ); ?>&rdquo;
-								</blockquote>
-								<figcaption class="aanur-testimonial-short-caption" style="display: flex; align-items: center; gap: 12px;">
-									<?php if ( ! empty( $rev['avatar'] ) ) : ?>
-										<img src="<?php echo esc_url( $rev['avatar'] ); ?>" alt="<?php echo esc_attr( $rev['name'] ); ?>" style="width: 36px; height: 36px; border-radius: 999px; object-fit: cover;">
-									<?php else : ?>
-										<span style="width: 36px; height: 36px; border-radius: 999px; background: var(--aanur-bg); color: var(--aanur-cream); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0;">
-											<?php echo esc_html( $rev['initials'] ); ?>
-										</span>
-									<?php endif; ?>
-									<div>
-										<strong><?php echo esc_html( $rev['name'] ); ?></strong><br>
-										<span style="font-size: 12px;"><?php echo esc_html( $rev['role'] ); ?></span>
-									</div>
-								</figcaption>
-							</figure>
-						<?php endforeach; ?>
-					</div>
-					<?php endif; ?>
-
-				<?php else : ?>
-					<!-- Manual / Fallback Quote Rendering -->
-					<figure style="margin: 0">
-						<blockquote class="aanur-testimonials-main-quote">
-							<?php echo esc_html( $settings['main_quote'] ); ?>
-						</blockquote>
-						<figcaption class="aanur-testimonials-main-caption">
-							<span aria-hidden="true" class="aanur-client-avatar">
-								<?php echo esc_html( $settings['client_initials'] ); ?>
-							</span>
-							<span>
-								<strong style="font-weight: 600"><?php echo esc_html( $settings['client_name'] ); ?></strong><br>
-								<span style="color: var(--aanur-muted-cream)"><?php echo esc_html( $settings['client_role'] ); ?></span>
-							</span>
-						</figcaption>
-					</figure>
-
-					<?php if ( ! empty( $settings['secondary_quotes'] ) ) : ?>
-					<div class="aanur-testimonials-grid">
-						<?php foreach ( $settings['secondary_quotes'] as $item ) : ?>
-							<figure class="aanur-testimonial-short-card">
-								<blockquote class="aanur-testimonial-short-quote">
-									<?php echo esc_html( $item['quote'] ); ?>
-								</blockquote>
-								<figcaption class="aanur-testimonial-short-caption">
-									<strong><?php echo esc_html( $item['name'] ); ?></strong> &middot; <?php echo esc_html( $item['role'] ); ?>
-								</figcaption>
-							</figure>
-						<?php endforeach; ?>
-					</div>
-					<?php endif; ?>
+				<?php if ( ! empty( $settings['section_subtitle'] ) ) : ?>
+				<p style="margin: 0; max-width: 420px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
+					<?php echo esc_html( $settings['section_subtitle'] ); ?>
+				</p>
 				<?php endif; ?>
 			</div>
+
+			<?php if ( ! empty( $reviews ) ) : ?>
+			<div class="aanur-light-reviews-grid">
+				<?php
+				foreach ( $reviews as $rev_idx => $rev ) :
+					$stars       = isset( $rev['rating'] ) ? intval( $rev['rating'] ) : 5;
+					$rev_content = ! empty( $rev['quote'] ) ? $rev['quote'] : ( ! empty( $rev['content'] ) ? $rev['content'] : '' );
+					$rev_name    = ! empty( $rev['name'] ) ? $rev['name'] : __( 'Client', 'aanur' );
+					$rev_role    = ! empty( $rev['role'] ) ? $rev['role'] : __( 'Client Partner', 'aanur' );
+					$initials    = ! empty( $rev['initials'] ) ? $rev['initials'] : strtoupper( substr( $rev_name, 0, 2 ) );
+					$verify_link = ! empty( $rev['source_url'] ) ? $rev['source_url'] : ( $clutch_url ? $clutch_url : $linkedin_url );
+					$extra_cls   = ( $rev_idx >= 3 ) ? ' is-mobile-hidden' : '';
+					?>
+					<div class="aanur-light-review-card<?php echo esc_attr( $extra_cls ); ?>">
+						<div>
+							<div style="color: #FFB703; font-size: 18px; letter-spacing: 2px; margin-bottom: 16px;">
+								<?php echo esc_html( str_repeat( '★', max( 1, min( 5, $stars ) ) ) ); ?>
+							</div>
+							<p class="aanur-light-review-quote">
+								&ldquo;<?php echo esc_html( wp_strip_all_tags( $rev_content ) ); ?>&rdquo;
+							</p>
+						</div>
+
+						<div class="aanur-light-review-author">
+							<div class="aanur-light-review-avatar">
+								<?php if ( ! empty( $rev['avatar'] ) ) : ?>
+									<img src="<?php echo esc_url( $rev['avatar'] ); ?>" alt="<?php echo esc_attr( $rev_name ); ?>" loading="lazy" width="44" height="44">
+								<?php else : ?>
+									<span><?php echo esc_html( $initials ); ?></span>
+								<?php endif; ?>
+							</div>
+							<div style="flex: 1; min-width: 0;">
+								<div style="font-weight: 700; font-size: 15px; color: #0B0D12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+									<?php echo esc_html( $rev_name ); ?>
+								</div>
+								<div style="font-size: 14px; color: #4A4F5C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+									<?php echo esc_html( $rev_role ); ?>
+								</div>
+							</div>
+							<?php if ( ! empty( $verify_link ) ) : ?>
+							<a href="<?php echo esc_url( $verify_link ); ?>" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #00695C; background: #E6F4EA; padding: 6px 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap;">
+								<?php esc_html_e( 'Clutch ↗', 'aanur' ); ?>
+							</a>
+							<?php endif; ?>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+
+			<?php if ( $reviews_cnt > 3 ) : ?>
+			<div class="aanur-reviews-more-wrap">
+				<button type="button" class="aanur-reviews-more-btn" aria-expanded="false" data-show-text="<?php echo esc_attr( sprintf( __( 'Show all reviews (%d)', 'aanur' ), $reviews_cnt ) ); ?>" data-hide-text="<?php esc_attr_e( 'Show fewer reviews', 'aanur' ); ?>">
+					<?php echo esc_html( sprintf( __( 'Show all reviews (%d)', 'aanur' ), $reviews_cnt ) ); ?>
+				</button>
+			</div>
+			<?php endif; ?>
+			<?php endif; ?>
 		</section>
 		<?php
 	}

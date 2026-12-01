@@ -58,8 +58,8 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<span class="aanur-pillar-num">01</span>
 						<a href="<?php echo esc_url( home_url( '/services/ui-ux-design/#reviews' ) ); ?>" class="aanur-rating-pill">
 							<span class="aanur-stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-							<strong style="color: var(--aanur-cream); font-size: 13px;">4.9</strong>
-							<span style="color: var(--aanur-muted); font-size: 12px;">(24 reviews)</span>
+							<strong style="color: var(--aanur-cream); font-size: 14px;">4.9</strong>
+							<span style="color: var(--aanur-muted); font-size: 14px;">(24 reviews)</span>
 						</a>
 					</div>
 					<p class="label"><?php esc_html_e( 'Research-Led Interface Design', 'aanur' ); ?></p>
@@ -112,15 +112,15 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 				<div class="c5 aanur-pillar-info">
 					<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
 						<span class="aanur-pillar-num">02</span>
-						<a href="<?php echo esc_url( home_url( '/services/web-development/#reviews' ) ); ?>" class="aanur-rating-pill">
+						<a href="<?php echo esc_url( home_url( '/services/wordpress-development/#reviews' ) ); ?>" class="aanur-rating-pill">
 							<span class="aanur-stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-							<strong style="color: var(--aanur-cream); font-size: 13px;">4.9</strong>
-							<span style="color: var(--aanur-muted); font-size: 12px;">(31 reviews)</span>
+							<strong style="color: var(--aanur-cream); font-size: 14px;">4.9</strong>
+							<span style="color: var(--aanur-muted); font-size: 14px;">(31 reviews)</span>
 						</a>
 					</div>
 					<p class="label"><?php esc_html_e( 'High-Performance Web Platforms', 'aanur' ); ?></p>
 					<h2 class="aanur-pillar-title">
-						<a href="<?php echo esc_url( home_url( '/services/web-development/' ) ); ?>"><?php esc_html_e( 'Websites on WordPress &amp; Webflow', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/wordpress-development/' ) ); ?>"><?php esc_html_e( 'Websites on WordPress &amp; Webflow', 'aanur' ); ?></a>
 					</h2>
 					<p class="aanur-pillar-desc">
 						<?php esc_html_e( 'Fast, maintainable marketing websites and custom WordPress themes engineered without third-party page builder bloat. Built with clean semantic HTML5, native block patterns, and sub-1.8 second LCP.', 'aanur' ); ?>
@@ -138,7 +138,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 					</div>
 
 					<div class="aanur-pillar-action" style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
-						<a href="<?php echo esc_url( home_url( '/services/web-development/' ) ); ?>" class="btn">
+						<a href="<?php echo esc_url( home_url( '/services/wordpress-development/' ) ); ?>" class="btn">
 							<?php esc_html_e( 'Explore service & reviews', 'aanur' ); ?> &rarr;
 						</a>
 						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn btn-outline">
@@ -149,7 +149,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 
 				<div class="c7 aanur-pillar-visual">
 					<div class="aanur-pillar-visual-box" style="background: #181c24;">
-						<a href="<?php echo esc_url( home_url( '/services/web-development/' ) ); ?>">
+						<a href="<?php echo esc_url( home_url( '/services/wordpress-development/' ) ); ?>">
 							<img src="<?php echo esc_url( AANUR_URI . '/assets/images/web.jpg' ); ?>" 
 							     alt="<?php esc_attr_e( 'Webflow and WordPress high speed web builds', 'aanur' ); ?>" 
 							     loading="lazy" width="900" height="600">
@@ -168,15 +168,15 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 				<div class="c5 aanur-pillar-info">
 					<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
 						<span class="aanur-pillar-num">03</span>
-						<a href="<?php echo esc_url( home_url( '/services/flutter-apps/#reviews' ) ); ?>" class="aanur-rating-pill">
+						<a href="<?php echo esc_url( home_url( '/services/flutter-app-development/#reviews' ) ); ?>" class="aanur-rating-pill">
 							<span class="aanur-stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-							<strong style="color: var(--aanur-cream); font-size: 13px;">5.0</strong>
-							<span style="color: var(--aanur-muted); font-size: 12px;">(19 reviews)</span>
+							<strong style="color: var(--aanur-cream); font-size: 14px;">5.0</strong>
+							<span style="color: var(--aanur-muted); font-size: 14px;">(19 reviews)</span>
 						</a>
 					</div>
 					<p class="label"><?php esc_html_e( 'Cross-Platform Mobile Apps', 'aanur' ); ?></p>
 					<h2 class="aanur-pillar-title">
-						<a href="<?php echo esc_url( home_url( '/services/flutter-apps/' ) ); ?>"><?php esc_html_e( 'Flutter Apps &amp; Custom Plugins', 'aanur' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/services/flutter-app-development/' ) ); ?>"><?php esc_html_e( 'Flutter Apps &amp; Custom Plugins', 'aanur' ); ?></a>
 					</h2>
 					<p class="aanur-pillar-desc">
 						<?php esc_html_e( 'Native-grade iOS and Android mobile apps engineered from a single performant codebase. We eliminate duplicate development costs while delivering 60fps animations and offline-first data sync.', 'aanur' ); ?>
@@ -194,7 +194,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 					</div>
 
 					<div class="aanur-pillar-action" style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
-						<a href="<?php echo esc_url( home_url( '/services/flutter-apps/' ) ); ?>" class="btn">
+						<a href="<?php echo esc_url( home_url( '/services/flutter-app-development/' ) ); ?>" class="btn">
 							<?php esc_html_e( 'Explore service & reviews', 'aanur' ); ?> &rarr;
 						</a>
 						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn btn-outline">
@@ -205,7 +205,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 
 				<div class="c7 aanur-pillar-visual">
 					<div class="aanur-pillar-visual-box" style="background: #11151F;">
-						<a href="<?php echo esc_url( home_url( '/services/flutter-apps/' ) ); ?>">
+						<a href="<?php echo esc_url( home_url( '/services/flutter-app-development/' ) ); ?>">
 							<img src="<?php echo esc_url( AANUR_URI . '/assets/images/mobile.jpg' ); ?>" 
 							     alt="<?php esc_attr_e( 'Cross platform Flutter mobile application preview', 'aanur' ); ?>" 
 							     loading="lazy" width="900" height="600">
@@ -226,8 +226,8 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<span class="aanur-pillar-num">04</span>
 						<a href="<?php echo esc_url( home_url( '/services/technical-seo/#reviews' ) ); ?>" class="aanur-rating-pill">
 							<span class="aanur-stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-							<strong style="color: var(--aanur-cream); font-size: 13px;">4.9</strong>
-							<span style="color: var(--aanur-muted); font-size: 12px;">(22 reviews)</span>
+							<strong style="color: var(--aanur-cream); font-size: 14px;">4.9</strong>
+							<span style="color: var(--aanur-muted); font-size: 14px;">(22 reviews)</span>
 						</a>
 					</div>
 					<p class="label"><?php esc_html_e( 'Organic Search Architecture', 'aanur' ); ?></p>

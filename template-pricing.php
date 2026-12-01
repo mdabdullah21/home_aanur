@@ -76,7 +76,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 			<div class="c4 aanur-price-card is-featured">
 				<div class="aanur-featured-ribbon"><?php esc_html_e( 'Most Popular', 'aanur' ); ?></div>
 				<div class="aanur-price-header">
-					<span class="aanur-price-badge" style="background: rgba(34, 211, 238, 0.15); color: #22D3EE; border-color: #22D3EE;"><?php esc_html_e( 'End-to-End', 'aanur' ); ?></span>
+					<span class="aanur-price-badge" style="background: rgba(232, 70, 26, 0.12); color: #C2410C; border-color: rgba(232, 70, 26, 0.35);"><?php esc_html_e( 'End-to-End', 'aanur' ); ?></span>
 					<h2 class="aanur-price-title"><?php esc_html_e( 'Product Build', 'aanur' ); ?></h2>
 					<p class="aanur-price-subtitle"><?php esc_html_e( 'Complete research, design system, engineering & SEO launch.', 'aanur' ); ?></p>
 				</div>
@@ -162,7 +162,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<tr>
 							<th style="width: 40%; text-align: left;"><?php esc_html_e( 'Capability / Deliverable', 'aanur' ); ?></th>
 							<th style="width: 20%; text-align: center;"><?php esc_html_e( 'Sprint', 'aanur' ); ?></th>
-							<th style="width: 20%; text-align: center; color: #22D3EE;"><?php esc_html_e( 'Product Build', 'aanur' ); ?></th>
+							<th style="width: 20%; text-align: center; color: var(--aanur-gradient-end);"><?php esc_html_e( 'Product Build', 'aanur' ); ?></th>
 							<th style="width: 20%; text-align: center;"><?php esc_html_e( 'Retainer', 'aanur' ); ?></th>
 						</tr>
 					</thead>

@@ -142,8 +142,8 @@ function aanur_scripts() {
 		wp_enqueue_script( 'comment-reply' );
 	}
 
-	// Light Homepage Styles and Scripts
-	if ( is_front_page() || is_home() ) {
+	// Unified Light Theme Styles and Scripts across all pages (except isolated template-home2.php)
+	if ( ! is_page_template( 'template-home2.php' ) ) {
 		wp_enqueue_style( 'aanur-light-home', AANUR_URI . '/assets/css/light-home.css', array( 'aanur-theme-style' ), AANUR_VERSION );
 		wp_enqueue_script(
 			'aanur-light-home-script',
@@ -411,18 +411,38 @@ add_action( 'template_redirect', function() {
 		exit;
 	}
 
-	// Legacy service URLs to canonical live services
+	// Legacy service URLs to canonical live services (redirect only when canonical target exists)
 	if ( 'services/web-development' === $path ) {
-		wp_safe_redirect( home_url( '/services/wordpress-development/' ), 301 );
-		exit;
+		$wp_target = get_page_by_path( 'services/wordpress-development' );
+		if ( $wp_target && 'publish' === $wp_target->post_status ) {
+			wp_safe_redirect( home_url( '/services/wordpress-development/' ), 301 );
+			exit;
+		}
 	}
 	if ( 'services/flutter-apps' === $path ) {
-		wp_safe_redirect( home_url( '/services/flutter-app-development/' ), 301 );
-		exit;
+		$fl_target = get_page_by_path( 'services/flutter-app-development' );
+		if ( $fl_target && 'publish' === $fl_target->post_status ) {
+			wp_safe_redirect( home_url( '/services/flutter-app-development/' ), 301 );
+			exit;
+		}
 	}
 
-	// 404 fallbacks for landing anchors
+	// 404 fallbacks for landing anchors and mismatched local service slugs
 	if ( is_404() ) {
+		if ( 'services/wordpress-development' === $path ) {
+			$alt_wp = get_page_by_path( 'services/web-development' );
+			if ( $alt_wp && 'publish' === $alt_wp->post_status ) {
+				wp_safe_redirect( get_permalink( $alt_wp ), 302 );
+				exit;
+			}
+		}
+		if ( 'services/flutter-app-development' === $path ) {
+			$alt_fl = get_page_by_path( 'services/flutter-apps' );
+			if ( $alt_fl && 'publish' === $alt_fl->post_status ) {
+				wp_safe_redirect( get_permalink( $alt_fl ), 302 );
+				exit;
+			}
+		}
 		if ( 'work' === $path || str_starts_with( $path, 'work/' ) ) {
 			wp_safe_redirect( home_url( '/#work' ), 301 );
 			exit;
@@ -437,3 +457,96 @@ add_action( 'template_redirect', function() {
 		}
 	}
 } );
+
+/**
+ * Upgrade legacy dark-placeholder Elementor homepage data to Light Homepage widgets once,
+ * without ever overwriting custom edits a user made inside Elementor.
+ */
+function aanur_sync_light_home_elementor() {
+	if ( get_option( 'aanur_light_home_elementor_synced_v2' ) ) {
+		return;
+	}
+
+	$front_id = (int) get_option( 'page_on_front' );
+	if ( ! $front_id ) {
+		$home_page = get_page_by_path( 'home' );
+		if ( $home_page ) {
+			$front_id = (int) $home_page->ID;
+		}
+	}
+
+	if ( ! $front_id ) {
+		update_option( 'aanur_light_home_elementor_synced_v2', 1 );
+		return;
+	}
+
+	$raw_data = get_post_meta( $front_id, '_elementor_data', true );
+	$is_legacy_placeholder = empty( $raw_data )
+		|| ( is_string( $raw_data ) && (
+			str_contains( $raw_data, '[Year]' )
+			|| str_contains( $raw_data, '[00+]' )
+			|| str_contains( $raw_data, '[$0,000]' )
+			|| str_contains( $raw_data, 'Search growth programme' )
+		) );
+
+	if ( $is_legacy_placeholder ) {
+		$json_file = AANUR_DIR . '/demo/home.json';
+		if ( file_exists( $json_file ) ) {
+			$data = json_decode( (string) file_get_contents( $json_file ), true );
+			if ( ! empty( $data['content'] ) && is_array( $data['content'] ) ) {
+				update_post_meta( $front_id, '_wp_page_template', 'page-full-width.php' );
+				update_post_meta( $front_id, '_elementor_edit_mode', 'builder' );
+				update_post_meta( $front_id, '_elementor_template_type', 'wp-page' );
+				update_post_meta( $front_id, '_elementor_data', wp_slash( wp_json_encode( $data['content'] ) ) );
+				delete_post_meta( $front_id, '_elementor_element_cache' );
+				delete_post_meta( $front_id, '_elementor_css' );
+				clean_post_cache( $front_id );
+			}
+		}
+	}
+
+	update_option( 'aanur_light_home_elementor_synced_v2', 1 );
+}
+add_action( 'init', 'aanur_sync_light_home_elementor', 25 );
+
+/**
+ * Rewrite stale custom menu URLs (/work/, /process/, /pricing/, legacy service slugs)
+ * so existing WordPress menus never point to 404 routes.
+ */
+add_filter( 'wp_nav_menu_objects', function( $items ) {
+	if ( is_admin() || empty( $items ) || ! is_array( $items ) ) {
+		return $items;
+	}
+
+	foreach ( $items as $item ) {
+		if ( empty( $item->url ) ) {
+			continue;
+		}
+
+		$parsed = wp_parse_url( $item->url );
+		$path   = trim( (string) ( $parsed['path'] ?? '' ), '/' );
+
+		if ( 'work' === $path ) {
+			$item->url = aanur_section_url( 'work', '#work' );
+		} elseif ( 'process' === $path ) {
+			$item->url = aanur_section_url( 'process', '#process' );
+		} elseif ( 'pricing' === $path ) {
+			$item->url = aanur_section_url( 'pricing', '#pricing' );
+		} elseif ( 'services/web-development' === $path ) {
+			$item->url = home_url( '/services/wordpress-development/' );
+		} elseif ( 'services/flutter-apps' === $path ) {
+			$item->url = home_url( '/services/flutter-app-development/' );
+		}
+	}
+
+	return $items;
+} );
+
+/**
+ * Exclude empty categories/taxonomies (such as /category/uncategorized/) from XML sitemaps.
+ */
+add_filter( 'wp_sitemaps_taxonomies_query_args', function( $args ) {
+	$args['hide_empty'] = true;
+	return $args;
+} );
+add_filter( 'rank_math/sitemap/exclude_empty_terms', '__return_true' );

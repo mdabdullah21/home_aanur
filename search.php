@@ -49,9 +49,8 @@ get_header();
 							<?php the_post_thumbnail( 'medium_large' ); ?>
 						</a>
 						<?php else : ?>
-						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb" style="display: flex; align-items: center; justify-content: center; background: #131722; position: relative; overflow: hidden;">
-							<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(99, 91, 255, 0.2), transparent 70%);"></div>
-							<span style="font-weight: 700; color: #22D3EE; font-size: 24px; font-family: var(--aanur-font-heading); position: relative;"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb" style="display: flex; align-items: center; justify-content: center; background: #EDECE6; position: relative; overflow: hidden;">
+							<span class="d" style="font-weight: 700; color: #E8461A; font-size: 24px; position: relative;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?></span>
 						</a>
 						<?php endif; ?>
 
@@ -99,13 +98,13 @@ get_header();
 					<?php esc_html_e( 'Sorry, but nothing matched your search terms. Please check your spelling or explore the popular studio destinations below:', 'aanur' ); ?>
 				</p>
 				<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-					<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>" class="btn btn-outline">
+					<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="btn btn-outline">
 						<?php esc_html_e( 'Selected Work', 'aanur' ); ?> &rarr;
 					</a>
-					<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="btn btn-outline">
+					<a href="<?php echo esc_url( aanur_section_url( 'services', '#services' ) ); ?>" class="btn btn-outline">
 						<?php esc_html_e( 'Our Services', 'aanur' ); ?> &rarr;
 					</a>
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn">
+					<a href="<?php echo esc_url( aanur_section_url( 'contact', '#contact' ) ); ?>" class="btn">
 						<?php esc_html_e( 'Contact Us', 'aanur' ); ?> &rarr;
 					</a>
 				</div>

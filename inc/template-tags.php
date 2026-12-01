@@ -10,24 +10,48 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Check whether an SEO plugin (Rank Math, Yoast, AIOSEO, SEOPress) is active.
+ */
+function aanur_has_seo_plugin() {
+	return (
+		defined( 'RANK_MATH_VERSION' ) ||
+		class_exists( 'RankMath' ) ||
+		class_exists( '\RankMath\Frontend\Frontend' ) ||
+		function_exists( 'rank_math' ) ||
+		defined( 'WPSEO_VERSION' ) ||
+		class_exists( 'WPSEO_Options' ) ||
+		function_exists( 'aioseo' ) ||
+		defined( 'SEOPRESS_VERSION' )
+	);
+}
+
+/**
+ * Resolve a section/page URL safely: returns the published WP page permalink if it exists,
+ * otherwise falls back to the homepage anchor (preventing 404s when pages aren't created yet).
+ */
+function aanur_section_url( $page_slug, $home_anchor = '' ) {
+	$page = get_page_by_path( trim( (string) $page_slug, '/' ) );
+	if ( $page && 'publish' === $page->post_status ) {
+		return get_permalink( $page->ID );
+	}
+	$anchor = $home_anchor ? '#' . ltrim( (string) $home_anchor, '#' ) : '';
+	return home_url( '/' . $anchor );
+}
+
+/**
  * Render Brand Logo (Custom Logo or Monogram SVG + Text)
+ * Unified Brand Orange (#E8461A) across homepage and all inner pages.
  */
 function aanur_site_logo() {
 	if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) {
 		the_custom_logo();
 	} else {
 		?>
-		<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink: 0">
-			<defs>
-				<linearGradient id="ag" x1="0" y1="1" x2="1" y2="0">
-					<stop offset="0" stop-color="#635BFF"></stop>
-					<stop offset="1" stop-color="#22D3EE"></stop>
-				</linearGradient>
-			</defs>
-			<path d="M4 28 L16 4 L28 28" fill="none" stroke="url(#ag)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
-			<path d="M10 20 L22 20" stroke="url(#ag)" stroke-width="3.6" stroke-linecap="round"></path>
+		<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink: 0">
+			<path d="M4 28 L16 4 L28 28" fill="none" stroke="#E8461A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+			<path d="M10 20 L22 20" stroke="#E8461A" stroke-width="4" stroke-linecap="round"></path>
 		</svg>
-		<span class="aanur-brand-title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+		<span class="d aanur-brand-title"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?></span>
 		<?php
 	}
 }
@@ -38,12 +62,12 @@ function aanur_site_logo() {
 function aanur_default_nav_links() {
 	?>
 	<ul class="aanur-nav-links navlinks">
-		<li><a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Insights', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'services', '#services' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'process', '#process' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'pricing', '#pricing' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'about', '#studio' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/#reviews' ) ); ?>"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a></li>
 	</ul>
 	<?php
 }
@@ -54,12 +78,12 @@ function aanur_default_nav_links() {
 function aanur_default_mobile_nav_links() {
 	?>
 	<ul class="aanur-mobile-nav">
-		<li><a href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/process/' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Insights', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>"><?php esc_html_e( 'Work', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'services', '#services' ) ); ?>"><?php esc_html_e( 'Services', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'process', '#process' ) ); ?>"><?php esc_html_e( 'Process', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'pricing', '#pricing' ) ); ?>"><?php esc_html_e( 'Pricing', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( aanur_section_url( 'about', '#studio' ) ); ?>"><?php esc_html_e( 'Studio', 'aanur' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/#reviews' ) ); ?>"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a></li>
 	</ul>
 	<?php
 }
@@ -139,8 +163,8 @@ function aanur_reading_time( $post_id = 0 ) {
  * Skips if Rank Math or Yoast SEO are already managing schema.
  */
 function aanur_render_jsonld() {
-	// Check if Rank Math or Yoast are active
-	if ( defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || class_exists( 'RankMath' ) || class_exists( 'WPSEO_Options' ) ) {
+	// Check if Rank Math, Yoast, AIOSEO, or SEOPress are active to avoid duplicate Organization/WebSite schema
+	if ( aanur_has_seo_plugin() ) {
 		return;
 	}
 
@@ -496,6 +520,14 @@ function aanur_get_service_config( $slug = '' ) {
 		),
 	);
 
+	$slug_aliases = array(
+		'wordpress-development'   => 'web-development',
+		'flutter-app-development' => 'flutter-apps',
+	);
+	if ( ! empty( $slug ) && isset( $slug_aliases[ $slug ] ) ) {
+		$slug = $slug_aliases[ $slug ];
+	}
+
 	if ( ! empty( $slug ) && isset( $services[ $slug ] ) ) {
 		return $services[ $slug ];
 	}
@@ -616,7 +648,7 @@ function aanur_render_service_jsonld( $service, $reviews_data, $service_url ) {
 	}
 
 	// Check if an SEO plugin (Rank Math, Yoast, AIOSEO) is active
-	$has_seo_plugin = defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath' ) || defined( 'WPSEO_VERSION' ) || class_exists( 'WPSEO_Options' ) || function_exists( 'aioseo' );
+	$has_seo_plugin = aanur_has_seo_plugin();
 
 	$graph_items = array(
 		// 1. Service Schema with AggregateRating and Reviews (Safe to output, not duplicated by Rank Math)

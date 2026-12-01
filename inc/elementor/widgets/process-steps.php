@@ -1,6 +1,6 @@
 <?php
 /**
- * Aanur Process Steps Widget
+ * Aanur Process Steps Widget (Light Homepage & Elementor Editable)
  *
  * @package Aanur
  */
@@ -77,6 +77,24 @@ class Aanur_Process_Steps_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Subtext', 'aanur' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'default' => 'Weekly demos, a shared roadmap and one product lead you talk to directly.',
+			)
+		);
+
+		$this->add_control(
+			'link_text',
+			array(
+				'label'   => esc_html__( 'Action Link Text', 'aanur' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => 'Explore our process →',
+			)
+		);
+
+		$this->add_control(
+			'link_url',
+			array(
+				'label'   => esc_html__( 'Action Link URL', 'aanur' ),
+				'type'    => Controls_Manager::URL,
+				'default' => array( 'url' => '#process' ),
 			)
 		);
 
@@ -172,33 +190,50 @@ class Aanur_Process_Steps_Widget extends Widget_Base {
 		$settings   = $this->get_settings_for_display();
 		$section_id = ! empty( $settings['section_id'] ) ? esc_attr( $settings['section_id'] ) : 'process';
 		$title_tag  = ! empty( $settings['heading_tag'] ) ? esc_attr( $settings['heading_tag'] ) : 'h2';
+		$proc_url   = ! empty( $settings['link_url']['url'] ) ? $settings['link_url']['url'] : '#process';
+		if ( '#process' === $proc_url && function_exists( 'aanur_section_url' ) ) {
+			$proc_url = aanur_section_url( 'process', '#process' );
+		}
 		?>
-		<section id="<?php echo $section_id; ?>" class="aanur-process-section">
-			<div class="wrap aanur-process-wrap">
-				<div class="g12 aanur-process-header-grid">
-					<<?php echo $title_tag; ?> class="c7 aanur-section-heading">
+		<section id="<?php echo $section_id; ?>" class="wrap aanur-light-section">
+			<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 48px;">
+				<div>
+					<<?php echo $title_tag; ?> class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1; color: #0B0D12;">
 						<?php echo esc_html( $settings['title'] ); ?>
 					</<?php echo $title_tag; ?>>
-					<p class="c5 aanur-process-subtext">
+				</div>
+				<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;">
+					<p style="margin: 0; max-width: 420px; color: #4A4F5C; font-size: 16px; line-height: 1.6;">
 						<?php echo esc_html( $settings['subtitle'] ); ?>
 					</p>
+					<?php if ( ! empty( $settings['link_text'] ) ) : ?>
+					<a href="<?php echo esc_url( $proc_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+						<?php echo esc_html( $settings['link_text'] ); ?>
+					</a>
+					<?php endif; ?>
 				</div>
+			</div>
 
-				<?php if ( ! empty( $settings['steps'] ) ) : ?>
-				<ol class="aanur-process-steps-list">
-					<?php foreach ( $settings['steps'] as $step ) : ?>
-						<li class="aanur-process-step-item">
-							<div class="aanur-process-step-meta">
+			<?php if ( ! empty( $settings['steps'] ) ) : ?>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+				<?php foreach ( $settings['steps'] as $step ) : ?>
+					<a href="<?php echo esc_url( $proc_url ); ?>" style="text-decoration: none; color: inherit; display: block;">
+						<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+							<div style="display: flex; justify-content: space-between; font-size: 14px; color: #4A4F5C; font-weight: 500;">
 								<span><?php echo esc_html( $step['step_label'] ); ?></span>
 								<span><?php echo esc_html( $step['duration'] ); ?></span>
 							</div>
-							<h3 class="aanur-process-step-title"><?php echo esc_html( $step['title'] ); ?></h3>
-							<p class="aanur-process-step-desc"><?php echo esc_html( $step['description'] ); ?></p>
-						</li>
-					<?php endforeach; ?>
-				</ol>
-				<?php endif; ?>
+							<h3 class="d" style="margin: 24px 0 0; font-size: 30px; font-weight: 700; color: #0B0D12;">
+								<?php echo esc_html( $step['title'] ); ?>
+							</h3>
+							<p style="margin: 0; color: #4A4F5C; font-size: 15px; line-height: 1.6;">
+								<?php echo esc_html( $step['description'] ); ?>
+							</p>
+						</div>
+					</a>
+				<?php endforeach; ?>
 			</div>
+			<?php endif; ?>
 		</section>
 		<?php
 	}

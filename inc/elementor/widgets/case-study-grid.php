@@ -91,6 +91,19 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'layout_style',
+			array(
+				'label'   => esc_html__( 'Card Layout Style', 'aanur' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => array(
+					'light_scroll' => esc_html__( 'Browser Mockup & Hover-Scroll (Light)', 'aanur' ),
+					'classic'      => esc_html__( 'Classic Dark Grid', 'aanur' ),
+				),
+				'default' => 'light_scroll',
+			)
+		);
+
 		$this->end_controls_section();
 
 		// Case Studies Repeater
@@ -133,9 +146,18 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 		);
 
 		$repeater->add_control(
+			'domain_badge',
+			array(
+				'label'   => esc_html__( 'Domain / URL Badge', 'aanur' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => 'project.com',
+			)
+		);
+
+		$repeater->add_control(
 			'image',
 			array(
-				'label'   => esc_html__( 'Featured Image', 'aanur' ),
+				'label'   => esc_html__( 'Featured Image / Screenshot', 'aanur' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => array( 'url' => '' ),
 			)
@@ -146,7 +168,7 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 			array(
 				'label'       => esc_html__( 'Demo Image Filename', 'aanur' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => 'dash_light.jpg',
+				'default'     => 'audit-shortcut.jpg',
 				'description' => esc_html__( 'Used if no media image is selected.', 'aanur' ),
 			)
 		);
@@ -154,7 +176,7 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 		$repeater->add_control(
 			'link',
 			array(
-				'label'   => esc_html__( 'Case Study Link', 'aanur' ),
+				'label'   => esc_html__( 'Live Site / Project Link', 'aanur' ),
 				'type'    => Controls_Manager::URL,
 				'default' => array( 'url' => '#work' ),
 			)
@@ -163,7 +185,7 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 		$repeater->add_control(
 			'col_span',
 			array(
-				'label'   => esc_html__( 'Grid Column Span', 'aanur' ),
+				'label'   => esc_html__( 'Grid Column Span (Classic Mode)', 'aanur' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => array(
 					'c5'  => 'Span 5 (approx 42%)',
@@ -201,52 +223,73 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 				'fields'      => $repeater->get_controls(),
 				'default'     => array(
 					array(
-						'title'               => 'Ledgerly',
-						'subtitle'            => 'Finance dashboard for a fintech startup',
-						'tags'                => 'Product design, Design system',
-						'fallback_image_name' => 'dash_light.jpg',
+						'title'               => 'Audit Shortcut',
+						'subtitle'            => 'Automated compliance & audit SaaS platform',
+						'tags'                => 'SaaS Platform, Next.js & Cloud',
+						'domain_badge'        => 'auditshortcut.com',
+						'fallback_image_name' => 'audit-shortcut.jpg',
+						'link'                => array( 'url' => 'https://auditshortcut.com' ),
 						'col_span'            => 'c7',
 						'card_height'         => '560px',
 						'bg_color'            => '#E8E3D9',
 					),
 					array(
-						'title'               => 'Pulse',
-						'subtitle'            => 'Fitness coaching app for iOS and Android',
-						'tags'                => 'Flutter, UI/UX',
-						'fallback_image_name' => 'mobile.jpg',
+						'title'               => 'Golden Grove',
+						'subtitle'            => 'Functional wellness beverage & e-commerce brand',
+						'tags'                => 'E-commerce, Shopify & Branding',
+						'domain_badge'        => 'goldengrove.co',
+						'fallback_image_name' => 'golden-grove.jpg',
+						'link'                => array( 'url' => 'https://goldengrove.co' ),
 						'col_span'            => 'c5',
 						'card_height'         => '560px',
 						'bg_color'            => '#DCE4EE',
 					),
 					array(
-						'title'               => 'Orbit',
-						'subtitle'            => 'Product analytics platform',
-						'tags'                => 'UI/UX, Web app',
-						'fallback_image_name' => 'dash_dark.jpg',
+						'title'               => 'Aura Beauty',
+						'subtitle'            => 'Aesthetic skincare & salon booking platform',
+						'tags'                => 'Booking System, UI/UX Design',
+						'domain_badge'        => 'aurabeautyspa.com',
+						'fallback_image_name' => 'beauty-skincare.jpg',
+						'link'                => array( 'url' => 'https://aurabeautyspa.com' ),
 						'col_span'            => 'c5',
 						'card_height'         => '460px',
 						'bg_color'            => '#0E2A23',
 					),
 					array(
-						'title'               => 'Fieldnote',
-						'subtitle'            => 'Marketing site and CMS for a research tool',
-						'tags'                => 'Webflow, SEO',
-						'fallback_image_name' => 'web.jpg',
+						'title'               => 'Electric Pro',
+						'subtitle'            => 'Commercial & residential electrical services portal',
+						'tags'                => 'Service Portal, WordPress',
+						'domain_badge'        => 'electricsolution.io',
+						'fallback_image_name' => 'electrical-services.jpg',
+						'link'                => array( 'url' => 'https://electricsolution.io' ),
 						'col_span'            => 'c7',
 						'card_height'         => '460px',
 						'bg_color'            => '#1B1D22',
 					),
 					array(
-						'title'               => 'Search growth programme',
-						'subtitle'            => 'Technical SEO and Core Web Vitals across 3 markets',
-						'tags'                => 'Technical SEO, Content architecture',
-						'fallback_image_name' => 'seo.jpg',
+						'title'               => 'Colorado Roofing',
+						'subtitle'            => 'High-conversion roofing & exterior contractor site',
+						'tags'                => 'Local SEO, High-Converting Web',
+						'domain_badge'        => 'coloradoroofing.com',
+						'fallback_image_name' => 'roofing-exterior.jpg',
+						'link'                => array( 'url' => 'https://coloradoroofing.com' ),
+						'col_span'            => 'c12',
+						'card_height'         => '520px',
+						'bg_color'            => '#E6E9EF',
+					),
+					array(
+						'title'               => 'Magical Forest Resort',
+						'subtitle'            => 'Eco-luxury cabin booking & retreat hospitality site',
+						'tags'                => 'Hospitality, Custom Booking',
+						'domain_badge'        => 'magicalforestresort.com',
+						'fallback_image_name' => 'magical-resort.jpg',
+						'link'                => array( 'url' => 'https://magicalforestresort.com' ),
 						'col_span'            => 'c12',
 						'card_height'         => '520px',
 						'bg_color'            => '#E6E9EF',
 					),
 				),
-				'title_field' => '{{{ title }}} ({{{ col_span }}})',
+				'title_field' => '{{{ title }}} ({{{ domain_badge }}})',
 			)
 		);
 
@@ -256,10 +299,99 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
-		$section_id  = ! empty( $settings['section_id'] ) ? esc_attr( $settings['section_id'] ) : 'work';
-		$title_tag   = ! empty( $settings['heading_tag'] ) ? esc_attr( $settings['heading_tag'] ) : 'h2';
-		$all_url     = ! empty( $settings['all_link_url']['url'] ) ? esc_url( $settings['all_link_url']['url'] ) : '#work';
+		$section_id   = ! empty( $settings['section_id'] ) ? esc_attr( $settings['section_id'] ) : 'work';
+		$title_tag    = ! empty( $settings['heading_tag'] ) ? esc_attr( $settings['heading_tag'] ) : 'h2';
+		$all_url      = ! empty( $settings['all_link_url']['url'] ) ? esc_url( $settings['all_link_url']['url'] ) : '#work';
+		$layout_style = ! empty( $settings['layout_style'] ) ? $settings['layout_style'] : 'light_scroll';
+
+		if ( 'light_scroll' === $layout_style ) :
+			if ( '#work' === $all_url && function_exists( 'aanur_section_url' ) ) {
+				$all_url = aanur_section_url( 'work', '#work' );
+			}
 		?>
+		<section id="<?php echo $section_id; ?>" class="wrap aanur-light-section">
+			<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px;">
+				<<?php echo $title_tag; ?> class="d" style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1; color: #0B0D12;">
+					<?php echo esc_html( $settings['section_title'] ); ?>
+				</<?php echo $title_tag; ?>>
+
+				<?php if ( ! empty( $settings['all_link_text'] ) ) : ?>
+				<a href="<?php echo esc_url( $all_url ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A; color: #0B0D12; text-decoration: none;">
+					<?php echo esc_html( $settings['all_link_text'] ); ?> &rarr;
+				</a>
+				<?php endif; ?>
+			</div>
+
+			<?php if ( ! empty( $settings['case_studies'] ) ) : ?>
+			<div class="aanur-light-work-grid">
+				<?php
+				foreach ( $settings['case_studies'] as $item ) :
+					$card_url = ! empty( $item['link']['url'] ) ? esc_url( $item['link']['url'] ) : '#work';
+					$img_url  = '';
+					if ( ! empty( $item['image']['url'] ) ) {
+						$img_url = esc_url( $item['image']['url'] );
+					} elseif ( ! empty( $item['fallback_image_name'] ) ) {
+						$fn = $item['fallback_image_name'];
+						if ( file_exists( AANUR_DIR . '/assets/images/case-studies/' . $fn ) ) {
+							$img_url = AANUR_URI . '/assets/images/case-studies/' . esc_attr( $fn );
+						} elseif ( file_exists( AANUR_DIR . '/assets/images/' . $fn ) ) {
+							$img_url = AANUR_URI . '/assets/images/' . esc_attr( $fn );
+						} else {
+							$img_url = AANUR_URI . '/assets/images/case-studies/' . esc_attr( $fn );
+						}
+					}
+					$url_badge = ! empty( $item['domain_badge'] ) ? $item['domain_badge'] : parse_url( $card_url, PHP_URL_HOST );
+					if ( empty( $url_badge ) ) {
+						$url_badge = 'project.com';
+					}
+
+					$tags = array();
+					if ( ! empty( $item['tags'] ) ) {
+						$tags = array_map( 'trim', explode( ',', $item['tags'] ) );
+					}
+					?>
+					<article class="aanur-light-work-card">
+						<a href="<?php echo $card_url; ?>" class="aanur-case-mockup-frame" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $item['title'] . ' - ' . $url_badge ); ?>">
+							<div class="aanur-case-browser-bar">
+								<span class="aanur-case-dot dot-red"></span>
+								<span class="aanur-case-dot dot-yellow"></span>
+								<span class="aanur-case-dot dot-green"></span>
+								<span class="aanur-case-url-badge"><?php echo esc_html( $url_badge ); ?></span>
+								<span class="aanur-case-external-icon">↗</span>
+							</div>
+							<div class="aanur-case-scroll-viewport">
+								<img src="<?php echo esc_url( $img_url ); ?>" 
+								     alt="<?php echo esc_attr( $item['title'] . ' - ' . $item['subtitle'] ); ?>" 
+								     class="aanur-case-scroll-img" 
+								     loading="lazy" 
+								     width="800" 
+								     height="2400">
+								<div class="aanur-case-scroll-hint">
+									<span>Hover to scroll</span> ↓
+								</div>
+							</div>
+						</a>
+						<div class="aanur-case-meta">
+							<div style="flex: 1; min-width: 240px;">
+								<a href="<?php echo $card_url; ?>" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+									<span class="d aanur-case-title"><?php echo esc_html( $item['title'] ); ?></span>
+								</a>
+								<span class="aanur-case-desc"><?php echo esc_html( $item['subtitle'] ); ?></span>
+							</div>
+							<?php if ( ! empty( $tags ) ) : ?>
+							<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+								<?php foreach ( $tags as $tag_item ) : ?>
+									<span class="tag"><?php echo esc_html( $tag_item ); ?></span>
+								<?php endforeach; ?>
+							</div>
+							<?php endif; ?>
+						</div>
+					</article>
+				<?php endforeach; ?>
+			</div>
+			<?php endif; ?>
+		</section>
+		<?php else : ?>
 		<section id="<?php echo $section_id; ?>" class="wrap aanur-case-study-section">
 			<div class="aanur-section-header-flex">
 				<<?php echo $title_tag; ?> class="aanur-section-heading">
@@ -287,7 +419,14 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 					if ( ! empty( $item['image']['url'] ) ) {
 						$img_url = esc_url( $item['image']['url'] );
 					} elseif ( ! empty( $item['fallback_image_name'] ) ) {
-						$img_url = AANUR_URI . '/assets/images/' . esc_attr( $item['fallback_image_name'] );
+						$fn = $item['fallback_image_name'];
+						if ( file_exists( AANUR_DIR . '/assets/images/case-studies/' . $fn ) ) {
+							$img_url = AANUR_URI . '/assets/images/case-studies/' . esc_attr( $fn );
+						} elseif ( file_exists( AANUR_DIR . '/assets/images/' . $fn ) ) {
+							$img_url = AANUR_URI . '/assets/images/' . esc_attr( $fn );
+						} else {
+							$img_url = AANUR_URI . '/assets/images/case-studies/' . esc_attr( $fn );
+						}
 					}
 
 					$tags = array();
@@ -318,5 +457,6 @@ class Aanur_Case_Study_Grid_Widget extends Widget_Base {
 			<?php endif; ?>
 		</section>
 		<?php
+		endif;
 	}
 }

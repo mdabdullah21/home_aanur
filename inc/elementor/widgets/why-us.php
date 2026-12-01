@@ -1,6 +1,6 @@
 <?php
 /**
- * Aanur Why-Us Grid Widget
+ * Aanur Why-Us Grid Widget (Light Homepage & Elementor Editable)
  *
  * @package Aanur
  */
@@ -130,26 +130,29 @@ class Aanur_Why_Us_Widget extends Widget_Base {
 		$settings  = $this->get_settings_for_display();
 		$title_tag = ! empty( $settings['heading_tag'] ) ? esc_attr( $settings['heading_tag'] ) : 'h2';
 		?>
-		<section class="aanur-why-section">
-			<div class="wrap aanur-why-wrap">
-				<div class="g12">
-					<div class="c4">
-						<<?php echo $title_tag; ?> class="aanur-why-sticky-title">
-							<?php echo esc_html( $settings['title'] ); ?>
-						</<?php echo $title_tag; ?>>
-					</div>
-					<?php if ( ! empty( $settings['cards'] ) ) : ?>
-					<div class="c8 aanur-why-cards-grid">
-						<?php foreach ( $settings['cards'] as $card ) : ?>
-							<div class="aanur-why-card">
-								<span class="aanur-why-num"><?php echo esc_html( $card['number'] ); ?></span>
-								<h3 class="aanur-why-card-title"><?php echo esc_html( $card['title'] ); ?></h3>
-								<p class="aanur-why-card-desc"><?php echo esc_html( $card['description'] ); ?></p>
+		<section class="wrap aanur-light-section">
+			<div style="display: flex; gap: 48px; flex-wrap: wrap;">
+				<<?php echo $title_tag; ?> class="d" style="margin: 0; font-size: clamp(38px, 4.5vw, 56px); font-weight: 700; line-height: 1; flex: 1 1 300px; color: #0B0D12;">
+					<?php echo esc_html( $settings['title'] ); ?>
+				</<?php echo $title_tag; ?>>
+
+				<?php if ( ! empty( $settings['cards'] ) ) : ?>
+				<div style="flex: 2 1 600px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 32px;">
+					<?php foreach ( $settings['cards'] as $card ) : ?>
+						<div style="border-top: 1px solid #E4E3DE; padding-top: 20px;">
+							<div style="font-size: 14px; color: var(--aanur-light-accent-text, #C2410C); font-weight: 700;">
+								<?php echo esc_html( $card['number'] ); ?>
 							</div>
-						<?php endforeach; ?>
-					</div>
-					<?php endif; ?>
+							<h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600; color: #0B0D12;">
+								<?php echo esc_html( $card['title'] ); ?>
+							</h3>
+							<p style="margin: 0; color: #4A4F5C; font-size: 15px; line-height: 1.6;">
+								<?php echo esc_html( $card['description'] ); ?>
+							</p>
+						</div>
+					<?php endforeach; ?>
 				</div>
+				<?php endif; ?>
 			</div>
 		</section>
 		<?php

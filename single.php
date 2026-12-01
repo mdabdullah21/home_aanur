@@ -24,7 +24,7 @@ get_header();
 				<div class="aanur-article-meta-top" style="margin-top: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
 					<?php if ( ! empty( $categories ) ) : ?>
 						<?php foreach ( $categories as $cat ) : ?>
-							<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>" class="tag" style="border-color: #635BFF; color: #22D3EE; background: rgba(99, 91, 255, 0.1);">
+							<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>" class="tag" style="border-color: rgba(232, 70, 26, 0.35); color: #C2410C; background: rgba(232, 70, 26, 0.08); min-height: 44px;">
 								<?php echo esc_html( $cat->name ); ?>
 							</a>
 						<?php endforeach; ?>
@@ -159,8 +159,8 @@ get_header();
 							<?php the_post_thumbnail( 'medium_large' ); ?>
 						</a>
 						<?php else : ?>
-						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb" style="display: flex; align-items: center; justify-content: center; background: #131722;">
-							<span style="font-weight: 700; color: #22D3EE; font-size: 24px; font-family: var(--aanur-font-heading);"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb" style="display: flex; align-items: center; justify-content: center; background: #EDECE6;">
+							<span class="d" style="font-weight: 700; color: #E8461A; font-size: 24px;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?></span>
 						</a>
 						<?php endif; ?>
 

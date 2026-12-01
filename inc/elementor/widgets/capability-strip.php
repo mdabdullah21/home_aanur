@@ -1,6 +1,6 @@
 <?php
 /**
- * Aanur Capability Strip Widget
+ * Aanur Capability Strip Widget (Light Homepage & Elementor Editable)
  *
  * @package Aanur
  */
@@ -60,6 +60,15 @@ class Aanur_Capability_Strip_Widget extends Widget_Base {
 			)
 		);
 
+		$repeater->add_control(
+			'link',
+			array(
+				'label'   => esc_html__( 'Link URL', 'aanur' ),
+				'type'    => Controls_Manager::URL,
+				'default' => array( 'url' => '/services/' ),
+			)
+		);
+
 		$this->add_control(
 			'items',
 			array(
@@ -70,18 +79,22 @@ class Aanur_Capability_Strip_Widget extends Widget_Base {
 					array(
 						'title'       => 'Design',
 						'description' => 'UI/UX · Design systems · Prototyping',
+						'link'        => array( 'url' => '/services/ui-ux-design/' ),
 					),
 					array(
 						'title'       => 'Engineering',
 						'description' => 'Flutter · WordPress · Webflow · APIs',
+						'link'        => array( 'url' => '/services/wordpress-development/' ),
 					),
 					array(
 						'title'       => 'Growth',
 						'description' => 'Technical SEO · Core Web Vitals',
+						'link'        => array( 'url' => '/services/technical-seo/' ),
 					),
 					array(
 						'title'       => 'Standards',
 						'description' => 'WCAG 2.2 AA · LCP under 1.8s',
+						'link'        => array( 'url' => '/services/' ),
 					),
 				),
 				'title_field' => '{{{ title }}}',
@@ -98,13 +111,18 @@ class Aanur_Capability_Strip_Widget extends Widget_Base {
 			return;
 		}
 		?>
-		<section aria-label="<?php esc_attr_e( 'Capabilities', 'aanur' ); ?>" class="wrap aanur-capability-section">
-			<div class="aanur-capability-grid">
-				<?php foreach ( $settings['items'] as $item ) : ?>
-					<div class="aanur-capability-item">
-						<p class="aanur-capability-title"><?php echo esc_html( $item['title'] ); ?></p>
-						<p class="aanur-capability-text"><?php echo esc_html( $item['description'] ); ?></p>
-					</div>
+		<section aria-label="<?php esc_attr_e( 'Capabilities', 'aanur' ); ?>" class="wrap" style="padding-top: 40px;">
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+				<?php foreach ( $settings['items'] as $item ) :
+					$item_url = ! empty( $item['link']['url'] ) ? $item['link']['url'] : home_url( '/services/' );
+					if ( str_starts_with( $item_url, '/' ) && ! str_starts_with( $item_url, '//' ) ) {
+						$item_url = home_url( $item_url );
+					}
+					?>
+					<a href="<?php echo esc_url( $item_url ); ?>" style="border-top: 1px solid #E4E3DE; padding-top: 16px; min-height: 44px; text-decoration: none; color: inherit; display: block; transition: opacity 0.15s ease;">
+						<div style="font-weight: 600; font-size: 15px; color: #0B0D12;"><?php echo esc_html( $item['title'] ); ?></div>
+						<div style="font-size: 14px; color: #4A4F5C; margin-top: 6px;"><?php echo esc_html( $item['description'] ); ?></div>
+					</a>
 				<?php endforeach; ?>
 			</div>
 		</section>

@@ -72,8 +72,8 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 					<span class="aanur-stat-big-lbl"><?php esc_html_e( 'Products Shipped', 'aanur' ); ?></span>
 				</div>
 				<div class="c3 aanur-stat-item">
-					<span class="aanur-stat-big-val">3 in 1</span>
-					<span class="aanur-stat-big-lbl"><?php esc_html_e( 'Design &middot; Code &middot; SEO', 'aanur' ); ?></span>
+					<span class="aanur-stat-big-val">4 in 1</span>
+					<span class="aanur-stat-big-lbl"><?php esc_html_e( 'Design &middot; Web &middot; Flutter &middot; SEO', 'aanur' ); ?></span>
 				</div>
 				<div class="c3 aanur-stat-item">
 					<span class="aanur-stat-big-val">7</span>
@@ -169,30 +169,30 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 			<div class="g12 aanur-tech-grid">
 				<div class="c3 aanur-tech-item">
 					<h3 class="aanur-tech-cat"><?php esc_html_e( 'North America', 'aanur' ); ?></h3>
-					<p style="font-size: 13px; color: var(--aanur-muted); margin: 6px 0 0;">
+					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
 						<?php esc_html_e( 'United States (EST/PST) &middot; Canada', 'aanur' ); ?><br>
-						<span style="color: var(--aanur-gradient-end); font-size: 12px;"><?php esc_html_e( 'Daily morning overlap & async video', 'aanur' ); ?></span>
+						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Daily morning overlap & async video', 'aanur' ); ?></span>
 					</p>
 				</div>
 				<div class="c3 aanur-tech-item">
 					<h3 class="aanur-tech-cat"><?php esc_html_e( 'Europe & UK', 'aanur' ); ?></h3>
-					<p style="font-size: 13px; color: var(--aanur-muted); margin: 6px 0 0;">
+					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
 						<?php esc_html_e( 'United Kingdom &middot; Switzerland &middot; EU', 'aanur' ); ?><br>
-						<span style="color: var(--aanur-gradient-end); font-size: 12px;"><?php esc_html_e( '4&ndash;6 hours daily real-time overlap', 'aanur' ); ?></span>
+						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( '4&ndash;6 hours daily real-time overlap', 'aanur' ); ?></span>
 					</p>
 				</div>
 				<div class="c3 aanur-tech-item">
 					<h3 class="aanur-tech-cat"><?php esc_html_e( 'Australia & NZ', 'aanur' ); ?></h3>
-					<p style="font-size: 13px; color: var(--aanur-muted); margin: 6px 0 0;">
+					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
 						<?php esc_html_e( 'Melbourne &middot; Sydney &middot; Auckland', 'aanur' ); ?><br>
-						<span style="color: var(--aanur-gradient-end); font-size: 12px;"><?php esc_html_e( 'Full afternoon working overlap', 'aanur' ); ?></span>
+						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Full afternoon working overlap', 'aanur' ); ?></span>
 					</p>
 				</div>
 				<div class="c3 aanur-tech-item">
 					<h3 class="aanur-tech-cat"><?php esc_html_e( 'Asia', 'aanur' ); ?></h3>
-					<p style="font-size: 13px; color: var(--aanur-muted); margin: 6px 0 0;">
+					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
 						<?php esc_html_e( 'South Korea &middot; Japan &middot; Singapore', 'aanur' ); ?><br>
-						<span style="color: var(--aanur-gradient-end); font-size: 12px;"><?php esc_html_e( 'Near synchronous collaboration', 'aanur' ); ?></span>
+						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Near synchronous collaboration', 'aanur' ); ?></span>
 					</p>
 				</div>
 			</div>
@@ -204,7 +204,7 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 		<div class="aanur-standards-box">
 			<div class="g12" style="align-items: center;">
 				<div class="c6">
-					<span class="label" style="color: var(--aanur-gradient-end);"><?php esc_html_e( 'Engineering Rigor', 'aanur' ); ?></span>
+					<span class="label" style="color: #C2410C;"><?php esc_html_e( 'Engineering Rigor', 'aanur' ); ?></span>
 					<h2 style="font-size: 28px; font-weight: 600; color: var(--aanur-cream); margin: 12px 0 16px; letter-spacing: -0.02em;">
 						<?php esc_html_e( 'We commit to strict performance and accessibility metrics on every build.', 'aanur' ); ?>
 					</h2>
@@ -215,12 +215,12 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 				<div class="c6">
 					<div class="g12">
 						<div class="c6" style="background: var(--aanur-card-dark); border: 1px solid var(--aanur-hairline); border-radius: 12px; padding: 24px; text-align: center;">
-							<span style="font-size: 40px; font-weight: 700; color: #22D3EE; display: block; font-family: var(--aanur-font-heading);">&lt; 1.8s</span>
-							<span style="font-size: 13px; color: var(--aanur-muted); font-weight: 500; text-transform: uppercase;"><?php esc_html_e( 'Largest Contentful Paint', 'aanur' ); ?></span>
+							<span style="font-size: 40px; font-weight: 700; color: var(--aanur-gradient-end); display: block; font-family: var(--aanur-font-heading);">&lt; 1.8s</span>
+							<span style="font-size: 14px; color: var(--aanur-muted); font-weight: 500; text-transform: uppercase;"><?php esc_html_e( 'Largest Contentful Paint', 'aanur' ); ?></span>
 						</div>
 						<div class="c6" style="background: var(--aanur-card-dark); border: 1px solid var(--aanur-hairline); border-radius: 12px; padding: 24px; text-align: center;">
-							<span style="font-size: 40px; font-weight: 700; color: #635BFF; display: block; font-family: var(--aanur-font-heading);">100%</span>
-							<span style="font-size: 13px; color: var(--aanur-muted); font-weight: 500; text-transform: uppercase;"><?php esc_html_e( 'WCAG 2.2 AA Pass', 'aanur' ); ?></span>
+							<span style="font-size: 40px; font-weight: 700; color: var(--aanur-accent); display: block; font-family: var(--aanur-font-heading);">100%</span>
+							<span style="font-size: 14px; color: var(--aanur-muted); font-weight: 500; text-transform: uppercase;"><?php esc_html_e( 'WCAG 2.2 AA Pass', 'aanur' ); ?></span>
 						</div>
 					</div>
 				</div>
