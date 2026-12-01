@@ -20,14 +20,14 @@ get_header( 'light' );
 			<?php esc_html_e( 'Page not found', 'aanur' ); ?>
 		</h2>
 		<p style="font-size: 16px; color: #4A4F5C; max-width: 520px; margin: 0 auto 36px; line-height: 1.6;">
-			<?php esc_html_e( 'The page you are looking for might have been moved, renamed, or is unavailable. Use the search bar below or explore our core studio sections.', 'aanur' ); ?>
+			<?php esc_html_e( 'This URL is unavailable or has moved. Search for what you need below, or go straight to one of our main sections.', 'aanur' ); ?>
 		</p>
 
 		<!-- Embedded Search Bar -->
 		<div style="max-width: 480px; margin: 0 auto 40px;">
 			<form role="search" method="get" class="aanur-search-bar" action="<?php echo esc_url( home_url( '/' ) ); ?>" style="display: flex; gap: 8px;">
-				<input type="search" class="in" placeholder="<?php esc_attr_e( 'Search the site...', 'aanur' ); ?>" name="s" required style="flex: 1; padding: 14px 20px; border-radius: 999px; border: 1px solid #D3D1CA; background: #FFFFFF; font-size: 15px;">
-				<button type="submit" class="btn" style="padding: 14px 28px; border-radius: 999px; background: #0B0D12; color: #F4F3EF; font-weight: 600; font-size: 15px;">
+				<input type="search" class="in" aria-label="<?php esc_attr_e( 'Search the site', 'aanur' ); ?>" placeholder="<?php esc_attr_e( 'Search services, work, or guides...', 'aanur' ); ?>" name="s" required style="flex: 1; padding: 14px 20px; border-radius: 999px; border: 1px solid #D3D1CA; background: #FFFFFF; font-size: 15px; min-height: 48px;">
+				<button type="submit" class="btn" style="padding: 14px 28px; border-radius: 999px; background: #0B0D12; color: #F4F3EF; font-weight: 600; font-size: 15px; min-height: 48px; cursor: pointer;">
 					<?php esc_html_e( 'Search', 'aanur' ); ?>
 				</button>
 			</form>

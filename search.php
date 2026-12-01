@@ -25,8 +25,8 @@ get_header();
 				</div>
 				<div class="c4">
 					<form role="search" method="get" class="aanur-search-bar" action="<?php echo esc_url( home_url( '/' ) ); ?>" style="display: flex; gap: 8px;">
-						<input type="search" class="aanur-input" placeholder="<?php esc_attr_e( 'Search again...', 'aanur' ); ?>" value="<?php echo get_search_query(); ?>" name="s" required style="padding: 12px 18px; font-size: 14px;">
-						<button type="submit" class="btn" style="padding: 12px 20px;">
+						<input type="search" class="aanur-input" aria-label="<?php esc_attr_e( 'Search again', 'aanur' ); ?>" placeholder="<?php esc_attr_e( 'Search again...', 'aanur' ); ?>" value="<?php echo get_search_query(); ?>" name="s" required style="padding: 12px 18px; font-size: 15px; min-height: 44px;">
+						<button type="submit" class="btn" style="padding: 12px 20px; min-height: 44px; cursor: pointer;">
 							<?php esc_html_e( 'Search', 'aanur' ); ?>
 						</button>
 					</form>
@@ -55,8 +55,8 @@ get_header();
 						<?php endif; ?>
 
 						<div class="aanur-post-card-body">
-							<div style="font-size: 12px; color: var(--aanur-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em;">
-								<span><?php echo esc_html( get_post_type() ); ?></span>
+							<div style="font-size: 14px; color: var(--aanur-muted); margin-bottom: 12px;">
+								<span><?php echo esc_html( ucfirst( get_post_type() ) ); ?></span>
 								<span style="margin: 0 4px;">&bull;</span>
 								<span><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></span>
 							</div>
@@ -95,7 +95,7 @@ get_header();
 					<?php esc_html_e( 'No matching results found', 'aanur' ); ?>
 				</h2>
 				<p style="color: var(--aanur-muted); max-width: 520px; margin: 0 auto 32px; font-size: 16px;">
-					<?php esc_html_e( 'Sorry, but nothing matched your search terms. Please check your spelling or explore the popular studio destinations below:', 'aanur' ); ?>
+					<?php esc_html_e( 'Nothing matches that search term. Check your spelling, try a shorter keyword, or jump directly to one of our main sections below.', 'aanur' ); ?>
 				</p>
 				<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
 					<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="btn btn-outline">

@@ -1365,3 +1365,8 @@ body.aanur-light-theme select:focus-visible,
     animation: none !important;
   }
 }
+
+body.aanur-light-theme .aanur-cs-prose > p,
+body.aanur-light-theme .aanur-article-content > p {
+  max-width: 72ch;
+}
