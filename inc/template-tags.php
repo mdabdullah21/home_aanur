@@ -1126,3 +1126,33 @@ function aanur_floating_dock() {
 	</div>
 	<?php
 }
+
+/**
+ * Render Trexalab-Inspired Dual-Button Pricing Hover Overlay
+ */
+function aanur_render_price_hover_overlay( $cta_label, $cta_url, $hover_note, $plan_name, $is_dark = false ) {
+	$wa_prefill = sprintf(
+		/* translators: %s: package name */
+		__( 'Hi Aanur! I want to discuss the %s package.', 'aanur' ),
+		$plan_name
+	);
+	$card_cls = $is_dark ? 'aanur-price-hover-overlay is-dark' : 'aanur-price-hover-overlay';
+	$btn_cls  = $is_dark ? 'aanur-price-cta-dark is-brand' : 'aanur-price-cta-dark';
+	?>
+	<div class="<?php echo esc_attr( $card_cls ); ?>">
+		<div class="aanur-price-hover-inner">
+			<p class="aanur-price-hover-note"><?php echo esc_html( $hover_note ); ?></p>
+			<div class="aanur-price-hover-actions">
+				<a href="<?php echo esc_url( $cta_url ); ?>" class="<?php echo esc_attr( $btn_cls ); ?>">
+					<?php echo esc_html( $cta_label ); ?>
+				</a>
+				<?php
+				if ( function_exists( 'aanur_whatsapp_quick_pill' ) ) {
+					aanur_whatsapp_quick_pill( __( 'Quick Chat - WhatsApp', 'aanur' ), $wa_prefill, $is_dark ? 'dark' : 'light' );
+				}
+				?>
+			</div>
+		</div>
+	</div>
+	<?php
+}

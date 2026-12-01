@@ -341,7 +341,7 @@ class Aanur_Pricing_Table_Widget extends Widget_Base {
 			</div>
 
 			<?php if ( ! empty( $settings['plans'] ) ) : ?>
-			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch;">
+			<div class="aanur-light-pricing-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch;">
 				<?php
 				foreach ( $settings['plans'] as $plan ) :
 					$is_highlight = ( 'yes' === $plan['is_highlighted'] );
@@ -356,9 +356,9 @@ class Aanur_Pricing_Table_Widget extends Widget_Base {
 
 					if ( $is_highlight ) :
 					?>
-						<div style="background: #0B0D12; color: #F4F3EF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative;">
+						<div class="aanur-price-hover-card aanur-price-card is-featured" style="background: #0B0D12; color: #F4F3EF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative;">
 							<?php if ( ! empty( $plan['badge_text'] ) ) : ?>
-							<div style="position: absolute; top: 24px; right: 24px; background: #D94312; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;">
+							<div style="position: absolute; top: 24px; right: 24px; background: #D94312; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; z-index: 2;">
 								<?php echo esc_html( $plan['badge_text'] ); ?>
 							</div>
 							<?php endif; ?>
@@ -370,17 +370,30 @@ class Aanur_Pricing_Table_Widget extends Widget_Base {
 								<span class="d" style="font-size: 44px; font-weight: 700; color: #FFFFFF;"><?php echo esc_html( $plan['price'] ); ?></span>
 								<span style="color: #AEB7C8; font-size: 14px;"> <?php echo esc_html( $plan['period'] ); ?></span>
 							</div>
-							<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #262A35; padding-top: 20px; flex-grow: 1; color: #F4F3EF;">
+							<div class="aanur-price-features" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #262A35; padding-top: 20px; flex-grow: 1; color: #F4F3EF;">
 								<?php foreach ( $features as $feat ) : ?>
 									<div>&bull; <?php echo esc_html( $feat ); ?></div>
 								<?php endforeach; ?>
 							</div>
-							<a href="<?php echo esc_url( $btn_url ); ?>" style="text-align: center; background: #F4F3EF; color: #0B0D12; padding: 14px; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-								<?php echo esc_html( $plan['btn_text'] ); ?>
-							</a>
+							<div class="aanur-price-static-action">
+								<a href="<?php echo esc_url( $btn_url ); ?>" class="aanur-btn-primary-light" style="width: 100%; justify-content: center;">
+									<?php echo esc_html( $plan['btn_text'] ); ?>
+								</a>
+							</div>
+							<?php
+							if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+								aanur_render_price_hover_overlay(
+									__( 'Book a Free Call', 'aanur' ),
+									$btn_url,
+									__( 'No fluff. Fixed and flat pricing. Weekly demos, zero surprises.', 'aanur' ),
+									$plan['title'],
+									true
+								);
+							}
+							?>
 						</div>
 					<?php else : ?>
-						<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+						<div class="aanur-price-hover-card" style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
 							<div>
 								<h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #0B0D12;"><?php echo esc_html( $plan['title'] ); ?></h3>
 								<div style="color: #4A4F5C; font-size: 14px; margin-top: 6px;"><?php echo esc_html( $plan['subtitle'] ); ?></div>
@@ -389,14 +402,27 @@ class Aanur_Pricing_Table_Widget extends Widget_Base {
 								<span class="d" style="font-size: 44px; font-weight: 700; color: #0B0D12;"><?php echo esc_html( $plan['price'] ); ?></span>
 								<span style="color: #4A4F5C; font-size: 14px;"> <?php echo esc_html( $plan['period'] ); ?></span>
 							</div>
-							<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #E4E3DE; padding-top: 20px; flex-grow: 1; color: #0B0D12;">
+							<div class="aanur-price-features" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #E4E3DE; padding-top: 20px; flex-grow: 1; color: #0B0D12;">
 								<?php foreach ( $features as $feat ) : ?>
 									<div>&bull; <?php echo esc_html( $feat ); ?></div>
 								<?php endforeach; ?>
 							</div>
-							<a href="<?php echo esc_url( $btn_url ); ?>" style="text-align: center; border: 1px solid #D3D1CA; padding: 14px; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #0B0D12; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-								<?php echo esc_html( $plan['btn_text'] ); ?>
-							</a>
+							<div class="aanur-price-static-action">
+								<a href="<?php echo esc_url( $btn_url ); ?>" class="aanur-btn-outline-light" style="width: 100%; justify-content: center;">
+									<?php echo esc_html( $plan['btn_text'] ); ?>
+								</a>
+							</div>
+							<?php
+							if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+								aanur_render_price_hover_overlay(
+									__( 'Book a Free Call', 'aanur' ),
+									$btn_url,
+									__( 'No fluff. Fast, senior-led delivery. Unlimited clarity, fixed scope.', 'aanur' ),
+									$plan['title'],
+									false
+								);
+							}
+							?>
 						</div>
 					<?php endif; ?>
 				<?php endforeach; ?>

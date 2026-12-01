@@ -311,7 +311,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '.aanur-tf-email-btn',
       '.aanur-light-footer-link',
       '.aanur-light-footer-menu a',
-      '.aanur-dock-cta'
+      '.aanur-dock-cta',
+      '.aanur-price-cta-dark'
     ].join(', ');
 
     document.querySelectorAll(rollSelectors).forEach(function (el) {

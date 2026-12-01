@@ -48,10 +48,10 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 
 	<!-- 2. 3-Tier Pricing Grid (Matches Homepage Pricing 1:1) -->
 	<section class="wrap" style="margin-top: 64px;" aria-label="<?php esc_attr_e( 'Pricing Packages', 'aanur' ); ?>">
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+		<div class="aanur-light-pricing-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
 
 			<!-- Tier 1: Sprint -->
-			<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
+			<div class="aanur-price-hover-card" style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
 				<div>
 					<span class="tag" style="margin-bottom: 14px;"><?php esc_html_e( 'Fast Impact · 2–4 Weeks', 'aanur' ); ?></span>
 					<h2 class="d" style="margin: 0; font-size: 26px; font-weight: 700; color: #0B0D12;"><?php esc_html_e( 'Sprint', 'aanur' ); ?></h2>
@@ -66,15 +66,28 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<li>&#10003; <?php esc_html_e( 'Direct Slack communication with lead', 'aanur' ); ?></li>
 					</ul>
 				</div>
-				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-outline-light" style="margin-top: 32px; width: 100%;">
-					<?php esc_html_e( 'Book a sprint →', 'aanur' ); ?>
-				</a>
+				<div class="aanur-price-static-action">
+					<a href="<?php echo esc_url( home_url( '/contact/?plan=sprint' ) ); ?>" class="aanur-btn-outline-light" style="margin-top: 32px; width: 100%;">
+						<?php esc_html_e( 'Book a sprint →', 'aanur' ); ?>
+					</a>
+				</div>
+				<?php
+				if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+					aanur_render_price_hover_overlay(
+						__( 'Book a Free Call', 'aanur' ),
+						home_url( '/contact/?plan=sprint' ),
+						__( 'No fluff. Just fast, focused UX & SEO fixes. Unlimited clarity. Flat scope.', 'aanur' ),
+						'Sprint',
+						false
+					);
+				}
+				?>
 			</div>
 
 			<!-- Tier 2: Product Build (Featured Dark) -->
-			<div style="background: #0B0D12; color: #F4F3EF; border: 1px solid #0B0D12; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
+			<div class="aanur-price-hover-card aanur-price-card is-featured" style="background: #0B0D12; color: #F4F3EF; border: 1px solid #0B0D12; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
 				<div>
-					<span style="display: inline-flex; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: rgba(232, 70, 26, 0.2); color: #F4F3EF; border: 1px solid rgba(232, 70, 26, 0.5); margin-bottom: 14px;">
+					<span style="display: inline-flex; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: rgba(217, 67, 18, 0.22); color: #F4F3EF; border: 1px solid rgba(217, 67, 18, 0.55); margin-bottom: 14px;">
 						<?php esc_html_e( 'Most Popular · End-to-End', 'aanur' ); ?>
 					</span>
 					<h2 class="d" style="margin: 0; font-size: 26px; font-weight: 700; color: #F4F3EF;"><?php esc_html_e( 'Product build', 'aanur' ); ?></h2>
@@ -90,13 +103,26 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<li>&#10003; <?php esc_html_e( '100% IP &amp; source code ownership', 'aanur' ); ?></li>
 					</ul>
 				</div>
-				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light" style="margin-top: 32px; width: 100%;">
-					<?php esc_html_e( 'Start a build →', 'aanur' ); ?>
-				</a>
+				<div class="aanur-price-static-action">
+					<a href="<?php echo esc_url( home_url( '/contact/?plan=product-build' ) ); ?>" class="aanur-btn-primary-light" style="margin-top: 32px; width: 100%;">
+						<?php esc_html_e( 'Start a build →', 'aanur' ); ?>
+					</a>
+				</div>
+				<?php
+				if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+					aanur_render_price_hover_overlay(
+						__( 'Book a Free Call', 'aanur' ),
+						home_url( '/contact/?plan=product-build' ),
+						__( 'End-to-end Figma system + production engineering. Weekly demos, zero surprises.', 'aanur' ),
+						'Product build',
+						true
+					);
+				}
+				?>
 			</div>
 
 			<!-- Tier 3: Retainer -->
-			<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
+			<div class="aanur-price-hover-card" style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
 				<div>
 					<span class="tag" style="margin-bottom: 14px;"><?php esc_html_e( 'Dedicated Pod · Monthly', 'aanur' ); ?></span>
 					<h2 class="d" style="margin: 0; font-size: 26px; font-weight: 700; color: #0B0D12;"><?php esc_html_e( 'Retainer', 'aanur' ); ?></h2>
@@ -111,9 +137,22 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 						<li>&#10003; <?php esc_html_e( 'Monthly speed &amp; ranking telemetry report', 'aanur' ); ?></li>
 					</ul>
 				</div>
-				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-outline-light" style="margin-top: 32px; width: 100%;">
-					<?php esc_html_e( 'Inquire on retainer →', 'aanur' ); ?>
-				</a>
+				<div class="aanur-price-static-action">
+					<a href="<?php echo esc_url( home_url( '/contact/?plan=retainer' ) ); ?>" class="aanur-btn-outline-light" style="margin-top: 32px; width: 100%;">
+						<?php esc_html_e( 'Inquire on retainer →', 'aanur' ); ?>
+					</a>
+				</div>
+				<?php
+				if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+					aanur_render_price_hover_overlay(
+						__( 'Book a Free Call', 'aanur' ),
+						home_url( '/contact/?plan=retainer' ),
+						__( 'Embedded senior design, dev & SEO pod. Predictable monthly velocity.', 'aanur' ),
+						'Retainer',
+						false
+					);
+				}
+				?>
 			</div>
 
 		</div>

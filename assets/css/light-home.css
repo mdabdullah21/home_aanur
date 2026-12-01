@@ -2455,3 +2455,168 @@ a.aanur-dock-cta:focus-visible {
     right: 16px !important;
   }
 }
+
+/* ==========================================================================
+   Trexalab-Style Pricing Package Hover Dual-CTA Reveal
+   ========================================================================== */
+.aanur-price-hover-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.aanur-price-hover-card:hover {
+  transform: translateY(-4px);
+}
+
+.aanur-price-hover-card .aanur-price-features,
+.aanur-price-hover-card .aanur-price-static-action {
+  transition: opacity 0.25s ease;
+}
+
+.aanur-price-hover-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(253, 241, 232, 0.94) 40%, rgba(252, 224, 206, 0.99) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aanur-price-hover-overlay.is-dark {
+  background: linear-gradient(180deg, rgba(11, 13, 18, 0) 0%, rgba(24, 15, 13, 0.95) 40%, rgba(36, 17, 11, 0.99) 100%);
+}
+
+.aanur-price-hover-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(24px);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aanur-price-hover-card:hover .aanur-price-hover-overlay,
+.aanur-price-hover-card:focus-within .aanur-price-hover-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.aanur-price-hover-card:hover .aanur-price-hover-inner,
+.aanur-price-hover-card:focus-within .aanur-price-hover-inner {
+  transform: translateY(0);
+}
+
+.aanur-price-hover-card:hover .aanur-price-features,
+.aanur-price-hover-card:hover .aanur-price-static-action {
+  opacity: 0.14;
+}
+
+.aanur-price-hover-note {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #0B0D12;
+  letter-spacing: -0.01em;
+}
+
+.aanur-price-hover-overlay.is-dark .aanur-price-hover-note {
+  color: #F4F3EF;
+}
+
+.aanur-price-hover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.aanur-price-cta-dark,
+a.aanur-price-cta-dark,
+a.aanur-price-cta-dark:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #0B0D12;
+  color: #FFFFFF !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0px 4px 16px 0px rgba(255, 255, 255, 0.25), 0px 2px 8px 0px rgba(0, 0, 0, 0.26) !important;
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.18s ease;
+}
+
+.aanur-price-cta-dark.is-brand,
+a.aanur-price-cta-dark.is-brand,
+a.aanur-price-cta-dark.is-brand:visited {
+  background: #D94312;
+  color: #FFFFFF !important;
+}
+
+.aanur-price-cta-dark .aanur-roll-char {
+  color: #FFFFFF;
+}
+
+.aanur-price-cta-dark:hover,
+.aanur-price-cta-dark:focus-visible,
+a.aanur-price-cta-dark:hover {
+  background: #1B202C;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: inset 0px 4px 18px 0px rgba(255, 255, 255, 0.34), 0px 10px 24px 0px rgba(0, 0, 0, 0.28) !important;
+  opacity: 1 !important;
+}
+
+.aanur-price-cta-dark.is-brand:hover,
+a.aanur-price-cta-dark.is-brand:hover {
+  background: #B8340A;
+}
+
+.aanur-price-cta-dark:hover .aanur-roll-char,
+.aanur-price-cta-dark:focus-visible .aanur-roll-char {
+  transform: translate3d(0, -1.35em, 0);
+}
+
+.aanur-price-hover-actions .aanur-wa-pill-btn {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+}
+
+/* Mobile & Touch: keep both buttons directly visible cleanly without requiring hover */
+@media (hover: none), (pointer: coarse) {
+  .aanur-price-static-action {
+    display: none !important;
+  }
+
+  .aanur-price-hover-overlay {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    background: none !important;
+    padding: 8px 0 0;
+  }
+
+  .aanur-price-hover-inner {
+    transform: none;
+  }
+
+  .aanur-price-hover-note {
+    display: none;
+  }
+
+  .aanur-price-hover-card:hover .aanur-price-features {
+    opacity: 1;
+  }
+}

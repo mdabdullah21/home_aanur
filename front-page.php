@@ -524,9 +524,9 @@ else :
 			</div>
 		</div>
 
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch;">
+		<div class="aanur-light-pricing-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch;">
 			<!-- Model 1: Sprint -->
-			<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+			<div class="aanur-price-hover-card" style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
 				<div>
 					<h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #0B0D12;"><?php esc_html_e( 'Sprint', 'aanur' ); ?></h3>
 					<div style="color: #4A4F5C; font-size: 14px; margin-top: 6px;"><?php esc_html_e( 'A focused 2–4 week engagement.', 'aanur' ); ?></div>
@@ -535,19 +535,32 @@ else :
 					<span class="d" style="font-size: 44px; font-weight: 700; color: #0B0D12;">From $1,500</span>
 					<span style="color: #4A4F5C; font-size: 14px;"> / project</span>
 				</div>
-				<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #E4E3DE; padding-top: 20px; flex-grow: 1; color: #0B0D12;">
+				<div class="aanur-price-features" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #E4E3DE; padding-top: 20px; flex-grow: 1; color: #0B0D12;">
 					<div>• <?php esc_html_e( 'UX or technical SEO audit', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'Prioritised action plan', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'One round of revisions', 'aanur' ); ?></div>
 				</div>
-				<a href="<?php echo esc_url( home_url( '/contact/?plan=sprint' ) ); ?>" style="text-align: center; border: 1px solid #D3D1CA; padding: 14px; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #0B0D12; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-					<?php esc_html_e( 'Book a sprint', 'aanur' ); ?>
-				</a>
+				<div class="aanur-price-static-action">
+					<a href="<?php echo esc_url( home_url( '/contact/?plan=sprint' ) ); ?>" class="aanur-btn-outline-light" style="width: 100%; justify-content: center;">
+						<?php esc_html_e( 'Book a sprint', 'aanur' ); ?>
+					</a>
+				</div>
+				<?php
+				if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+					aanur_render_price_hover_overlay(
+						__( 'Book a Free Call', 'aanur' ),
+						home_url( '/contact/?plan=sprint' ),
+						__( 'No fluff. Just fast, focused UX & SEO fixes. Unlimited clarity. Flat scope.', 'aanur' ),
+						'Sprint',
+						false
+					);
+				}
+				?>
 			</div>
 
 			<!-- Model 2: Product Build (Featured Dark Card) -->
-			<div style="background: #0B0D12; color: #F4F3EF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative;">
-				<div style="position: absolute; top: 24px; right: 24px; background: #D94312; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;">
+			<div class="aanur-price-hover-card aanur-price-card is-featured" style="background: #0B0D12; color: #F4F3EF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative;">
+				<div style="position: absolute; top: 24px; right: 24px; background: #D94312; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; z-index: 2;">
 					<?php esc_html_e( 'Most popular', 'aanur' ); ?>
 				</div>
 				<div>
@@ -558,19 +571,32 @@ else :
 					<span class="d" style="font-size: 44px; font-weight: 700; color: #FFFFFF;">From $4,500</span>
 					<span style="color: #AEB7C8; font-size: 14px;"> / project</span>
 				</div>
-				<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #262A35; padding-top: 20px; flex-grow: 1; color: #F4F3EF;">
+				<div class="aanur-price-features" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #262A35; padding-top: 20px; flex-grow: 1; color: #F4F3EF;">
 					<div>• <?php esc_html_e( 'UI/UX and design system', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'Flutter, WordPress or Webflow', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'SEO-ready launch', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( '30 days of support', 'aanur' ); ?></div>
 				</div>
-				<a href="<?php echo esc_url( home_url( '/contact/?plan=product-build' ) ); ?>" style="text-align: center; background: #F4F3EF; color: #0B0D12; padding: 14px; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-					<?php esc_html_e( 'Start a project', 'aanur' ); ?>
-				</a>
+				<div class="aanur-price-static-action">
+					<a href="<?php echo esc_url( home_url( '/contact/?plan=product-build' ) ); ?>" class="aanur-btn-primary-light" style="width: 100%; justify-content: center;">
+						<?php esc_html_e( 'Start a project', 'aanur' ); ?>
+					</a>
+				</div>
+				<?php
+				if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+					aanur_render_price_hover_overlay(
+						__( 'Book a Free Call', 'aanur' ),
+						home_url( '/contact/?plan=product-build' ),
+						__( 'End-to-end Figma system + production engineering. Weekly demos, zero surprises.', 'aanur' ),
+						'Product build',
+						true
+					);
+				}
+				?>
 			</div>
 
 			<!-- Model 3: Retainer -->
-			<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+			<div class="aanur-price-hover-card" style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
 				<div>
 					<h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #0B0D12;"><?php esc_html_e( 'Retainer', 'aanur' ); ?></h3>
 					<div style="color: #4A4F5C; font-size: 14px; margin-top: 6px;"><?php esc_html_e( 'An embedded team for ongoing work.', 'aanur' ); ?></div>
@@ -579,14 +605,27 @@ else :
 					<span class="d" style="font-size: 44px; font-weight: 700; color: #0B0D12;">From $2,800</span>
 					<span style="color: #4A4F5C; font-size: 14px;"> / month</span>
 				</div>
-				<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #E4E3DE; padding-top: 20px; flex-grow: 1; color: #0B0D12;">
+				<div class="aanur-price-features" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; border-top: 1px solid #E4E3DE; padding-top: 20px; flex-grow: 1; color: #0B0D12;">
 					<div>• <?php esc_html_e( 'Monthly roadmap and sprints', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'Continuous SEO and performance', 'aanur' ); ?></div>
 					<div>• <?php esc_html_e( 'Priority support', 'aanur' ); ?></div>
 				</div>
-				<a href="<?php echo esc_url( home_url( '/contact/?plan=retainer' ) ); ?>" style="text-align: center; border: 1px solid #D3D1CA; padding: 14px; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #0B0D12; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-					<?php esc_html_e( 'Talk to us', 'aanur' ); ?>
-				</a>
+				<div class="aanur-price-static-action">
+					<a href="<?php echo esc_url( home_url( '/contact/?plan=retainer' ) ); ?>" class="aanur-btn-outline-light" style="width: 100%; justify-content: center;">
+						<?php esc_html_e( 'Talk to us', 'aanur' ); ?>
+					</a>
+				</div>
+				<?php
+				if ( function_exists( 'aanur_render_price_hover_overlay' ) ) {
+					aanur_render_price_hover_overlay(
+						__( 'Book a Free Call', 'aanur' ),
+						home_url( '/contact/?plan=retainer' ),
+						__( 'Embedded senior design, dev & SEO pod. Predictable monthly velocity.', 'aanur' ),
+						'Retainer',
+						false
+					);
+				}
+				?>
 			</div>
 		</div>
 	</section>
