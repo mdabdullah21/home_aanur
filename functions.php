@@ -550,3 +550,105 @@ add_filter( 'wp_sitemaps_taxonomies_query_args', function( $args ) {
 	return $args;
 } );
 add_filter( 'rank_math/sitemap/exclude_empty_terms', '__return_true' );
+
+/**
+ * Fallback On-Page SEO: Title Tag, Meta Description, Open Graph, Twitter Card & Robots
+ * Automatically defers to Rank Math, Yoast SEO, AIOSEO, or SEOPress when active.
+ */
+function aanur_get_seo_context() {
+	$brand = get_bloginfo( 'name' ) ?: 'Aanur Studio';
+	$title = '';
+	$desc  = '';
+	$img   = AANUR_URI . '/assets/images/dash_light.jpg';
+	$url   = is_front_page() ? home_url( '/' ) : get_permalink();
+
+	if ( is_front_page() ) {
+		$title = 'Aanur Studio | UI/UX, WordPress, Flutter & Technical SEO';
+		$desc  = 'Independent product design & engineering studio building UI/UX systems, high-speed WordPress sites, Flutter mobile apps, and technical SEO for growing teams.';
+	} elseif ( is_page_template( 'template-service-single.php' ) ) {
+		$svc = function_exists( 'aanur_get_service_config' ) ? aanur_get_service_config() : array();
+		if ( ! empty( $svc ) ) {
+			$title = $svc['meta_title'] ?? get_the_title() . ' | ' . $brand;
+			$desc  = $svc['meta_desc'] ?? '';
+		}
+	} elseif ( is_page_template( 'template-services.php' ) ) {
+		$title = 'Services: UI/UX, WordPress, Flutter & SEO | Aanur Studio';
+		$desc  = 'Explore Aanur Studio core disciplines: research-led UI/UX design, bespoke WordPress & Webflow builds, Flutter iOS/Android apps, and technical SEO audits.';
+	} elseif ( is_page_template( 'template-about.php' ) ) {
+		$title = 'About Aanur Studio | Senior Product & Engineering Team';
+		$desc  = 'Meet Aanur Studio — a senior multidisciplinary product design, Flutter, WordPress, and technical SEO studio partnering directly with founders worldwide.';
+	} elseif ( is_page_template( 'template-contact.php' ) ) {
+		$title = 'Contact Aanur Studio | Book a 30-Min Discovery Call';
+		$desc  = 'Start a UI/UX, WordPress, Flutter, or technical SEO project with Aanur Studio. Book a 30-minute discovery call and receive a reply within one business day.';
+	} elseif ( is_page_template( 'template-pricing.php' ) ) {
+		$title = 'Pricing & Sprint Engagements | Aanur Studio';
+		$desc  = 'Transparent fixed-scope sprints, full product builds, and dedicated engineering retainers from Aanur Studio with 100% source code ownership.';
+	} elseif ( is_404() ) {
+		$title = 'Page Not Found | Aanur Studio';
+		$desc  = 'The requested page could not be found. Browse Aanur Studio services, selected client work, or start a discovery call.';
+		$url   = home_url( '/' );
+	} elseif ( is_search() ) {
+		$title = sprintf( 'Search results for "%s" | %s', get_search_query(), $brand );
+		$desc  = 'Search results across Aanur Studio services, case studies, and engineering guides.';
+		$url   = get_search_link();
+	} elseif ( is_singular() ) {
+		$title   = get_the_title() . ' | ' . $brand;
+		$excerpt = get_the_excerpt();
+		$desc    = $excerpt ? wp_strip_all_tags( $excerpt ) : 'Insights, case studies, and engineering guides from Aanur Studio.';
+		if ( has_post_thumbnail() ) {
+			$thumb = get_the_post_thumbnail_url( null, 'large' );
+			if ( $thumb ) {
+				$img = $thumb;
+			}
+		}
+	} else {
+		$title = wp_get_document_title();
+		$desc  = get_bloginfo( 'description' ) ?: 'Aanur Studio — Product design, WordPress, Flutter apps, and technical SEO.';
+		$url   = home_url( add_query_arg( array() ) );
+	}
+
+	return array(
+		'title' => wp_strip_all_tags( $title ),
+		'desc'  => wp_trim_words( wp_strip_all_tags( $desc ), 30, '...' ),
+		'image' => $img,
+		'url'   => $url ?: home_url( '/' ),
+	);
+}
+
+add_filter( 'pre_get_document_title', function( $title ) {
+	if ( is_admin() || ( function_exists( 'aanur_has_seo_plugin' ) && aanur_has_seo_plugin() ) ) {
+		return $title;
+	}
+	$ctx = aanur_get_seo_context();
+	return ! empty( $ctx['title'] ) ? $ctx['title'] : $title;
+}, 20 );
+
+add_action( 'wp_head', function() {
+	if ( is_admin() || ( function_exists( 'aanur_has_seo_plugin' ) && aanur_has_seo_plugin() ) ) {
+		return;
+	}
+
+	$ctx = aanur_get_seo_context();
+	$site_name = get_bloginfo( 'name' ) ?: 'Aanur Studio';
+	$og_type = is_single() ? 'article' : 'website';
+
+	if ( is_search() || is_404() ) {
+		echo "<meta name=\"robots\" content=\"noindex, follow\">\n";
+	}
+	if ( is_front_page() || is_home() ) {
+		echo '<link rel="canonical" href="' . esc_url( $ctx['url'] ) . "\">\n";
+	}
+	?>
+	<meta name="description" content="<?php echo esc_attr( $ctx['desc'] ); ?>">
+	<meta property="og:type" content="<?php echo esc_attr( $og_type ); ?>">
+	<meta property="og:site_name" content="<?php echo esc_attr( $site_name ); ?>">
+	<meta property="og:title" content="<?php echo esc_attr( $ctx['title'] ); ?>">
+	<meta property="og:description" content="<?php echo esc_attr( $ctx['desc'] ); ?>">
+	<meta property="og:url" content="<?php echo esc_url( $ctx['url'] ); ?>">
+	<meta property="og:image" content="<?php echo esc_url( $ctx['image'] ); ?>">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="<?php echo esc_attr( $ctx['title'] ); ?>">
+	<meta name="twitter:description" content="<?php echo esc_attr( $ctx['desc'] ); ?>">
+	<meta name="twitter:image" content="<?php echo esc_url( $ctx['image'] ); ?>">
+	<?php
+}, 2 );

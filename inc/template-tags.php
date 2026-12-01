@@ -217,6 +217,11 @@ function aanur_render_jsonld() {
 				'publisher' => array(
 					'@id' => $home_url . '#organization',
 				),
+				'potentialAction' => array(
+					'@type'       => 'SearchAction',
+					'target'      => $home_url . '?s={search_term_string}',
+					'query-input' => 'required name=search_term_string',
+				),
 				'inLanguage' => get_bloginfo( 'language' ),
 			),
 			// ProfessionalService
@@ -236,6 +241,54 @@ function aanur_render_jsonld() {
 			),
 		),
 	);
+
+	if ( is_front_page() ) {
+		$schema['@graph'][] = array(
+			'@type'      => 'FAQPage',
+			'mainEntity' => array(
+				array(
+					'@type'          => 'Question',
+					'name'           => 'What happens in the first week?',
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => 'We begin with an alignment workshop to define clear product metrics, lock down architecture choices, map core user flows, and establish a live weekly shipping rhythm.',
+					),
+				),
+				array(
+					'@type'          => 'Question',
+					'name'           => 'Who actually does the design and engineering work?',
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => 'You work directly with senior product designers, WordPress engineers, and Flutter specialists — never handed off to junior freelancers or outside subcontractors.',
+					),
+				),
+				array(
+					'@type'          => 'Question',
+					'name'           => 'Can you work alongside our existing engineering team?',
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => 'Yes. We frequently plug into existing GitHub repositories, Slack workspaces, and Jira/Linear boards as a focused external product pod.',
+					),
+				),
+				array(
+					'@type'          => 'Question',
+					'name'           => 'Do we own the Figma files, code, and intellectual property?',
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => '100%. Every design token, Figma library, custom theme, WordPress plugin, and mobile codebase is transferred directly to your organization upon handover.',
+					),
+				),
+				array(
+					'@type'          => 'Question',
+					'name'           => 'How do you collaborate across US, UK, and APAC time zones?',
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => 'We maintain flexible synchronous overlap windows with EST, GMT, and AEST paired with asynchronous Loom updates and live staging deployments.',
+					),
+				),
+			),
+		);
+	}
 
 	echo "\n<!-- Aanur Theme Structured Data (JSON-LD) -->\n";
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . "</script>\n";

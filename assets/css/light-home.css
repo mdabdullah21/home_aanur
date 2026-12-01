@@ -380,6 +380,7 @@ a.tag {
     gap: 16px;
     padding-bottom: 16px;
   }
+
   .aanur-light-work-card {
     flex: 0 0 86%;
     scroll-snap-align: start;
@@ -536,7 +537,9 @@ a.tag {
   transform: translateY(4px);
 }
 
-@media (hover: none), (pointer: coarse), (max-width: 900px) {
+@media (hover: none),
+(pointer: coarse),
+(max-width: 900px) {
   .aanur-case-scroll-hint {
     display: none !important;
   }
@@ -616,12 +619,15 @@ a.tag {
   .aanur-light-reviews-section {
     padding-top: 72px;
   }
+
   .aanur-light-review-card.is-mobile-hidden {
     display: none;
   }
+
   .aanur-light-reviews-grid.is-expanded .aanur-light-review-card.is-mobile-hidden {
     display: flex;
   }
+
   .aanur-reviews-more-wrap {
     display: block;
   }
@@ -902,6 +908,7 @@ a.tag {
     transform: none;
   }
 }
+
 /* ==========================================================================
    Footer Tap Targets & Navigation Lists
    ========================================================================== */
@@ -1052,31 +1059,38 @@ body.aanur-light-theme .aanur-bottom-cta-box {
   border-color: #262A35 !important;
   color: #F4F3EF !important;
 }
+
 body.aanur-light-theme .aanur-bottom-cta-box::before {
   background: #E8461A !important;
 }
+
 body.aanur-light-theme .aanur-bottom-cta-box .label,
 body.aanur-light-theme .aanur-bottom-cta-box .aanur-bottom-cta-text {
   color: #AEB7C8 !important;
 }
+
 body.aanur-light-theme .aanur-bottom-cta-box .aanur-bottom-cta-title {
   color: #FFFFFF !important;
 }
+
 body.aanur-light-theme .aanur-price-card.is-featured {
   background: #0B0D12 !important;
   border-color: #0B0D12 !important;
   color: #F4F3EF !important;
 }
+
 body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-title,
 body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-val,
 body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-list,
 body.aanur-light-theme .aanur-price-card.is-featured .label {
   color: #FFFFFF !important;
 }
+
 body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-subtitle,
 body.aanur-light-theme .aanur-price-card.is-featured .aanur-price-period {
   color: #AEB7C8 !important;
 }
+
 body.aanur-light-theme .aanur-featured-ribbon {
   background: #E8461A !important;
   color: #0B0D12 !important;
@@ -1087,12 +1101,14 @@ body.aanur-light-theme .aanur-pillar-num,
 body.aanur-light-theme .aanur-process-step-num {
   color: #D3D1CA !important;
 }
+
 body.aanur-light-theme .aanur-check-list li::before,
 body.aanur-light-theme .aanur-price-list li::before,
 body.aanur-light-theme .aanur-founder-role,
 body.aanur-light-theme .aanur-principle-num {
   color: #C2410C !important;
 }
+
 body.aanur-light-theme .aanur-deliverable-check,
 body.aanur-light-theme .aanur-timeline-step-badge,
 body.aanur-light-theme .aanur-verified-badge-row,
@@ -1102,29 +1118,35 @@ body.aanur-light-theme .aanur-availability-badge {
   border-color: rgba(232, 70, 26, 0.25) !important;
   color: #C2410C !important;
 }
+
 body.aanur-light-theme .aanur-pulse-dot {
   background: #E8461A !important;
   box-shadow: 0 0 8px rgba(232, 70, 26, 0.6) !important;
 }
+
 body.aanur-light-theme .aanur-founder-avatar-lg,
 body.aanur-light-theme .aanur-reviewer-avatar,
 body.aanur-light-theme .aanur-author-avatar-sm {
   background: #0B0D12 !important;
   color: #F4F3EF !important;
 }
+
 body.aanur-light-theme .aanur-step-num-pill {
   background: #EDECE6 !important;
   border-color: #D3D1CA !important;
   color: #C2410C !important;
 }
+
 body.aanur-light-theme .aanur-reviews-cta-icon {
   background: rgba(232, 70, 26, 0.12) !important;
   border-color: rgba(232, 70, 26, 0.3) !important;
   color: #C2410C !important;
 }
+
 body.aanur-light-theme .aanur-bar-track {
   background: #EDECE6 !important;
 }
+
 body.aanur-light-theme .aanur-rating-pill strong {
   color: #0B0D12 !important;
 }
@@ -1136,19 +1158,23 @@ body.aanur-light-theme .btn {
   min-height: 44px;
   font-size: 15px;
 }
+
 body.aanur-light-theme .btn:hover {
   background: #D23B12;
   color: #0B0D12;
 }
+
 body.aanur-light-theme .btn.btn-outline {
   background: transparent;
   border: 1px solid #D3D1CA;
   color: #0B0D12;
 }
+
 body.aanur-light-theme .btn.btn-outline:hover {
   border-color: #0B0D12;
   background: rgba(11, 13, 18, 0.04);
 }
+
 body.aanur-light-theme .link {
   color: #0B0D12;
   border-bottom: 2px solid #E8461A;
@@ -1156,6 +1182,7 @@ body.aanur-light-theme .link {
   display: inline-flex;
   align-items: center;
 }
+
 body.aanur-light-theme .aanur-filter-btn,
 body.aanur-light-theme .aanur-service-pill,
 body.aanur-light-theme .aanur-rating-pill {
@@ -1164,11 +1191,13 @@ body.aanur-light-theme .aanur-rating-pill {
   border-color: #D3D1CA !important;
   color: #0B0D12 !important;
 }
+
 body.aanur-light-theme .aanur-filter-btn.is-active {
   background: #0B0D12 !important;
   color: #F4F3EF !important;
   border-color: #0B0D12 !important;
 }
+
 body.aanur-light-theme .aanur-service-pill:hover {
   border-color: #E8461A !important;
   color: #C2410C !important;
@@ -1184,16 +1213,19 @@ body.aanur-light-theme .aanur-radio-chip span {
   min-height: 44px;
   font-size: 15px;
 }
-body.aanur-light-theme .aanur-check-chip input:checked + span,
-body.aanur-light-theme .aanur-radio-chip input:checked + span {
+
+body.aanur-light-theme .aanur-check-chip input:checked+span,
+body.aanur-light-theme .aanur-radio-chip input:checked+span {
   border-color: #C2410C !important;
   background: rgba(232, 70, 26, 0.1) !important;
   color: #C2410C !important;
 }
+
 body.aanur-light-theme .aanur-faq-accordion details {
   border-top: 1px solid #E4E3DE;
   padding: 16px 0;
 }
+
 body.aanur-light-theme .aanur-faq-accordion summary {
   color: #0B0D12 !important;
   font-size: 18px;
@@ -1204,16 +1236,19 @@ body.aanur-light-theme .aanur-faq-accordion summary {
   justify-content: space-between;
   cursor: pointer;
 }
+
 body.aanur-light-theme .aanur-faq-accordion p {
   color: #4A4F5C !important;
   font-size: 15px;
   line-height: 1.6;
 }
+
 body.aanur-light-theme .aanur-breadcrumbs,
 body.aanur-light-theme .rank-math-breadcrumb {
   color: #4A4F5C;
   font-size: 14px;
 }
+
 body.aanur-light-theme .aanur-breadcrumbs a,
 body.aanur-light-theme .rank-math-breadcrumb a {
   color: #4A4F5C;
@@ -1221,10 +1256,12 @@ body.aanur-light-theme .rank-math-breadcrumb a {
   display: inline-flex;
   align-items: center;
 }
+
 body.aanur-light-theme .aanur-breadcrumbs a:hover,
 body.aanur-light-theme .rank-math-breadcrumb a:hover {
   color: #C2410C;
 }
+
 body.aanur-light-theme .rank-math-breadcrumb .last {
   color: #0B0D12;
 }
@@ -1235,6 +1272,7 @@ body.aanur-light-theme .aanur-modal-dialog {
   border: 1px solid #D3D1CA;
   color: #0B0D12;
 }
+
 body.aanur-light-theme .aanur-modal-dialog h3,
 body.aanur-light-theme .aanur-modal-dialog strong,
 body.aanur-light-theme .aanur-modal-close-btn {
@@ -1243,6 +1281,7 @@ body.aanur-light-theme .aanur-modal-close-btn {
 
 /* Minimum 14px text & 44px tap targets on mobile */
 @media (max-width: 768px) {
+
   body.aanur-light-theme .label,
   body.aanur-light-theme .aanur-verified-badge-row,
   body.aanur-light-theme .aanur-verified-pill,
@@ -1252,6 +1291,7 @@ body.aanur-light-theme .aanur-modal-close-btn {
   body.aanur-light-theme .aanur-mini-step p {
     font-size: 14px !important;
   }
+
   body.aanur-light-theme .aanur-service-pillar-card,
   body.aanur-light-theme .aanur-tech-box,
   body.aanur-light-theme .aanur-process-timeline-item,
@@ -1264,6 +1304,7 @@ body.aanur-light-theme .aanur-modal-close-btn {
   body.aanur-light-theme .aanur-bottom-cta-box {
     padding: 24px 20px !important;
   }
+
   body.aanur-light-theme {
     font-size: 16px;
     line-height: 1.6;
@@ -1301,6 +1342,7 @@ body.aanur-light-theme select:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   body.aanur-light-theme *,
   body.aanur-light-theme *::before,
   body.aanur-light-theme *::after {
@@ -1309,11 +1351,16 @@ body.aanur-light-theme select:focus-visible,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .aanur-work-shot,
-  .aanur-work-card:hover .aanur-work-shot {
+  .aanur-work-card:hover .aanur-work-shot,
+  .aanur-case-scroll-img,
+  .aanur-case-mockup-frame:hover .aanur-case-scroll-img,
+  .aanur-light-work-card:hover {
     transition: none !important;
     transform: none !important;
   }
+
   .aanur-whatsapp-pulse {
     animation: none !important;
   }
