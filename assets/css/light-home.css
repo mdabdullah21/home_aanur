@@ -1588,3 +1588,236 @@ body.aanur-light-theme .aanur-article-content > p {
     padding: 28px 20px;
   }
 }
+
+/* ==========================================================================
+   Trexalab-Inspired 1-Click Quick Chat WhatsApp Pills & Light Chat Drawer
+   ========================================================================== */
+.aanur-wa-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 20px 8px 10px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.aanur-wa-pill-btn.is-light {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #D3D1CA;
+  box-shadow: 0 4px 16px rgba(11, 13, 18, 0.06);
+}
+
+.aanur-wa-pill-btn.is-light:hover {
+  border-color: #16A34A;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.14);
+  transform: translateY(-1px);
+  opacity: 1 !important;
+}
+
+.aanur-wa-pill-btn.is-dark {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.aanur-wa-pill-btn.is-dark:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
+  opacity: 1 !important;
+}
+
+.aanur-wa-pill-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Floating Quick Chat Trigger Pill & Light Drawer */
+body.aanur-light-theme .aanur-wa-trigger-btn {
+  width: auto;
+  height: 52px;
+  padding: 0 20px 0 14px;
+  border-radius: 999px;
+  gap: 10px;
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #D3D1CA;
+  box-shadow: 0 12px 32px rgba(11, 13, 18, 0.14);
+}
+
+body.aanur-light-theme .aanur-wa-trigger-btn .aanur-wa-icon-main {
+  color: #16A34A;
+}
+
+body.aanur-light-theme .aanur-wa-trigger-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0B0D12;
+}
+
+body.aanur-light-theme .aanur-wa-widget.is-open .aanur-wa-trigger-btn {
+  width: 52px;
+  padding: 0;
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+body.aanur-light-theme .aanur-wa-widget.is-open .aanur-wa-trigger-label {
+  display: none;
+}
+
+body.aanur-light-theme .aanur-wa-notif-dot {
+  border-color: #FFFFFF;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  body.aanur-light-theme .aanur-wa-trigger-btn {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+  }
+  body.aanur-light-theme .aanur-wa-trigger-label {
+    display: none;
+  }
+}
+
+body.aanur-light-theme .aanur-wa-card {
+  background: #FFFFFF;
+  border: 1px solid #D3D1CA;
+  box-shadow: 0 24px 60px rgba(11, 13, 18, 0.2);
+}
+
+body.aanur-light-theme .aanur-wa-header {
+  background: #0B0D12;
+  border-bottom: 1px solid #262A35;
+}
+
+body.aanur-light-theme .aanur-wa-title {
+  font-size: 15px;
+  color: #F4F3EF;
+}
+
+body.aanur-light-theme .aanur-wa-status-text {
+  font-size: 14px;
+  color: #86EFAC;
+}
+
+body.aanur-light-theme .aanur-wa-close-card {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+body.aanur-light-theme .aanur-wa-body {
+  background: #F4F3EF;
+  padding: 18px;
+}
+
+body.aanur-light-theme .aanur-wa-timestamp span {
+  font-size: 13px;
+  color: #4A4F5C;
+}
+
+body.aanur-light-theme .aanur-wa-msg-bubble {
+  background: #FFFFFF;
+  border: 1px solid #E4E3DE;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+body.aanur-light-theme .aanur-wa-msg-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #0B0D12;
+}
+
+body.aanur-light-theme .aanur-wa-msg-time {
+  font-size: 13px;
+  color: #4A4F5C;
+}
+
+body.aanur-light-theme .aanur-wa-prompts-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0B0D12;
+  display: block;
+  margin-bottom: 10px;
+}
+
+body.aanur-light-theme .aanur-wa-chip {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #D3D1CA;
+  font-size: 14px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+body.aanur-light-theme .aanur-wa-chip:hover {
+  border-color: #16A34A;
+  background: #F0FDF4;
+  color: #14532D;
+}
+
+.aanur-wa-direct-bar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: #16A34A;
+  color: #FFFFFF !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.aanur-wa-direct-bar:hover {
+  background: #15803D;
+  opacity: 1 !important;
+}
+
+body.aanur-light-theme .aanur-wa-footer {
+  background: #FFFFFF;
+  border-top: 1px solid #E4E3DE;
+  padding: 12px 14px;
+}
+
+body.aanur-light-theme .aanur-wa-input {
+  background: #F4F3EF;
+  color: #0B0D12;
+  border: 1px solid #D3D1CA;
+  font-size: 14px;
+  min-height: 44px;
+}
+
+body.aanur-light-theme .aanur-wa-send-btn {
+  min-width: 44px;
+  min-height: 44px;
+  background: #0B0D12;
+  color: #FFFFFF;
+  cursor: pointer;
+}

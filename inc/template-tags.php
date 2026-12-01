@@ -776,6 +776,48 @@ function aanur_render_service_jsonld( $service, $reviews_data, $service_url ) {
 }
 
 /**
+ * Build dynamic WhatsApp wa.me deep-link from Customizer number.
+ */
+function aanur_get_whatsapp_url( $prefill_message = '' ) {
+	$wa_number = get_theme_mod( 'aanur_whatsapp_number', '+1 (555) 019-2834' );
+	$wa_digits = preg_replace( '/[^0-9]/', '', (string) $wa_number );
+	if ( empty( $wa_digits ) ) {
+		$wa_digits = '15550192834';
+	}
+	$url = 'https://wa.me/' . rawurlencode( $wa_digits );
+	if ( ! empty( $prefill_message ) ) {
+		$url .= '?text=' . rawurlencode( $prefill_message );
+	}
+	return $url;
+}
+
+/**
+ * Render Trexalab-inspired 1-Click "Quick Chat · WhatsApp" Pill Button.
+ */
+function aanur_whatsapp_quick_pill( $label = '', $prefill_message = '', $variant = 'light' ) {
+	if ( ! get_theme_mod( 'aanur_whatsapp_enable', true ) ) {
+		return;
+	}
+	if ( empty( $label ) ) {
+		$label = __( 'Quick Chat · WhatsApp', 'aanur' );
+	}
+	if ( empty( $prefill_message ) ) {
+		$prefill_message = __( 'Hi Aanur Studio! I would like to discuss a project.', 'aanur' );
+	}
+	$cls = ( 'dark' === $variant ) ? 'aanur-wa-pill-btn is-dark' : 'aanur-wa-pill-btn is-light';
+	?>
+	<a href="<?php echo esc_url( aanur_get_whatsapp_url( $prefill_message ) ); ?>" target="_blank" rel="noopener noreferrer" class="<?php echo esc_attr( $cls ); ?>" aria-label="<?php echo esc_attr( $label ); ?>">
+		<span class="aanur-wa-pill-icon" aria-hidden="true">
+			<svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+				<path fill-rule="evenodd" clip-rule="evenodd" d="M16 2C8.268 2 2 8.268 2 16C2 18.706 2.766 21.233 4.095 23.386L2.247 29.353L8.384 27.568C10.648 29.117 13.224 30 16 30C23.732 30 30 23.732 30 16C30 8.268 23.732 2 16 2ZM11.895 9.873C11.645 9.274 11.385 9.262 11.026 9.247C10.841 9.239 10.63 9.239 10.42 9.239C10.209 9.239 9.873 9.318 9.589 9.627C9.304 9.937 8.5 10.689 8.5 12.228C8.5 13.766 9.619 15.253 9.773 15.463C9.93 15.674 11.975 18.825 15.1 20.174C15.845 20.495 16.425 20.686 16.879 20.83C17.625 21.066 18.304 21.033 18.841 20.953C19.44 20.864 20.68 20.202 20.938 19.472C21.196 18.742 21.196 18.122 21.12 17.99C21.042 17.859 20.832 17.781 20.516 17.623C20.2 17.465 18.647 16.702 18.358 16.597C18.068 16.492 17.858 16.439 17.647 16.755C17.437 17.071 16.832 17.781 16.647 17.99C16.463 18.201 16.279 18.227 15.963 18.069C15.647 17.911 14.629 17.577 13.421 16.5C12.481 15.662 11.846 14.627 11.662 14.311C11.478 13.995 11.642 13.824 11.8 13.667C11.943 13.526 12.119 13.297 12.277 13.113C12.435 12.929 12.487 12.797 12.593 12.587C12.698 12.376 12.645 12.192 12.566 12.034C12.487 11.876 11.882 10.399 11.895 9.873Z" fill="currentColor"/>
+			</svg>
+		</span>
+		<span><?php echo esc_html( $label ); ?></span>
+	</a>
+	<?php
+}
+
+/**
  * Render Aanur WhatsApp Live Chat Widget
  */
 function aanur_whatsapp_widget() {
@@ -794,15 +836,16 @@ function aanur_whatsapp_widget() {
 	<!-- Aanur Studio WhatsApp Live Chat Widget -->
 	<div id="aanur-whatsapp-widget" class="aanur-wa-widget" data-phone="<?php echo esc_attr( $wa_digits ); ?>">
 		
-		<!-- Floating Trigger Button -->
-		<button type="button" class="aanur-wa-trigger-btn" id="aanur-wa-trigger" aria-label="<?php esc_attr_e( 'Open WhatsApp live chat with Aanur Studio', 'aanur' ); ?>" aria-expanded="false" aria-controls="aanur-wa-card">
+		<!-- Floating Quick Chat Trigger Pill -->
+		<button type="button" class="aanur-wa-trigger-btn" id="aanur-wa-trigger" aria-label="<?php esc_attr_e( 'Open WhatsApp quick chat with Aanur Studio', 'aanur' ); ?>" aria-expanded="false" aria-controls="aanur-wa-card">
 			<span class="aanur-wa-badge-pulse" aria-hidden="true"></span>
 			<span class="aanur-wa-notif-dot" aria-hidden="true">1</span>
 			
 			<!-- WhatsApp Icon (Official SVG) -->
-			<svg class="aanur-wa-icon-main" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+			<svg class="aanur-wa-icon-main" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
 				<path fill-rule="evenodd" clip-rule="evenodd" d="M16 2C8.268 2 2 8.268 2 16C2 18.706 2.766 21.233 4.095 23.386L2.247 29.353L8.384 27.568C10.648 29.117 13.224 30 16 30C23.732 30 30 23.732 30 16C30 8.268 23.732 2 16 2ZM11.895 9.873C11.645 9.274 11.385 9.262 11.026 9.247C10.841 9.239 10.63 9.239 10.42 9.239C10.209 9.239 9.873 9.318 9.589 9.627C9.304 9.937 8.5 10.689 8.5 12.228C8.5 13.766 9.619 15.253 9.773 15.463C9.93 15.674 11.975 18.825 15.1 20.174C15.845 20.495 16.425 20.686 16.879 20.83C17.625 21.066 18.304 21.033 18.841 20.953C19.44 20.864 20.68 20.202 20.938 19.472C21.196 18.742 21.196 18.122 21.12 17.99C21.042 17.859 20.832 17.781 20.516 17.623C20.2 17.465 18.647 16.702 18.358 16.597C18.068 16.492 17.858 16.439 17.647 16.755C17.437 17.071 16.832 17.781 16.647 17.99C16.463 18.201 16.279 18.227 15.963 18.069C15.647 17.911 14.629 17.577 13.421 16.5C12.481 15.662 11.846 14.627 11.662 14.311C11.478 13.995 11.642 13.824 11.8 13.667C11.943 13.526 12.119 13.297 12.277 13.113C12.435 12.929 12.487 12.797 12.593 12.587C12.698 12.376 12.645 12.192 12.566 12.034C12.487 11.876 11.882 10.399 11.895 9.873Z" fill="currentColor"/>
 			</svg>
+			<span class="aanur-wa-trigger-label"><?php esc_html_e( 'Quick Chat', 'aanur' ); ?></span>
 
 			<!-- Close 'X' Icon when open -->
 			<svg class="aanur-wa-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -828,7 +871,7 @@ function aanur_whatsapp_widget() {
 						<h4 id="aanur-wa-agent-title" class="aanur-wa-title"><?php echo esc_html( $wa_agent_name ); ?></h4>
 						<p class="aanur-wa-status-text">
 							<span class="aanur-wa-status-pulse"></span>
-							<?php esc_html_e( 'Active now &middot; Replies in ~5m', 'aanur' ); ?>
+							<?php esc_html_e( 'Active now · Replies in minutes', 'aanur' ); ?>
 						</p>
 					</div>
 				</div>
@@ -847,35 +890,43 @@ function aanur_whatsapp_widget() {
 				<!-- Agent Message Bubble -->
 				<div class="aanur-wa-msg-bubble">
 					<p class="aanur-wa-msg-text">
-						<?php esc_html_e( 'Hi there! 👋 Welcome to Aanur Studio. How can we help you with your UI/UX, Flutter mobile app, or modern web build today?', 'aanur' ); ?>
+						<?php esc_html_e( 'Welcome to Aanur Studio. Pick a topic below to open WhatsApp directly, or write your own message.', 'aanur' ); ?>
 					</p>
 					<span class="aanur-wa-msg-time"><?php echo esc_html( date( 'g:i a' ) ); ?> &bull; Aanur Team</span>
 				</div>
 
-				<!-- Quick Prompt Chips -->
+				<!-- 1-Click Direct Prompt Chips (Opens WhatsApp immediately with pre-filled context) -->
 				<div class="aanur-wa-prompts">
-					<span class="aanur-wa-prompts-label"><?php esc_html_e( 'One-click quick inquiry:', 'aanur' ); ?></span>
+					<span class="aanur-wa-prompts-label"><?php esc_html_e( '1-click instant WhatsApp chat:', 'aanur' ); ?></span>
 					<div class="aanur-wa-chips-row">
-						<button type="button" class="aanur-wa-chip" data-msg="<?php esc_attr_e( 'Hi Aanur Studio! I would like to discuss a UI/UX Design sprint for our product.', 'aanur' ); ?>">
-							🎨 UI/UX Design
+						<button type="button" class="aanur-wa-chip" data-wa-instant="1" data-msg="<?php esc_attr_e( 'Hi Aanur Studio! I would like to discuss a UI/UX Design sprint for our product.', 'aanur' ); ?>">
+							<?php esc_html_e( 'UI/UX Design ↗', 'aanur' ); ?>
 						</button>
-						<button type="button" class="aanur-wa-chip" data-msg="<?php esc_attr_e( 'Hello! We are looking to build a production Flutter Mobile App.', 'aanur' ); ?>">
-							📱 Flutter App
+						<button type="button" class="aanur-wa-chip" data-wa-instant="1" data-msg="<?php esc_attr_e( 'Hi Aanur Studio! We need a high-performance WordPress / Webflow website.', 'aanur' ); ?>">
+							<?php esc_html_e( 'WordPress &amp; Web ↗', 'aanur' ); ?>
 						</button>
-						<button type="button" class="aanur-wa-chip" data-msg="<?php esc_attr_e( 'Hi! We need a high-performance Web / WordPress platform built.', 'aanur' ); ?>">
-							⚡ Web Platform
+						<button type="button" class="aanur-wa-chip" data-wa-instant="1" data-msg="<?php esc_attr_e( 'Hello! We are looking to build a Flutter Mobile App for iOS and Android.', 'aanur' ); ?>">
+							<?php esc_html_e( 'Flutter App ↗', 'aanur' ); ?>
 						</button>
-						<button type="button" class="aanur-wa-chip" data-msg="<?php esc_attr_e( 'Hi! Can we review Technical SEO & Speed optimization?', 'aanur' ); ?>">
-							🚀 Technical SEO
+						<button type="button" class="aanur-wa-chip" data-wa-instant="1" data-msg="<?php esc_attr_e( 'Hi Aanur Studio! Can we discuss Technical SEO & Core Web Vitals?', 'aanur' ); ?>">
+							<?php esc_html_e( 'Technical SEO ↗', 'aanur' ); ?>
+						</button>
+						<button type="button" class="aanur-wa-chip" data-wa-instant="1" data-msg="<?php esc_attr_e( 'Hi Aanur Studio! I want to get a sprint quote and timeline.', 'aanur' ); ?>">
+							<?php esc_html_e( 'Get a Quote ↗', 'aanur' ); ?>
 						</button>
 					</div>
 				</div>
+
+				<a href="<?php echo esc_url( aanur_get_whatsapp_url( __( 'Hi Aanur Studio! I would like to chat about a project.', 'aanur' ) ) ); ?>" target="_blank" rel="noopener noreferrer" class="aanur-wa-direct-bar">
+					<span><?php esc_html_e( 'Open WhatsApp directly', 'aanur' ); ?></span>
+					<span>&#8599;</span>
+				</a>
 
 			</div>
 
 			<!-- Card Footer (Input & Send) -->
 			<form class="aanur-wa-footer" id="aanur-wa-form" action="#" method="get">
-				<input type="text" id="aanur-wa-input" class="aanur-wa-input" placeholder="<?php esc_attr_e( 'Type your message...', 'aanur' ); ?>" aria-label="<?php esc_attr_e( 'Type your WhatsApp message', 'aanur' ); ?>" autocomplete="off" required>
+				<input type="text" id="aanur-wa-input" class="aanur-wa-input" placeholder="<?php esc_attr_e( 'Or type a custom message...', 'aanur' ); ?>" aria-label="<?php esc_attr_e( 'Type your WhatsApp message', 'aanur' ); ?>" autocomplete="off" required>
 				<button type="submit" class="aanur-wa-send-btn" aria-label="<?php esc_attr_e( 'Start WhatsApp chat', 'aanur' ); ?>">
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 						<line x1="22" y1="2" x2="11" y2="13"></line>
@@ -995,10 +1046,11 @@ function aanur_render_bottom_cta( $headline = '', $subcopy = '', $eyebrow = '' )
 					<?php echo esc_html( $subcopy ); ?>
 				</p>
 			</div>
-			<div style="flex: 1 1 240px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+			<div style="flex: 1 1 260px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
 				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light">
 					<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
 				</a>
+				<?php aanur_whatsapp_quick_pill( __( 'Quick Chat · WhatsApp', 'aanur' ), '', 'dark' ); ?>
 				<a href="<?php echo esc_url( aanur_section_url( 'pricing', '#pricing' ) ); ?>" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 24px; border-radius: 999px; border: 1px solid #343946; color: #F4F3EF; font-weight: 600; font-size: 15px; text-decoration: none;">
 					<?php esc_html_e( 'View pricing', 'aanur' ); ?>
 				</a>

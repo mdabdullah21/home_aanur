@@ -78,6 +78,15 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 							<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light" style="width: 100%;">
 								<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
 							</a>
+							<?php
+							if ( function_exists( 'aanur_whatsapp_quick_pill' ) ) {
+								aanur_whatsapp_quick_pill(
+									__( 'Quick Chat · WhatsApp', 'aanur' ),
+									sprintf( __( 'Hi Aanur Studio! I would like to discuss %s.', 'aanur' ), $service['title'] ),
+									'light'
+								);
+							}
+							?>
 							<a href="#reviews" class="aanur-btn-outline-light" style="width: 100%;">
 								<?php esc_html_e( 'Read verified client reviews ↓', 'aanur' ); ?>
 							</a>

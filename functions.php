@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AANUR_VERSION', '1.3.1' );
+define( 'AANUR_VERSION', '1.3.2' );
 define( 'AANUR_DIR', get_template_directory() );
 define( 'AANUR_URI', get_template_directory_uri() );
 

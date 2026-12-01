@@ -331,6 +331,11 @@ class Aanur_Hero_Widget extends Widget_Base {
 						<?php echo esc_html( $settings['btn_text'] ); ?> &rarr;
 					</a>
 					<?php endif; ?>
+					<?php
+					if ( function_exists( 'aanur_whatsapp_quick_pill' ) ) {
+						aanur_whatsapp_quick_pill( __( 'Quick Chat · WhatsApp', 'aanur' ), '', 'light' );
+					}
+					?>
 				</div>
 			</div>
 		</section>

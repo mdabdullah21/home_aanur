@@ -437,13 +437,20 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    // Quick Prompt Chips Click
+    // Quick Prompt Chips Click (1-click instant WhatsApp launch or input prefill)
     if (waChips.length > 0) {
       waChips.forEach(function (chip) {
         chip.addEventListener('click', function (e) {
           e.preventDefault();
           var msg = chip.getAttribute('data-msg') || chip.textContent.trim();
-          if (waInput) {
+          if (chip.hasAttribute('data-wa-instant')) {
+            var phone = waWidget.getAttribute('data-phone') || '15550192834';
+            var waUrl = 'https://wa.me/' + encodeURIComponent(phone) + '?text=' + encodeURIComponent(msg);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            setTimeout(function () {
+              toggleWaCard(false);
+            }, 350);
+          } else if (waInput) {
             waInput.value = msg;
             waInput.focus();
           }

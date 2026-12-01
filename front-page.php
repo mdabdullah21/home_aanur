@@ -69,6 +69,11 @@ else :
 				<a href="<?php echo esc_url( aanur_section_url( 'contact', '#contact' ) ); ?>" style="background: #E8461A; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 24px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center;">
 					<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
 				</a>
+				<?php
+				if ( function_exists( 'aanur_whatsapp_quick_pill' ) ) {
+					aanur_whatsapp_quick_pill( __( 'Quick Chat · WhatsApp', 'aanur' ), __( 'Hi Aanur Studio! I would like to discuss a project.', 'aanur' ), 'light' );
+				}
+				?>
 			</div>
 		</div>
 	</section>
@@ -787,6 +792,16 @@ else :
 				<a href="mailto:hello@aanur.com" class="aanur-light-inline-link" style="font-size: 20px; font-weight: 700; color: #0B0D12; margin-top: 4px;">
 					hello@aanur.com
 				</a>
+				<div style="margin-top: 24px;">
+					<div style="font-size: 14px; color: #4A4F5C; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+						<?php esc_html_e( 'Instant Chat', 'aanur' ); ?>
+					</div>
+					<?php
+					if ( function_exists( 'aanur_whatsapp_quick_pill' ) ) {
+						aanur_whatsapp_quick_pill( __( 'Quick Chat · WhatsApp', 'aanur' ), __( 'Hi Aanur Studio! I have a project inquiry.', 'aanur' ), 'light' );
+					}
+					?>
+				</div>
 			</div>
 
 			<form id="aanur-light-contact-form" style="flex: 1.4 1 420px; display: flex; flex-direction: column; gap: 20px;">

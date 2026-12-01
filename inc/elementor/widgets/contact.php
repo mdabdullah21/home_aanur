@@ -226,6 +226,16 @@ class Aanur_Contact_Widget extends Widget_Base {
 					<a href="mailto:<?php echo esc_attr( $email_addr ); ?>" class="aanur-light-inline-link" style="font-size: 20px; font-weight: 700; color: #0B0D12; margin-top: 4px;">
 						<?php echo esc_html( $email_addr ); ?>
 					</a>
+					<div style="margin-top: 24px;">
+						<div style="font-size: 14px; color: #4A4F5C; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+							<?php esc_html_e( 'Instant Chat', 'aanur' ); ?>
+						</div>
+						<?php
+						if ( function_exists( 'aanur_whatsapp_quick_pill' ) ) {
+							aanur_whatsapp_quick_pill( __( 'Quick Chat · WhatsApp', 'aanur' ), __( 'Hi Aanur Studio! I have a project inquiry.', 'aanur' ), 'light' );
+						}
+						?>
+					</div>
 				</div>
 
 				<?php if ( 'shortcode' === $settings['form_mode'] && ! empty( $settings['form_shortcode'] ) ) : ?>
