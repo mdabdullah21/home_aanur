@@ -196,8 +196,67 @@ add_filter( 'rank_math/json_ld', function( $data, $jsonld ) {
 		);
 	}
 
+	// Dedicated Service + FAQPage Schema on Single Service Landing Pages
+	if ( is_page_template( 'template-service-single.php' ) && function_exists( 'aanur_get_service_config' ) ) {
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		$svc  = $slug ? aanur_get_service_config( $slug ) : array();
+		if ( ! empty( $svc ) ) {
+			$svc_url = get_permalink( get_queried_object_id() );
+			$data['aanurService'] = array(
+				'@type'       => 'Service',
+				'@id'         => $svc_url . '#service',
+				'name'        => $svc['title'] ?? get_the_title(),
+				'serviceType' => $svc['title'] ?? get_the_title(),
+				'description' => $svc['meta_desc'] ?? ( $svc['lead'] ?? '' ),
+				'url'         => $svc_url,
+				'areaServed'  => $areas_served,
+				'provider'    => array(
+					'@type' => array( 'Organization', 'ProfessionalService' ),
+					'name'  => 'Aanur',
+					'url'   => $home_url,
+				),
+			);
+
+			if ( ! $has_faq && ! empty( $svc['faqs'] ) && is_array( $svc['faqs'] ) ) {
+				$faq_entities = array();
+				foreach ( $svc['faqs'] as $fq ) {
+					if ( ! empty( $fq['q'] ) && ! empty( $fq['a'] ) ) {
+						$faq_entities[] = array(
+							'@type'          => 'Question',
+							'name'           => wp_strip_all_tags( $fq['q'] ),
+							'acceptedAnswer' => array(
+								'@type' => 'Answer',
+								'text'  => wp_strip_all_tags( $fq['a'] ),
+							),
+						);
+					}
+				}
+				if ( ! empty( $faq_entities ) ) {
+					$data['aanurServiceFaq'] = array(
+						'@type'      => 'FAQPage',
+						'@id'        => $svc_url . '#faq',
+						'mainEntity' => $faq_entities,
+					);
+				}
+			}
+		}
+	}
+
 	return $data;
 }, 99, 2 );
+
+/**
+ * 2B. Front-End HTTP Security & Trust Headers (Core Web Vitals / Best Practices)
+ */
+add_action( 'send_headers', function() {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || headers_sent() ) {
+		return;
+	}
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'X-Frame-Options: SAMEORIGIN' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
+} );
 
 /**
  * 3. IndexNow Verification Key & Auto Submission (Bing, ChatGPT Search, Copilot, Yandex)
@@ -338,10 +397,14 @@ function aanur_render_offpage_seo_admin() {
 		return;
 	}
 
-	$ping_result = null;
+	$ping_result   = null;
+	$pillar_result = null;
 	if ( isset( $_POST['aanur_indexnow_ping'] ) && check_admin_referer( 'aanur_offpage_ping_action', 'aanur_offpage_nonce' ) ) {
 		$ping_result = aanur_submit_urls_to_indexnow( aanur_get_key_seo_urls() );
 		update_option( 'aanur_last_indexnow_ping', array( 'time' => current_time( 'mysql' ), 'result' => $ping_result ), false );
+	}
+	if ( isset( $_POST['aanur_publish_pillars'] ) && check_admin_referer( 'aanur_offpage_ping_action', 'aanur_offpage_nonce' ) ) {
+		$pillar_result = aanur_publish_usa_uk_pillar_articles();
 	}
 
 	$key          = aanur_get_indexnow_key();
@@ -375,6 +438,11 @@ function aanur_render_offpage_seo_admin() {
 			<strong><?php echo esc_html( $ping_result['message'] ); ?></strong>
 		</div>
 		<?php endif; ?>
+		<?php if ( is_string( $pillar_result ) && ! empty( $pillar_result ) ) : ?>
+		<div class="notice notice-success is-dismissible" style="padding: 12px 16px;">
+			<strong><?php echo esc_html( $pillar_result ); ?></strong>
+		</div>
+		<?php endif; ?>
 
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 24px;">
 			<div style="background: #FFFFFF; border: 1px solid #DCDAD3; border-radius: 12px; padding: 24px;">
@@ -392,10 +460,13 @@ function aanur_render_offpage_seo_admin() {
 			<div style="background: #FFFFFF; border: 1px solid #DCDAD3; border-radius: 12px; padding: 24px;">
 				<h2 style="margin-top: 0;">2. IndexNow Push (Bing, ChatGPT Search &amp; Copilot)</h2>
 				<p style="font-size: 14px; color: #4A4F5C;">Submit all <strong><?php echo count( $urls ); ?></strong> live Aanur URLs directly to IndexNow so Bing, ChatGPT Search, and Copilot index new/updated pages immediately.</p>
-				<form method="post">
+				<form method="post" style="display: flex; gap: 10px; flex-wrap: wrap;">
 					<?php wp_nonce_field( 'aanur_offpage_ping_action', 'aanur_offpage_nonce' ); ?>
 					<button type="submit" name="aanur_indexnow_ping" value="1" class="button button-primary" style="background: #D94312; border-color: #D94312; font-weight: 600; padding: 6px 18px; height: auto;">
 						<?php esc_html_e( 'Submit All URLs to IndexNow Now', 'aanur' ); ?>
+					</button>
+					<button type="submit" name="aanur_publish_pillars" value="1" class="button button-secondary" style="font-weight: 600; padding: 6px 16px; height: auto;">
+						<?php esc_html_e( 'Publish 3 USA/UK SEO Pillar Posts', 'aanur' ); ?>
 					</button>
 				</form>
 				<?php if ( is_array( $last_ping ) && ! empty( $last_ping['time'] ) ) : ?>
@@ -424,4 +495,77 @@ Bio: Aanur partners with startups and scale-ups across the US and UK to design F
 		</div>
 	</div>
 	<?php
+}
+
+/**
+ * Publish 3 USA & UK Authority SEO Pillar Blog Articles cleanly (idempotent by slug).
+ */
+function aanur_publish_usa_uk_pillar_articles() {
+	$articles = array(
+		array(
+			'slug'       => 'wordpress-vs-webflow-us-uk-startups',
+			'title'      => 'Custom WordPress vs Webflow for US & UK Startups (2026 Speed & SEO Benchmark)',
+			'seo_title'  => 'Custom WordPress vs Webflow for US & UK Startups (2026 Benchmark) | Aanur',
+			'seo_desc'   => 'Compare custom WordPress themes vs Webflow CMS on Core Web Vitals, technical SEO, cost, and editorial scalability for high-growth US & UK teams.',
+			'keyword'    => 'WordPress vs Webflow for startups',
+			'content'    => '<h2>Choosing the Right Marketing Architecture for US &amp; UK Scale-Ups</h2><p>High-growth startups across the United States and United Kingdom rarely struggle because their offer lacks merit — they lose pipeline when slow page templates, bloated builders, and broken schema keep high-intent buyers out of organic search.</p><h2>Core Web Vitals &amp; Technical SEO Comparison</h2><p>When engineered without heavy third-party page builders, a bespoke <a href="/services/wordpress-development/">custom WordPress theme</a> routinely hits sub-1.6s Largest Contentful Paint (LCP), zero Cumulative Layout Shift (CLS), and clean JSON-LD structured data on launch day.</p><p>On the other hand, <a href="/services/webflow-development/">Webflow CMS builds</a> give lean marketing teams rapid visual autonomy for campaign landing pages without maintaining PHP hosting infrastructure.</p><h2>When Custom WordPress Wins</h2><ul><li>Complex custom post types, gated client portals, and REST integrations like our <a href="https://portal.aanur.com/" target="_blank" rel="noopener noreferrer">Aanur Client Portal</a>.</li><li>Programmatic multi-regional SEO landing pages targeting US and UK buyer intent.</li><li>100% codebase and repository ownership with zero SaaS per-seat markup.</li></ul><h2>Ready to Benchmark Your Current Stack?</h2><p>Explore our <a href="/pricing/">fixed-scope Sprint packages</a> or <a href="/contact/">book a free 30-minute discovery call</a> with Aanur Studio.</p>',
+		),
+		array(
+			'slug'       => 'technical-seo-core-web-vitals-checklist',
+			'title'      => 'Technical SEO & Core Web Vitals Checklist for SaaS & B2B Launches',
+			'seo_title'  => 'Technical SEO & Core Web Vitals Checklist (US & UK B2B) | Aanur',
+			'seo_desc'   => 'A senior engineering checklist covering hreflang (en-US/en-GB), Organization & Service JSON-LD, IndexNow pings, and sub-1.8s LCP optimization.',
+			'keyword'    => 'technical SEO checklist SaaS',
+			'content'    => '<h2>Why Rankings Start Inside the Repository, Not After Launch</h2><p>Most agencies bolt SEO onto a website after launch day. At Aanur, our <a href="/services/technical-seo/">Technical SEO &amp; Core Web Vitals engineering</a> happens inside the design tokens and template code before the first deploy.</p><h2>1. Clean Crawlability &amp; International Targeting (US &amp; UK)</h2><p>Eliminate empty archive sitemaps, trash default sample posts, declare regional <code>hreflang="en-US"</code> and <code>hreflang="en-GB"</code> alternates, and submit canonical URLs through Google Search Console plus automated <strong>IndexNow</strong> pings.</p><h2>2. Entity Schema &amp; SameAs Verification</h2><p>Connect your primary site cleanly with <code>Organization</code>, <code>ProfessionalService</code>, regional <code>areaServed</code> signals, and verified social/directory profiles (Clutch, LinkedIn, Dribbble, GitHub) so search engines trust your brand entity faster.</p><h2>3. Sub-1.8s Largest Contentful Paint (LCP)</h2><ul><li>Self-host subsetted WOFF2 variable fonts with <code>font-display: swap</code>.</li><li>Enforce explicit <code>width</code> and <code>height</code> ratios on hero visuals and showcase mockups.</li><li>Defer non-critical JavaScript and minimize DOM depth below 1,500 nodes.</li></ul><p>Need an actionable technical audit? Review our <a href="/services/technical-seo/">Technical SEO service</a> or <a href="/work/">inspect recent client builds</a>.</p>',
+		),
+		array(
+			'slug'       => 'ui-ux-flutter-development-cost-us-uk',
+			'title'      => 'UI/UX Design & Flutter App Development Cost Guide for US & UK Teams',
+			'seo_title'  => 'UI/UX Design & Flutter App Cost Guide (US & UK 2026) | Aanur',
+			'seo_desc'   => 'Transparent sprint pricing benchmarks for Figma design systems, MVP product design, and cross-platform Flutter iOS/Android engineering in the US & UK.',
+			'keyword'    => 'UI UX and Flutter development cost',
+			'content'    => '<h2>Predictable Product Economics Without Agency Padding</h2><p>Founders in London, New York, Austin, and Manchester often face bloated retainers where junior handoffs inflate timelines. Understanding fixed-scope sprint economics helps teams ship faster with full IP transfer.</p><h2>Typical Sprint &amp; Build Benchmarks</h2><ul><li><strong>UX &amp; SEO Audit Sprint ($1,500 – $4,500):</strong> 2–4 weeks for actionable Figma prototype flows or Core Web Vitals remediation.</li><li><strong>End-to-End Product Build (From $4,500 – $28,000):</strong> Complete tokenized <a href="/services/ui-ux-design/">UI/UX design system</a> paired with production WordPress or <a href="/services/flutter-app-development/">Flutter iOS &amp; Android engineering</a>.</li><li><strong>Embedded Product Pod ($2,800+ / mo):</strong> Ongoing senior design, development, and technical SEO velocity.</li></ul><h2>Single-Codebase Mobile Advantage</h2><p>Building native-feeling iOS and Android apps with Flutter slashes engineering duplication by up to 40% while maintaining 60fps UI fidelity from one unified Figma library.</p><p>Compare transparent engagement models on our <a href="/pricing/">Pricing page</a> or schedule milestones inside the <a href="https://portal.aanur.com/" target="_blank" rel="noopener noreferrer">Aanur Client Portal</a>.</p>',
+		),
+	);
+
+	$cat = get_term_by( 'slug', 'insights', 'category' );
+	if ( ! $cat ) {
+		$created_cat = wp_insert_term( 'Insights', 'category', array( 'slug' => 'insights' ) );
+		$cat_id      = is_array( $created_cat ) && ! is_wp_error( $created_cat ) ? (int) $created_cat['term_id'] : 1;
+	} else {
+		$cat_id = (int) $cat->term_id;
+	}
+
+	$count = 0;
+	$new_urls = array();
+	foreach ( $articles as $art ) {
+		$existing = get_page_by_path( $art['slug'], OBJECT, 'post' );
+		if ( $existing && 'trash' !== $existing->post_status ) {
+			continue;
+		}
+		$pid = wp_insert_post(
+			array(
+				'post_title'    => $art['title'],
+				'post_name'     => $art['slug'],
+				'post_content'  => $art['content'],
+				'post_excerpt'  => $art['seo_desc'],
+				'post_status'   => 'publish',
+				'post_type'     => 'post',
+				'post_category' => array( $cat_id ),
+			)
+		);
+		if ( $pid && ! is_wp_error( $pid ) ) {
+			update_post_meta( $pid, 'rank_math_title', $art['seo_title'] );
+			update_post_meta( $pid, 'rank_math_description', $art['seo_desc'] );
+			update_post_meta( $pid, 'rank_math_focus_keyword', $art['keyword'] );
+			$new_urls[] = get_permalink( $pid );
+			++$count;
+		}
+	}
+
+	if ( ! empty( $new_urls ) ) {
+		aanur_submit_urls_to_indexnow( $new_urls );
+	}
+
+	return sprintf( 'Published %d new USA/UK SEO pillar post(s) in "Insights" category.', $count );
 }
