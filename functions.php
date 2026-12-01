@@ -566,9 +566,10 @@ function aanur_get_seo_context() {
 		$title = 'Aanur Studio | UI/UX, WordPress, Flutter & Technical SEO';
 		$desc  = 'Independent product design & engineering studio building UI/UX systems, high-speed WordPress sites, Flutter mobile apps, and technical SEO for growing teams.';
 	} elseif ( is_page_template( 'template-service-single.php' ) ) {
-		$svc = function_exists( 'aanur_get_service_config' ) ? aanur_get_service_config() : array();
-		if ( ! empty( $svc ) ) {
-			$title = $svc['meta_title'] ?? get_the_title() . ' | ' . $brand;
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		$svc  = ( $slug && function_exists( 'aanur_get_service_config' ) ) ? aanur_get_service_config( $slug ) : array();
+		if ( ! empty( $svc ) && ! empty( $svc['meta_title'] ) ) {
+			$title = $svc['meta_title'];
 			$desc  = $svc['meta_desc'] ?? '';
 		}
 	} elseif ( is_page_template( 'template-services.php' ) ) {
@@ -602,7 +603,7 @@ function aanur_get_seo_context() {
 			}
 		}
 	} else {
-		$title = wp_get_document_title();
+		$title = is_archive() ? get_the_archive_title() . ' | ' . $brand : $brand;
 		$desc  = get_bloginfo( 'description' ) ?: 'Aanur Studio — Product design, WordPress, Flutter apps, and technical SEO.';
 		$url   = home_url( add_query_arg( array() ) );
 	}
