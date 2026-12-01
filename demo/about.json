@@ -34,13 +34,14 @@
                         "intro_text": "Aanur combines research-led UI/UX design, Flutter and WordPress development, and technical SEO under one accountable roof.",
                         "link_text": "Our process",
                         "link_url": {
-                            "url": "http://localhost:8885/process/"
+                            "url": "/process/"
                         },
                         "btn_text": "Book a discovery call",
                         "btn_url": {
-                            "url": "http://localhost:8885/contact/"
+                            "url": "/contact/"
                         },
-                        "show_video": "no"
+                        "show_video": "no",
+                        "studio_badge": "The Studio \u00b7 Since 2020"
                     }
                 }
             ]

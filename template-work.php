@@ -3,6 +3,9 @@
  * Template Name: Aanur Work & Case Studies
  * Template Post Type: page
  *
+ * Senior Editorial Light showcase displaying 6 live client websites
+ * with interactive discipline filters and hover-scroll frames.
+ *
  * @package Aanur
  */
 
@@ -14,391 +17,200 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 		the_content();
 	endwhile;
 } else {
+
+$projects = array(
+	array(
+		'cat'   => 'design web seo',
+		'name'  => 'Audit Shortcut',
+		'url'   => 'auditshortcut.com',
+		'link'  => 'https://auditshortcut.com',
+		'desc'  => 'SaaS design & engineering — Automated compliance & operational dashboard system.',
+		'tags'  => array( 'UI/UX', 'SaaS Web', 'SEO' ),
+		'image' => AANUR_URI . '/assets/images/case-studies/audit-shortcut.jpg',
+	),
+	array(
+		'cat'   => 'design web',
+		'name'  => 'Golden Grove Co.',
+		'url'   => 'goldengrove.co',
+		'link'  => 'https://goldengrove.co',
+		'desc'  => 'DTC e-commerce — Functional beverage storefront engineered for conversion & speed.',
+		'tags'  => array( 'E-Commerce', 'Design', 'WordPress' ),
+		'image' => AANUR_URI . '/assets/images/case-studies/golden-grove.jpg',
+	),
+	array(
+		'cat'   => 'design web',
+		'name'  => 'Aura Beauty & Spa',
+		'url'   => 'aurabeautyspa.com',
+		'link'  => 'https://aurabeautyspa.com',
+		'desc'  => 'Editorial booking UX — High-conversion service showcase and effortless mobile scheduling.',
+		'tags'  => array( 'Brand UI', 'Webflow', 'Booking UX' ),
+		'image' => AANUR_URI . '/assets/images/case-studies/beauty-skincare.jpg',
+	),
+	array(
+		'cat'   => 'web seo',
+		'name'  => 'Electric Solution',
+		'url'   => 'electricsolution.io',
+		'link'  => 'https://electricsolution.io',
+		'desc'  => 'B2B/B2C service architecture — Clean typography, service estimation & lead generation funnels.',
+		'tags'  => array( 'WordPress', 'Lead Gen', 'SEO' ),
+		'image' => AANUR_URI . '/assets/images/case-studies/electrical-services.jpg',
+	),
+	array(
+		'cat'   => 'mobile seo',
+		'name'  => 'Colorado Roofing & Exterior',
+		'url'   => 'coloradoroofing.com',
+		'link'  => 'https://coloradoroofing.com',
+		'desc'  => 'Local authority platform — Multi-service estimation flows & sub-1.5s mobile load speed.',
+		'tags'  => array( 'Mobile UX', 'Web', 'CWV SEO' ),
+		'image' => AANUR_URI . '/assets/images/case-studies/roofing-exterior.jpg',
+	),
+	array(
+		'cat'   => 'design mobile',
+		'name'  => 'Magical Forest Resort',
+		'url'   => 'magicalforestresort.com',
+		'link'  => 'https://magicalforestresort.com',
+		'desc'  => 'Hospitality digital experience — Immersive gallery & mobile-first cabin booking engine.',
+		'tags'  => array( 'Hospitality', 'Booking UX', 'Mobile' ),
+		'image' => AANUR_URI . '/assets/images/case-studies/magical-resort.jpg',
+	),
+);
 ?>
 
-<div class="aanur-page-shell">
-	<!-- Hero Header -->
-	<header class="aanur-page-hero">
+<main id="primary" class="aanur-light-main">
+
+	<!-- 1. Editorial Portfolio Hero -->
+	<header class="aanur-sub-hero">
 		<div class="wrap">
 			<?php aanur_breadcrumbs(); ?>
-			<div class="g12" style="align-items: end; margin-top: 16px;">
-				<div class="c8">
-					<p class="label" style="margin-bottom: 14px;"><?php esc_html_e( 'Selected Work', 'aanur' ); ?></p>
-					<h1 class="aanur-page-hero-title">
-						<?php esc_html_e( 'Products designed, engineered & grown.', 'aanur' ); ?>
+
+			<div class="aanur-sub-hero-top">
+				<div style="flex: 2 1 480px;">
+					<span class="aanur-sub-eyebrow">
+						<span class="aanur-sub-eyebrow-dot"></span>
+						<?php esc_html_e( 'Selected Work · 2020–2026', 'aanur' ); ?>
+					</span>
+					<h1 class="aanur-sub-hero-title">
+						<?php esc_html_e( 'Products designed, engineered &amp; grown', 'aanur' ); ?><span style="color: #C2410C;">.</span>
 					</h1>
 				</div>
-				<div class="c4">
-					<p class="aanur-page-hero-desc">
-						<?php esc_html_e( 'From early-stage MVPs to scaled international platforms — explore how our integrated design, code, and search team ships tangible results.', 'aanur' ); ?>
+
+				<div class="aanur-sub-hero-rail">
+					<p class="aanur-sub-lead">
+						<?php esc_html_e( 'From SaaS platforms and DTC storefronts to local service portals — hover any desktop frame below to inspect full-page craft.', 'aanur' ); ?>
 					</p>
+					<div class="aanur-sub-actions">
+						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light">
+							<?php esc_html_e( 'Start a similar project →', 'aanur' ); ?>
+						</a>
+					</div>
 				</div>
 			</div>
 
-			<!-- Filter Bar -->
-			<div class="aanur-filter-bar" role="tablist" aria-label="<?php esc_attr_e( 'Filter work by discipline', 'aanur' ); ?>">
-				<button type="button" class="aanur-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
-					<?php esc_html_e( 'All Projects', 'aanur' ); ?> <span class="aanur-filter-count">6</span>
+			<!-- Discipline Filter Bar -->
+			<div class="aanur-filter-bar" role="tablist" aria-label="<?php esc_attr_e( 'Filter work by discipline', 'aanur' ); ?>" style="margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap;">
+				<button type="button" class="chip aanur-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+					<?php esc_html_e( 'All Projects (6)', 'aanur' ); ?>
 				</button>
-				<button type="button" class="aanur-filter-btn" data-filter="design" role="tab" aria-selected="false">
-					<?php esc_html_e( 'Product & UI/UX', 'aanur' ); ?> <span class="aanur-filter-count">3</span>
+				<button type="button" class="chip aanur-filter-btn" data-filter="design" role="tab" aria-selected="false">
+					<?php esc_html_e( 'UI/UX Design', 'aanur' ); ?>
 				</button>
-				<button type="button" class="aanur-filter-btn" data-filter="mobile" role="tab" aria-selected="false">
-					<?php esc_html_e( 'Flutter & Mobile', 'aanur' ); ?> <span class="aanur-filter-count">2</span>
+				<button type="button" class="chip aanur-filter-btn" data-filter="web" role="tab" aria-selected="false">
+					<?php esc_html_e( 'WordPress &amp; Web', 'aanur' ); ?>
 				</button>
-				<button type="button" class="aanur-filter-btn" data-filter="web" role="tab" aria-selected="false">
-					<?php esc_html_e( 'WordPress & Web', 'aanur' ); ?> <span class="aanur-filter-count">3</span>
+				<button type="button" class="chip aanur-filter-btn" data-filter="mobile" role="tab" aria-selected="false">
+					<?php esc_html_e( 'Mobile &amp; App UX', 'aanur' ); ?>
 				</button>
-				<button type="button" class="aanur-filter-btn" data-filter="seo" role="tab" aria-selected="false">
-					<?php esc_html_e( 'Technical SEO', 'aanur' ); ?> <span class="aanur-filter-count">2</span>
+				<button type="button" class="chip aanur-filter-btn" data-filter="seo" role="tab" aria-selected="false">
+					<?php esc_html_e( 'Technical SEO', 'aanur' ); ?>
 				</button>
 			</div>
 		</div>
 	</header>
 
-	<!-- Projects Section -->
-	<section class="wrap aanur-work-listing" aria-label="<?php esc_attr_e( 'Case Studies Showcase', 'aanur' ); ?>">
-		<div class="g12 aanur-work-grid">
-
-			<!-- Project 1: Ledgerly -->
-			<article class="c12 aanur-work-card" data-category="design web">
-				<div class="g12 aanur-work-card-inner">
-					<div class="c7 aanur-work-media-col">
-						<div class="aanur-work-media-wrap" style="background: #191D26;">
-							<img src="<?php echo esc_url( AANUR_URI . '/assets/images/dash_light.jpg' ); ?>" 
-							     alt="<?php esc_attr_e( 'Ledgerly financial operating system interface', 'aanur' ); ?>" 
-							     loading="lazy" width="1200" height="750">
-							<span class="aanur-work-badge"><?php esc_html_e( 'Featured Case Study', 'aanur' ); ?></span>
+	<!-- 2. Browser-Mockup Portfolio Grid -->
+	<section class="wrap" style="margin-top: 56px;" aria-label="<?php esc_attr_e( 'Client Case Studies', 'aanur' ); ?>">
+		<div class="aanur-light-work-grid">
+			<?php foreach ( $projects as $w ) : ?>
+			<article class="aanur-light-work-card aanur-work-card" data-category="<?php echo esc_attr( $w['cat'] ); ?>">
+				<a href="<?php echo esc_url( $w['link'] ); ?>" target="_blank" rel="noopener noreferrer" class="aanur-case-mockup-frame" aria-label="<?php echo esc_attr( $w['name'] ); ?>">
+					<div class="aanur-case-browser-bar">
+						<span class="aanur-case-dot dot-red"></span>
+						<span class="aanur-case-dot dot-yellow"></span>
+						<span class="aanur-case-dot dot-green"></span>
+						<span class="aanur-case-url-badge"><?php echo esc_html( $w['url'] ); ?></span>
+						<span class="aanur-case-external-icon">&#8599;</span>
+					</div>
+					<div class="aanur-case-scroll-viewport">
+						<img src="<?php echo esc_url( $w['image'] ); ?>"
+						     alt="<?php echo esc_attr( $w['name'] . ' — ' . $w['desc'] ); ?>"
+						     class="aanur-case-scroll-img"
+						     loading="lazy"
+						     decoding="async"
+						     width="800"
+						     height="2400">
+						<div class="aanur-case-scroll-hint">
+							<span><?php esc_html_e( 'Hover to scroll', 'aanur' ); ?></span> &darr;
 						</div>
 					</div>
-					<div class="c5 aanur-work-content-col">
-						<div class="aanur-work-meta-top">
-							<span class="aanur-client-name">Ledgerly Inc. &middot; San Francisco, CA</span>
-							<span class="aanur-work-year">2026</span>
-						</div>
-						<h2 class="aanur-work-title">
-							<a href="<?php echo esc_url( home_url( '/work/ledgerly/' ) ); ?>">Ledgerly</a>
-						</h2>
-						<p class="aanur-work-tagline">
-							<?php esc_html_e( 'Next-generation financial operations and treasury dashboard for high-growth tech ventures.', 'aanur' ); ?>
-						</p>
-
-						<div class="aanur-metric-strip">
-							<div class="aanur-metric-item">
-								<span class="aanur-metric-val">+340%</span>
-								<span class="aanur-metric-lbl"><?php esc_html_e( 'Active Users', 'aanur' ); ?></span>
-							</div>
-							<div class="aanur-metric-item">
-								<span class="aanur-metric-val">12 wks</span>
-								<span class="aanur-metric-lbl"><?php esc_html_e( 'Concept to Beta', 'aanur' ); ?></span>
-							</div>
-							<div class="aanur-metric-item">
-								<span class="aanur-metric-val">0 &rarr; 1</span>
-								<span class="aanur-metric-lbl"><?php esc_html_e( 'Design System', 'aanur' ); ?></span>
-							</div>
-						</div>
-
-						<p class="aanur-work-summary">
-							<?php esc_html_e( 'Designed an intuitive multi-currency treasury and cash flow interface from blank canvas to production design system, eliminating complex spreadsheet workflows.', 'aanur' ); ?>
-						</p>
-
-						<div class="aanur-work-tags">
-							<span class="tag">Product Design</span>
-							<span class="tag">Design System</span>
-							<span class="tag">Next.js & React</span>
-							<span class="tag">Fintech</span>
-						</div>
-
-						<div class="aanur-work-action">
-							<a href="<?php echo esc_url( home_url( '/work/ledgerly/' ) ); ?>" class="btn btn-outline">
-								<?php esc_html_e( 'Read case study', 'aanur' ); ?> &rarr;
-							</a>
-						</div>
-					</div>
-				</div>
-			</article>
-
-			<!-- Project 2: Pulse -->
-			<article class="c6 aanur-work-card aanur-work-card-compact" data-category="mobile design">
-				<div class="aanur-work-media-wrap" style="background: #141A24; height: 380px;">
-					<img src="<?php echo esc_url( AANUR_URI . '/assets/images/mobile.jpg' ); ?>" 
-					     alt="<?php esc_attr_e( 'Pulse adaptive fitness mobile application', 'aanur' ); ?>" 
-					     loading="lazy" width="800" height="600">
-				</div>
-				<div class="aanur-work-content-col" style="padding: 28px 0 0;">
-					<div class="aanur-work-meta-top">
-						<span class="aanur-client-name">Pulse Health &middot; Melbourne</span>
-						<span class="aanur-work-year">2025</span>
-					</div>
-					<h3 class="aanur-work-title">
-						<a href="<?php echo esc_url( home_url( '/work/pulse/' ) ); ?>">Pulse Mobile</a>
-					</h3>
-					<p class="aanur-work-tagline">
-						<?php esc_html_e( 'Adaptive workout coaching & habit tracking app for iOS & Android built with Flutter.', 'aanur' ); ?>
-					</p>
-					<div class="aanur-metric-strip">
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">4.9 ★</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Store Rating', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">99.8%</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Crash-Free', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">1</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Codebase', 'aanur' ); ?></span>
-						</div>
-					</div>
-					<div class="aanur-work-tags">
-						<span class="tag">Flutter</span>
-						<span class="tag">iOS & Android</span>
-						<span class="tag">Offline-First</span>
-					</div>
-					<div class="aanur-work-action" style="margin-top: 20px;">
-						<a href="<?php echo esc_url( home_url( '/work/pulse/' ) ); ?>" class="link">
-							<?php esc_html_e( 'View project breakdown', 'aanur' ); ?> &rarr;
+				</a>
+				<div class="aanur-case-meta">
+					<div style="flex: 1; min-width: 240px;">
+						<a href="<?php echo esc_url( $w['link'] ); ?>" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+							<span class="d aanur-case-title"><?php echo esc_html( $w['name'] ); ?></span>
 						</a>
+						<span class="aanur-case-desc"><?php echo esc_html( $w['desc'] ); ?></span>
+					</div>
+					<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+						<?php foreach ( $w['tags'] as $tg ) : ?>
+							<span class="tag"><?php echo esc_html( $tg ); ?></span>
+						<?php endforeach; ?>
 					</div>
 				</div>
 			</article>
-
-			<!-- Project 3: Orbit -->
-			<article class="c6 aanur-work-card aanur-work-card-compact" data-category="design web">
-				<div class="aanur-work-media-wrap" style="background: #0D1C18; height: 380px;">
-					<img src="<?php echo esc_url( AANUR_URI . '/assets/images/dash_dark.jpg' ); ?>" 
-					     alt="<?php esc_attr_e( 'Orbit analytics dashboard dark mode', 'aanur' ); ?>" 
-					     loading="lazy" width="800" height="600">
-				</div>
-				<div class="aanur-work-content-col" style="padding: 28px 0 0;">
-					<div class="aanur-work-meta-top">
-						<span class="aanur-client-name">Orbit Metrics &middot; London, UK</span>
-						<span class="aanur-work-year">2025</span>
-					</div>
-					<h3 class="aanur-work-title">
-						<a href="<?php echo esc_url( home_url( '/work/orbit/' ) ); ?>">Orbit Analytics</a>
-					</h3>
-					<p class="aanur-work-tagline">
-						<?php esc_html_e( 'Real-time cohort retention and funnel visualization web application.', 'aanur' ); ?>
-					</p>
-					<div class="aanur-metric-strip">
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">&lt; 100ms</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Query Render', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">15k+</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Daily Queries', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">AA</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'WCAG 2.2', 'aanur' ); ?></span>
-						</div>
-					</div>
-					<div class="aanur-work-tags">
-						<span class="tag">UI/UX Design</span>
-						<span class="tag">Data Viz</span>
-						<span class="tag">Web App</span>
-					</div>
-					<div class="aanur-work-action" style="margin-top: 20px;">
-						<a href="<?php echo esc_url( home_url( '/work/orbit/' ) ); ?>" class="link">
-							<?php esc_html_e( 'View project breakdown', 'aanur' ); ?> &rarr;
-						</a>
-					</div>
-				</div>
-			</article>
-
-			<!-- Project 4: Fieldnote -->
-			<article class="c6 aanur-work-card aanur-work-card-compact" data-category="web seo">
-				<div class="aanur-work-media-wrap" style="background: #181A20; height: 380px;">
-					<img src="<?php echo esc_url( AANUR_URI . '/assets/images/web.jpg' ); ?>" 
-					     alt="<?php esc_attr_e( 'Fieldnote CMS marketing site', 'aanur' ); ?>" 
-					     loading="lazy" width="800" height="600">
-				</div>
-				<div class="aanur-work-content-col" style="padding: 28px 0 0;">
-					<div class="aanur-work-meta-top">
-						<span class="aanur-client-name">Fieldnote &middot; Zurich, Switzerland</span>
-						<span class="aanur-work-year">2025</span>
-					</div>
-					<h3 class="aanur-work-title">
-						<a href="<?php echo esc_url( home_url( '/work/fieldnote/' ) ); ?>">Fieldnote Studio</a>
-					</h3>
-					<p class="aanur-work-tagline">
-						<?php esc_html_e( 'Editorial research publishing hub and interactive marketing CMS.', 'aanur' ); ?>
-					</p>
-					<div class="aanur-metric-strip">
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">98 / 100</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Lighthouse', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">+180%</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Inbound Leads', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">1.1s</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'LCP Speed', 'aanur' ); ?></span>
-						</div>
-					</div>
-					<div class="aanur-work-tags">
-						<span class="tag">Webflow & WP</span>
-						<span class="tag">Technical SEO</span>
-						<span class="tag">CMS Architecture</span>
-					</div>
-					<div class="aanur-work-action" style="margin-top: 20px;">
-						<a href="<?php echo esc_url( home_url( '/work/fieldnote/' ) ); ?>" class="link">
-							<?php esc_html_e( 'View project breakdown', 'aanur' ); ?> &rarr;
-						</a>
-					</div>
-				</div>
-			</article>
-
-			<!-- Project 5: Search Growth Programme -->
-			<article class="c6 aanur-work-card aanur-work-card-compact" data-category="seo web">
-				<div class="aanur-work-media-wrap" style="background: #1C202B; height: 380px;">
-					<img src="<?php echo esc_url( AANUR_URI . '/assets/images/seo.jpg' ); ?>" 
-					     alt="<?php esc_attr_e( 'Search growth metrics dashboard', 'aanur' ); ?>" 
-					     loading="lazy" width="800" height="600">
-				</div>
-				<div class="aanur-work-content-col" style="padding: 28px 0 0;">
-					<div class="aanur-work-meta-top">
-						<span class="aanur-client-name">Enterprise B2B SaaS &middot; Toronto</span>
-						<span class="aanur-work-year">2026</span>
-					</div>
-					<h3 class="aanur-work-title">
-						<a href="<?php echo esc_url( home_url( '/work/search-growth/' ) ); ?>">Search Growth Retainer</a>
-					</h3>
-					<p class="aanur-work-tagline">
-						<?php esc_html_e( 'Technical SEO overhaul, CWV optimization, and international indexing.', 'aanur' ); ?>
-					</p>
-					<div class="aanur-metric-strip">
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">+140%</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Organic Visits', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">1.2s</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Avg LCP', 'aanur' ); ?></span>
-						</div>
-						<div class="aanur-metric-item">
-							<span class="aanur-metric-val">3</span>
-							<span class="aanur-metric-lbl"><?php esc_html_e( 'Global Markets', 'aanur' ); ?></span>
-						</div>
-					</div>
-					<div class="aanur-work-tags">
-						<span class="tag">Technical SEO</span>
-						<span class="tag">Core Web Vitals</span>
-						<span class="tag">Schema JSON-LD</span>
-					</div>
-					<div class="aanur-work-action" style="margin-top: 20px;">
-						<a href="<?php echo esc_url( home_url( '/work/search-growth/' ) ); ?>" class="link">
-							<?php esc_html_e( 'View project breakdown', 'aanur' ); ?> &rarr;
-						</a>
-					</div>
-				</div>
-			</article>
-
-			<!-- Project 6: Synthetix -->
-			<article class="c12 aanur-work-card" data-category="design web mobile">
-				<div class="g12 aanur-work-card-inner">
-					<div class="c7 aanur-work-media-col">
-						<div class="aanur-work-media-wrap" style="background: #11141C;">
-							<img src="<?php echo esc_url( AANUR_URI . '/assets/images/code.jpg' ); ?>" 
-							     alt="<?php esc_attr_e( 'Synthetix AI prompt workspace', 'aanur' ); ?>" 
-							     loading="lazy" width="1200" height="750">
-						</div>
-					</div>
-					<div class="c5 aanur-work-content-col">
-						<div class="aanur-work-meta-top">
-							<span class="aanur-client-name">Synthetix Labs &middot; Seoul, Korea</span>
-							<span class="aanur-work-year">2026</span>
-						</div>
-						<h2 class="aanur-work-title">
-							<a href="<?php echo esc_url( home_url( '/work/synthetix/' ) ); ?>">Synthetix AI</a>
-						</h2>
-						<p class="aanur-work-tagline">
-							<?php esc_html_e( 'Developer workbench for LLM prompt engineering, evaluation suites, and agent testing.', 'aanur' ); ?>
-						</p>
-
-						<div class="aanur-metric-strip">
-							<div class="aanur-metric-item">
-								<span class="aanur-metric-val">8x</span>
-								<span class="aanur-metric-lbl"><?php esc_html_e( 'Eval Speedup', 'aanur' ); ?></span>
-							</div>
-							<div class="aanur-metric-item">
-								<span class="aanur-metric-val">40+</span>
-								<span class="aanur-metric-lbl"><?php esc_html_e( 'UI Components', 'aanur' ); ?></span>
-							</div>
-							<div class="aanur-metric-item">
-								<span class="aanur-metric-val">API</span>
-								<span class="aanur-metric-lbl"><?php esc_html_e( 'Streaming', 'aanur' ); ?></span>
-							</div>
-						</div>
-
-						<p class="aanur-work-summary">
-							<?php esc_html_e( 'Engineered a streaming Monaco code editor interface with custom syntax highlighters and comparative evaluation charts for researchers testing multi-agent workflows.', 'aanur' ); ?>
-						</p>
-
-						<div class="aanur-work-tags">
-							<span class="tag">AI Developer Tools</span>
-							<span class="tag">UI/UX</span>
-							<span class="tag">React & TypeScript</span>
-							<span class="tag">API Integration</span>
-						</div>
-
-						<div class="aanur-work-action">
-							<a href="<?php echo esc_url( home_url( '/work/synthetix/' ) ); ?>" class="btn btn-outline">
-								<?php esc_html_e( 'Read case study', 'aanur' ); ?> &rarr;
-							</a>
-						</div>
-					</div>
-				</div>
-			</article>
-
+			<?php endforeach; ?>
 		</div>
 	</section>
 
-	<!-- Client Testimonial Banner -->
-	<section class="wrap aanur-work-testimonial-strip">
-		<div class="aanur-quote-card">
-			<span class="label" style="color: var(--aanur-gradient-end);"><?php esc_html_e( 'Client Endorsement', 'aanur' ); ?></span>
-			<blockquote class="aanur-quote-body">
-				&ldquo;<?php esc_html_e( 'Aanur is rare because they think like product owners. They did not just design a pretty interface — they delivered an accessible, blistering fast production app that drove a 340% increase in active users within 90 days.', 'aanur' ); ?>&rdquo;
-			</blockquote>
-			<div class="aanur-quote-author">
-				<div class="aanur-author-avatar">KI</div>
-				<div>
-					<strong>Alex Vance</strong> &middot; <span>VP Product, Ledgerly Inc.</span>
+	<!-- 3. Signature Dark Contrast Impact Metrics Band -->
+	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Measurable Studio Outcomes', 'aanur' ); ?>">
+		<div class="aanur-dark-band">
+			<div style="max-width: 68ch; margin-bottom: 36px;">
+				<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'Measured Outcomes', 'aanur' ); ?></span>
+				<h2 class="d" style="margin: 10px 0 0; font-size: clamp(28px, 3.8vw, 44px); font-weight: 700; line-height: 1.08; color: #F4F3EF;">
+					<?php esc_html_e( 'We measure craft by conversion lift, sub-second speed, and organic demand.', 'aanur' ); ?>
+				</h2>
+			</div>
+
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+				<div class="aanur-dark-band-surface">
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #F4F3EF; display: block;">&lt; 1.8s</span>
+					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'Target mobile Largest Contentful Paint', 'aanur' ); ?></span>
+				</div>
+				<div class="aanur-dark-band-surface">
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #E8461A; display: block;">100%</span>
+					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'WCAG 2.2 AA accessibility compliance', 'aanur' ); ?></span>
+				</div>
+				<div class="aanur-dark-band-surface">
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #F4F3EF; display: block;">4.9 ★</span>
+					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'Average client rating across 96+ reviews', 'aanur' ); ?></span>
+				</div>
+				<div class="aanur-dark-band-surface">
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #F4F3EF; display: block;">7 Zones</span>
+					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'US, UK, CA, AU, NZ, CH &amp; Korea', 'aanur' ); ?></span>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Bottom Discovery CTA -->
-	<section class="wrap aanur-bottom-cta">
-		<div class="aanur-bottom-cta-box">
-			<div class="g12" style="align-items: center;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Start Your Project', 'aanur' ); ?></p>
-					<h2 class="aanur-bottom-cta-title">
-						<?php esc_html_e( 'Have a product to build or redesign?', 'aanur' ); ?>
-					</h2>
-					<p class="aanur-bottom-cta-text">
-						<?php esc_html_e( 'Tell us about your requirements. We respond within one business day with a structured scoping proposal and scheduled discovery call slot.', 'aanur' ); ?>
-					</p>
-				</div>
-				<div class="c4 aanur-bottom-cta-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn">
-						<?php esc_html_e( 'Book a discovery call', 'aanur' ); ?> &rarr;
-					</a>
-					<span style="font-size: 13px; color: var(--aanur-muted); margin-top: 10px; display: block;">
-						<?php esc_html_e( 'or email', 'aanur' ); ?> <a href="mailto:hello@aanur.com" style="color: var(--aanur-cream); text-decoration: underline;">hello@aanur.com</a>
-					</span>
-				</div>
-			</div>
-		</div>
-	</section>
-</div>
+	<?php aanur_render_related_disciplines(); ?>
+
+	<?php aanur_render_bottom_cta(
+		__( 'Have a build that belongs here next', 'aanur' ),
+		__( 'Share your goals and timeline. Our product lead replies within one business day with sprint timing and budget options.', 'aanur' ),
+		__( 'Start your project', 'aanur' )
+	); ?>
+
+</main>
 
 <?php
 }

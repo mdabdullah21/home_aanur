@@ -2,44 +2,51 @@
 /**
  * The main template file (Blog / Insights Index)
  *
+ * Senior Editorial Light journal index with featured lead card & category filters.
+ *
  * @package Aanur
  */
 
 get_header();
 ?>
 
-<div class="aanur-page-shell">
-	<!-- Hero Header -->
-	<header class="aanur-page-hero">
+<main id="primary" class="aanur-light-main">
+
+	<!-- 1. Editorial Journal Hero -->
+	<header class="aanur-sub-hero">
 		<div class="wrap">
 			<?php aanur_breadcrumbs(); ?>
-			<div class="g12" style="align-items: end; margin-top: 16px;">
-				<div class="c8">
-					<p class="label" style="margin-bottom: 14px;"><?php esc_html_e( 'Studio Notes &amp; Insights', 'aanur' ); ?></p>
-					<h1 class="aanur-page-hero-title">
-						<?php esc_html_e( 'Field notes on design, code &amp; search.', 'aanur' ); ?>
+
+			<div class="aanur-sub-hero-top">
+				<div style="flex: 2 1 480px;">
+					<span class="aanur-sub-eyebrow">
+						<span class="aanur-sub-eyebrow-dot"></span>
+						<?php esc_html_e( 'Studio Notes &amp; Insights', 'aanur' ); ?>
+					</span>
+					<h1 class="aanur-sub-hero-title">
+						<?php esc_html_e( 'Field notes on design, code &amp; search', 'aanur' ); ?><span style="color: #C2410C;">.</span>
 					</h1>
 				</div>
-				<div class="c4">
-					<p class="aanur-page-hero-desc">
-						<?php esc_html_e( 'Deep dives, architectural benchmarks, and real-world findings from our product and engineering team.', 'aanur' ); ?>
+
+				<div class="aanur-sub-hero-rail">
+					<p class="aanur-sub-lead">
+						<?php esc_html_e( 'Deep architectural breakdowns, Core Web Vitals benchmarks, and practical findings directly from our makers.', 'aanur' ); ?>
 					</p>
 				</div>
 			</div>
 
-			<!-- Categories Bar -->
+			<!-- Active Non-Empty Categories Bar -->
 			<?php
-			$categories = get_categories( array( 'hide_empty' => false ) );
+			$categories = get_categories( array( 'hide_empty' => true ) );
 			if ( ! empty( $categories ) ) :
 			?>
-			<div class="aanur-filter-bar" style="margin-top: 40px;">
-				<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="aanur-filter-btn is-active">
+			<div style="margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap;">
+				<a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ?: home_url( '/' ) ); ?>" class="chip is-active" style="text-decoration: none; font-size: 14px;">
 					<?php esc_html_e( 'All Insights', 'aanur' ); ?>
 				</a>
 				<?php foreach ( $categories as $cat ) : ?>
-				<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>" class="aanur-filter-btn">
-					<?php echo esc_html( $cat->name ); ?>
-					<span class="aanur-filter-count"><?php echo esc_html( $cat->count ); ?></span>
+				<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>" class="chip" style="text-decoration: none; font-size: 14px;">
+					<?php echo esc_html( $cat->name ); ?> (<?php echo esc_html( $cat->count ); ?>)
 				</a>
 				<?php endforeach; ?>
 			</div>
@@ -47,52 +54,90 @@ get_header();
 		</div>
 	</header>
 
-	<!-- Posts Grid Section -->
-	<section class="wrap" style="margin-top: 48px; padding-bottom: 80px;">
-		<?php if ( have_posts() ) : ?>
-			<div class="aanur-posts-grid" style="padding-top: 0;">
-				<?php
-				while ( have_posts() ) :
-					the_post();
-				?>
-					<article id="post-<?php the_ID(); ?>" <?php post_class( 'aanur-post-card' ); ?>>
+	<!-- 2. Articles Listing -->
+	<section class="wrap" style="margin-top: 56px; margin-bottom: 48px;" aria-label="<?php esc_attr_e( 'Published Insights', 'aanur' ); ?>">
+		<?php if ( have_posts() ) :
+			$post_idx = 0;
+			$is_first_page = ! is_paged();
+		?>
+			<?php if ( $is_first_page ) :
+				the_post();
+				$post_idx++;
+			?>
+			<!-- Featured Lead Article -->
+			<article id="post-<?php the_ID(); ?>" <?php post_class( 'aanur-featured-post-card' ); ?>>
+				<div>
+					<?php if ( has_post_thumbnail() ) : ?>
+					<a href="<?php the_permalink(); ?>" style="display: block; border-radius: 16px; overflow: hidden; border: 1px solid #E4E3DE;">
+						<?php the_post_thumbnail( 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'style' => 'width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover;' ) ); ?>
+					</a>
+					<?php else : ?>
+					<a href="<?php the_permalink(); ?>" style="display: flex; align-items: center; justify-content: center; background: #0B0D12; border-radius: 16px; aspect-ratio: 16 / 10; text-decoration: none;">
+						<span class="d" style="font-weight: 700; color: #F4F3EF; font-size: 32px;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?><span style="color: #E8461A;">.</span></span>
+					</a>
+					<?php endif; ?>
+				</div>
+
+				<div>
+					<div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4A4F5C; margin-bottom: 14px;">
+						<span class="tag" style="color: #C2410C; border-color: rgba(232, 70, 26, 0.35); background: rgba(232, 70, 26, 0.08);"><?php esc_html_e( 'Featured Note', 'aanur' ); ?></span>
+						<span><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></span>
+						<span>&bull;</span>
+						<span><?php echo esc_html( aanur_reading_time() ); ?></span>
+					</div>
+					<h2 class="d" style="margin: 0 0 14px; font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.1; color: #0B0D12;">
+						<a href="<?php the_permalink(); ?>" style="text-decoration: none; color: inherit;"><?php the_title(); ?></a>
+					</h2>
+					<p style="margin: 0 0 24px; font-size: 16px; line-height: 1.65; color: #3A3F4B;">
+						<?php echo esc_html( wp_trim_words( get_the_excerpt(), 28 ) ); ?>
+					</p>
+					<a href="<?php the_permalink(); ?>" class="aanur-btn-primary-light">
+						<?php esc_html_e( 'Read article →', 'aanur' ); ?>
+					</a>
+				</div>
+			</article>
+			<?php endif; ?>
+
+			<?php if ( have_posts() ) : ?>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+				<?php while ( have_posts() ) : the_post(); ?>
+				<article id="post-<?php the_ID(); ?>" <?php post_class( 'aanur-light-card' ); ?> style="display: flex; flex-direction: column; justify-content: space-between; padding: 0; overflow: hidden;">
+					<div>
 						<?php if ( has_post_thumbnail() ) : ?>
-						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb">
-							<?php the_post_thumbnail( 'medium_large' ); ?>
+						<a href="<?php the_permalink(); ?>" style="display: block; border-bottom: 1px solid #E4E3DE;">
+							<?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy', 'decoding' => 'async', 'style' => 'width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover;' ) ); ?>
 						</a>
 						<?php else : ?>
-						<a href="<?php the_permalink(); ?>" class="aanur-post-card-thumb" style="display: flex; align-items: center; justify-content: center; background: #EDECE6; position: relative; overflow: hidden;">
-							<span class="d" style="font-weight: 700; color: #E8461A; font-size: 24px; position: relative;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?></span>
+						<a href="<?php the_permalink(); ?>" style="display: flex; align-items: center; justify-content: center; background: #EDECE6; aspect-ratio: 16 / 10; border-bottom: 1px solid #E4E3DE; text-decoration: none;">
+							<span class="d" style="font-weight: 700; color: #0B0D12; font-size: 24px;"><?php echo esc_html( get_bloginfo( 'name' ) ?: 'Aanur' ); ?><span style="color: #E8461A;">.</span></span>
 						</a>
 						<?php endif; ?>
 
-						<div class="aanur-post-card-body">
-							<div style="font-size: 13px; color: var(--aanur-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+						<div style="padding: 24px 28px 16px;">
+							<div style="font-size: 14px; color: #4A4F5C; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
 								<span><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></span>
 								<span>&bull;</span>
 								<span><?php echo esc_html( aanur_reading_time() ); ?></span>
 							</div>
-
-							<h2 class="aanur-post-card-title">
-								<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+							<h2 class="d" style="margin: 0 0 10px; font-size: 22px; font-weight: 700; line-height: 1.25; color: #0B0D12;">
+								<a href="<?php the_permalink(); ?>" style="text-decoration: none; color: inherit;"><?php the_title(); ?></a>
 							</h2>
-
-							<div class="aanur-post-card-excerpt">
-								<?php echo wp_trim_words( get_the_excerpt(), 20 ); ?>
-							</div>
-
-							<div style="margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between;">
-								<a href="<?php the_permalink(); ?>" class="link">
-									<?php esc_html_e( 'Read article', 'aanur' ); ?> &rarr;
-								</a>
-								<span style="font-size: 12px; color: var(--aanur-muted);">
-									<?php the_author(); ?>
-								</span>
-							</div>
+							<p style="margin: 0; font-size: 15px; color: #4A4F5C; line-height: 1.6;">
+								<?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?>
+							</p>
 						</div>
-					</article>
+					</div>
+
+					<div style="padding: 16px 28px 24px; display: flex; align-items: center; justify-content: space-between;">
+						<a href="<?php the_permalink(); ?>" class="aanur-light-inline-link" style="font-size: 14px; font-weight: 600; color: #0B0D12; border-bottom: 2px solid #E8461A; min-height: 44px; display: inline-flex; align-items: center;">
+							<?php esc_html_e( 'Read article →', 'aanur' ); ?>
+						</a>
+						<span style="font-size: 14px; color: #4A4F5C;"><?php the_author(); ?></span>
+					</div>
+				</article>
 				<?php endwhile; ?>
 			</div>
+			<?php endif; ?>
 
 			<div class="aanur-pagination-wrap" style="margin-top: 48px; text-align: center;">
 				<?php
@@ -105,65 +150,25 @@ get_header();
 				?>
 			</div>
 		<?php else : ?>
-			<div class="aanur-empty-state-box" style="text-align: center; padding: 80px 20px; background: var(--aanur-card-dark); border: 1px solid var(--aanur-hairline); border-radius: 16px;">
-				<h3 style="font-size: 24px; color: var(--aanur-cream); margin-bottom: 12px;"><?php esc_html_e( 'No articles found', 'aanur' ); ?></h3>
-				<p style="color: var(--aanur-muted); max-width: 480px; margin: 0 auto 24px;">
-					<?php esc_html_e( 'We have not published any posts in this section yet. Check back soon for fresh architectural teardowns and design notes.', 'aanur' ); ?>
+			<div class="aanur-light-card" style="text-align: center; padding: 64px 24px;">
+				<h2 class="d" style="font-size: 28px; color: #0B0D12; margin: 0 0 12px;">
+					<?php esc_html_e( 'No published articles yet', 'aanur' ); ?>
+				</h2>
+				<p style="color: #4A4F5C; max-width: 48ch; margin: 0 auto 24px; font-size: 16px;">
+					<?php esc_html_e( 'New architectural case breakdowns and technical guides are on the way. Explore our core studio services in the meantime.', 'aanur' ); ?>
 				</p>
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn">
-					<?php esc_html_e( 'Return to homepage', 'aanur' ); ?> &rarr;
+				<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="aanur-btn-primary-light">
+					<?php esc_html_e( 'Explore services →', 'aanur' ); ?>
 				</a>
 			</div>
 		<?php endif; ?>
 	</section>
 
-	<!-- Studio Newsletter Strip -->
-	<section class="wrap" style="margin-top: 40px;">
-		<div class="aanur-newsletter-box">
-			<div class="g12" style="align-items: center;">
-				<div class="c7">
-					<span class="label" style="color: var(--aanur-gradient-end);"><?php esc_html_e( 'Monthly Dispatch', 'aanur' ); ?></span>
-					<h3 style="font-size: 28px; font-weight: 600; color: var(--aanur-cream); margin: 10px 0 8px; letter-spacing: -0.02em;">
-						<?php esc_html_e( 'Engineering benchmarks &amp; UX tear-downs.', 'aanur' ); ?>
-					</h3>
-					<p style="color: var(--aanur-muted); font-size: 15px; margin: 0;">
-						<?php esc_html_e( 'Join 2,500+ tech founders and engineers. No marketing fluff, only actionable architectural deep-dives.', 'aanur' ); ?>
-					</p>
-				</div>
-				<div class="c5">
-					<form class="aanur-newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to Aanur Field Notes!'); this.reset();" style="display: flex; gap: 10px; flex-wrap: wrap;">
-						<input type="email" placeholder="<?php esc_attr_e( 'Enter your work email...', 'aanur' ); ?>" required class="aanur-input" style="flex: 1; min-width: 200px;">
-						<button type="submit" class="btn" style="padding: 12px 24px;">
-							<?php esc_html_e( 'Subscribe', 'aanur' ); ?>
-						</button>
-					</form>
-				</div>
-			</div>
-		</div>
-	</section>
+	<?php aanur_render_related_disciplines(); ?>
 
-	<!-- Bottom Discovery CTA -->
-	<section class="wrap aanur-bottom-cta" style="margin-top: 100px;">
-		<div class="aanur-bottom-cta-box">
-			<div class="g12" style="align-items: center;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Work With Us', 'aanur' ); ?></p>
-					<h2 class="aanur-bottom-cta-title">
-						<?php esc_html_e( 'Ready to build something transformative?', 'aanur' ); ?>
-					</h2>
-					<p class="aanur-bottom-cta-text">
-						<?php esc_html_e( 'Partner directly with our senior product and engineering team for your next digital build.', 'aanur' ); ?>
-					</p>
-				</div>
-				<div class="c4 aanur-bottom-cta-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn">
-						<?php esc_html_e( 'Book a discovery call', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-</div>
+	<?php aanur_render_bottom_cta(); ?>
+
+</main>
 
 <?php
 get_footer();

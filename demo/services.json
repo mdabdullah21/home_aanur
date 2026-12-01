@@ -34,13 +34,14 @@
                         "intro_text": "Take one discipline or all four. Every product we build ships accessible, blistering fast, and architected to be found on Google.",
                         "link_text": "Explore portfolio",
                         "link_url": {
-                            "url": "http://localhost:8885/work/"
+                            "url": "/#work"
                         },
                         "btn_text": "Start a project",
                         "btn_url": {
-                            "url": "http://localhost:8885/contact/"
+                            "url": "/contact/"
                         },
-                        "show_video": "no"
+                        "show_video": "no",
+                        "studio_badge": "What we do \u00b7 4 Core Disciplines"
                     }
                 }
             ]
@@ -112,7 +113,7 @@
                                 "tags": "Figma, Design Tokens, User Journey, Prototyping, WCAG AA",
                                 "fallback_image_name": "ds.jpg",
                                 "link": {
-                                    "url": "http://localhost:8885/services/ui-ux-design/"
+                                    "url": "/services/ui-ux-design/"
                                 }
                             },
                             {
@@ -121,9 +122,9 @@
                                 "title": "WordPress & Webflow Development",
                                 "description": "Scalable, accessible web engineering. Bespoke themes, clean semantic markup, headless architectures, and lightning-fast load times.",
                                 "tags": "WordPress, Webflow, PHP 8.4, Tailwind, REST API",
-                                "fallback_image_name": "wp.jpg",
+                                "fallback_image_name": "web.jpg",
                                 "link": {
-                                    "url": "http://localhost:8885/services/web-development/"
+                                    "url": "/services/wordpress-development/"
                                 }
                             },
                             {
@@ -132,9 +133,9 @@
                                 "title": "Flutter Mobile Engineering",
                                 "description": "Cross-platform iOS and Android apps with 60fps native performance, reactive state management, and unified codebase efficiency.",
                                 "tags": "Flutter, Dart, Clean Architecture, Bloc/Riverpod, Offline First",
-                                "fallback_image_name": "flutter.jpg",
+                                "fallback_image_name": "mobile.jpg",
                                 "link": {
-                                    "url": "http://localhost:8885/services/flutter-apps/"
+                                    "url": "/services/flutter-app-development/"
                                 }
                             },
                             {
@@ -145,7 +146,7 @@
                                 "tags": "Schema.org, INP/LCP/CLS, Crawl Optimization, Indexing",
                                 "fallback_image_name": "seo.jpg",
                                 "link": {
-                                    "url": "http://localhost:8885/services/technical-seo/"
+                                    "url": "/services/technical-seo/"
                                 }
                             }
                         ]
@@ -260,7 +261,7 @@
                         "label_text": "Client Feedback on Our Services",
                         "main_quote": "\"Aanur designed our fintech app in Figma and delivered the Flutter codebase two weeks ahead of schedule. Their team has zero translation loss between design and code.\"",
                         "client_name": "Marcus Vance",
-                        "client_role": "Founder & CEO, Ledgerly \u00b7 United States",
+                        "client_role": "Founder & CEO, Fieldnote \u00b7 United States",
                         "client_initials": "MV"
                     }
                 }
@@ -286,7 +287,7 @@
                                 "_id": "f1",
                                 "question": "Can we hire you for just one service (e.g. Flutter or SEO)?",
                                 "answer": "Yes. While many clients partner with us across all four disciplines for complete product delivery, each discipline can be contracted independently.",
-                                "is_open": "yes"
+                                "is_open": "no"
                             },
                             {
                                 "_id": "f2",

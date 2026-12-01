@@ -400,6 +400,59 @@ function aanur_setup_subpages_elementor() {
 add_action( 'init', 'aanur_setup_subpages_elementor' );
 
 /**
+ * Upgrade stale subpages whose Elementor data still contains localhost URLs,
+ * broken legacy image filenames (wp.jpg/flutter.jpg), or old service slugs.
+ */
+function aanur_upgrade_subpages_elementor_v2() {
+	if ( get_option( 'aanur_subpages_elementor_synced_v2' ) ) {
+		return;
+	}
+
+	$subpages = array(
+		'services' => 'template-services.php',
+		'work'     => 'template-work.php',
+		'about'    => 'template-about.php',
+		'process'  => 'template-process.php',
+		'pricing'  => 'template-pricing.php',
+		'contact'  => 'template-contact.php',
+	);
+
+	foreach ( $subpages as $slug => $tpl ) {
+		$page = get_page_by_path( $slug );
+		if ( ! $page || 'page' !== $page->post_type ) {
+			continue;
+		}
+
+		$raw = get_post_meta( $page->ID, '_elementor_data', true );
+		$needs_upgrade = is_string( $raw ) && (
+			str_contains( $raw, 'localhost:8885' )
+			|| str_contains( $raw, '/services/web-development/' )
+			|| str_contains( $raw, '/services/flutter-apps/' )
+			|| str_contains( $raw, 'wp.jpg' )
+			|| str_contains( $raw, 'flutter.jpg' )
+			|| str_contains( $raw, 'Ledgerly' )
+		);
+
+		if ( $needs_upgrade ) {
+			$json_file = AANUR_DIR . '/demo/' . $slug . '.json';
+			if ( file_exists( $json_file ) ) {
+				$data = json_decode( (string) file_get_contents( $json_file ), true );
+				if ( ! empty( $data['content'] ) && is_array( $data['content'] ) ) {
+					update_post_meta( $page->ID, '_wp_page_template', $tpl );
+					update_post_meta( $page->ID, '_elementor_data', wp_slash( wp_json_encode( $data['content'] ) ) );
+					delete_post_meta( $page->ID, '_elementor_element_cache' );
+					delete_post_meta( $page->ID, '_elementor_css' );
+					clean_post_cache( $page->ID );
+				}
+			}
+		}
+	}
+
+	update_option( 'aanur_subpages_elementor_synced_v2', 1 );
+}
+add_action( 'init', 'aanur_upgrade_subpages_elementor_v2', 26 );
+
+/**
  * Canonical 301 Redirects & 404 Fallback routing for audit compliance
  */
 add_action( 'template_redirect', function() {
@@ -584,6 +637,18 @@ function aanur_get_seo_context() {
 	} elseif ( is_page_template( 'template-pricing.php' ) ) {
 		$title = 'Pricing & Sprint Engagements | Aanur Studio';
 		$desc  = 'Transparent fixed-scope sprints, full product builds, and dedicated engineering retainers from Aanur Studio with 100% source code ownership.';
+	} elseif ( is_page_template( 'template-work.php' ) ) {
+		$title = 'Selected Work & Case Studies | Aanur Studio';
+		$desc  = 'Explore client launches built by Aanur Studio across SaaS dashboards, DTC stores, hospitality booking platforms, and high-speed SEO builds.';
+	} elseif ( is_page_template( 'template-case-study.php' ) ) {
+		$title = 'Audit Shortcut Case Study — Compliance SaaS | Aanur Studio';
+		$desc  = 'How Aanur Studio unified product design, fast web engineering, and technical SEO for Audit Shortcut—driving +185% demo conversions and 1.2s LCP.';
+	} elseif ( is_page_template( 'template-process.php' ) ) {
+		$title = '4-Stage Sprint Delivery Process | Aanur Studio';
+		$desc  = 'Align, design, build, and grow: see how Aanur Studio delivers weekly recorded staging demos, direct Slack collaboration, and full IP handover.';
+	} elseif ( is_home() ) {
+		$title = 'Insights on UI/UX, WordPress, Flutter & SEO | Aanur Studio';
+		$desc  = 'Engineering benchmarks, Figma design system notes, Core Web Vitals breakdowns, and SEO guides written directly by the makers at Aanur Studio.';
 	} elseif ( is_404() ) {
 		$title = 'Page Not Found | Aanur Studio';
 		$desc  = 'The requested page could not be found. Browse Aanur Studio services, selected client work, or start a discovery call.';
@@ -593,9 +658,10 @@ function aanur_get_seo_context() {
 		$desc  = 'Search results across Aanur Studio services, case studies, and engineering guides.';
 		$url   = get_search_link();
 	} elseif ( is_singular() ) {
-		$title   = get_the_title() . ' | ' . $brand;
+		$title   = get_the_title() . ' | Aanur Studio';
 		$excerpt = get_the_excerpt();
-		$desc    = $excerpt ? wp_strip_all_tags( $excerpt ) : 'Insights, case studies, and engineering guides from Aanur Studio.';
+		$raw_cnt = $excerpt ? $excerpt : get_post_field( 'post_content', get_queried_object_id() );
+		$desc    = $raw_cnt ? wp_strip_all_tags( strip_shortcodes( $raw_cnt ) ) : 'Insights, case studies, and engineering guides from Aanur Studio.';
 		if ( has_post_thumbnail() ) {
 			$thumb = get_the_post_thumbnail_url( null, 'large' );
 			if ( $thumb ) {
@@ -603,7 +669,7 @@ function aanur_get_seo_context() {
 			}
 		}
 	} else {
-		$title = is_archive() ? get_the_archive_title() . ' | ' . $brand : $brand;
+		$title = is_archive() ? get_the_archive_title() . ' | Aanur Studio' : 'Aanur Studio | UI/UX, WordPress, Flutter & Technical SEO';
 		$desc  = get_bloginfo( 'description' ) ?: 'Aanur Studio — Product design, WordPress, Flutter apps, and technical SEO.';
 		$url   = home_url( add_query_arg( array() ) );
 	}

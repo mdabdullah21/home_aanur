@@ -34,13 +34,14 @@
                         "intro_text": "Fixed-scope pricing for defined project builds, and predictable monthly retainers for scaling teams. Rates in USD with clear milestone delivery.",
                         "link_text": "Read our process",
                         "link_url": {
-                            "url": "http://localhost:8885/process/"
+                            "url": "/process/"
                         },
                         "btn_text": "Request a proposal",
                         "btn_url": {
-                            "url": "http://localhost:8885/contact/"
+                            "url": "/contact/"
                         },
-                        "show_video": "no"
+                        "show_video": "no",
+                        "studio_badge": "Engagement Models \u00b7 USD"
                     }
                 }
             ]
@@ -70,7 +71,7 @@
                                 "features": "Complete Figma design system tokens\nClickable high-fidelity interactive prototype\nClean production code or technical SEO audit\nFull IP ownership and Git repository transfer\n30 days post-launch support & bug warranty",
                                 "btn_text": "Book Sprint",
                                 "btn_url": {
-                                    "url": "http://localhost:8885/contact/"
+                                    "url": "/contact/"
                                 },
                                 "is_highlighted": "no"
                             },
@@ -83,7 +84,7 @@
                                 "features": "Dedicated senior UI/UX designer & engineer\nContinuous feature development & code review\nDirect Slack/Discord access & daily standups\nBi-weekly sprint releases & demo walk-throughs\nPriority roadmap turnaround & zero overhead",
                                 "btn_text": "Start Retainer",
                                 "btn_url": {
-                                    "url": "http://localhost:8885/contact/"
+                                    "url": "/contact/"
                                 },
                                 "is_highlighted": "yes"
                             },
@@ -96,7 +97,7 @@
                                 "features": "Multi-platform Flutter iOS/Android & Web\nEnterprise headless WordPress / Next.js\nComprehensive WCAG 2.2 AA compliance\nGlobal technical SEO and Schema architecture\nCustom SLA and dedicated technical director",
                                 "btn_text": "Contact Us",
                                 "btn_url": {
-                                    "url": "http://localhost:8885/contact/"
+                                    "url": "/contact/"
                                 },
                                 "is_highlighted": "no"
                             }
@@ -163,7 +164,7 @@
                                 "_id": "f1",
                                 "question": "How are milestone payments structured?",
                                 "answer": "For fixed-scope sprints: 50% upfront deposit and 50% upon final delivery and acceptance. For monthly retainers: billed at the beginning of each 30-day cycle with no long-term lock-in.",
-                                "is_open": "yes"
+                                "is_open": "no"
                             },
                             {
                                 "_id": "f2",

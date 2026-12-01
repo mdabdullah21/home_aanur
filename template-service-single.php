@@ -3,8 +3,8 @@
  * Template Name: Aanur Single Service (SEO & Reviews)
  * Template Post Type: page
  *
- * Designed for dedicated, SEO-optimized individual service pages
- * featuring Schema.org JSON-LD, aggregate rating displays, and interactive review submissions.
+ * Senior Editorial Light design for individual service pages
+ * with Schema.org JSON-LD, browser-framed case proof, verified reviews & FAQs.
  *
  * @package Aanur
  */
@@ -33,47 +33,53 @@ $reviews_data = aanur_get_service_reviews( get_the_ID(), $slug );
 aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 ?>
 
-<div class="aanur-page-shell aanur-single-service-shell">
+<main id="primary" class="aanur-light-main">
 
-	<!-- Hero Header -->
-	<header class="aanur-page-hero aanur-service-hero">
+	<!-- 1. Senior Editorial Service Hero -->
+	<header class="aanur-sub-hero">
 		<div class="wrap">
 			<?php aanur_breadcrumbs(); ?>
 
-			<div class="g12" style="align-items: end; margin-top: 20px;">
-				<div class="c8">
-					<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px;">
-						<span class="label" style="color: #C2410C; font-size: 14px;"><?php echo wp_kses_post( $service['hero_badge'] ); ?></span>
-						<span style="color: #D3D1CA;">&bull;</span>
-						<!-- Aggregate Star Badge -->
-						<a href="#reviews" class="aanur-rating-pill">
-							<span class="aanur-stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+			<div class="aanur-sub-hero-top">
+				<div style="flex: 2 1 480px;">
+					<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 16px;">
+						<span class="aanur-sub-eyebrow" style="margin-bottom: 0;">
+							<span class="aanur-sub-eyebrow-dot"></span>
+							<?php echo wp_kses_post( $service['hero_badge'] ); ?>
+						</span>
+						<a href="#reviews" class="aanur-rating-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4E3DE; min-height: 44px; text-decoration: none; color: #0B0D12;">
+							<span style="color: #E8461A; font-size: 15px;" aria-hidden="true">&#9733;</span>
 							<strong style="font-size: 14px;"><?php echo esc_html( $reviews_data['average'] ); ?></strong>
-							<span style="font-size: 14px;">(<?php echo esc_html( $reviews_data['total'] ); ?> reviews)</span>
+							<span style="font-size: 14px; color: #4A4F5C;">(<?php echo esc_html( $reviews_data['total'] ); ?> reviews)</span>
 						</a>
 					</div>
 
-					<h1 class="aanur-page-hero-title">
-						<?php echo esc_html( $service['title'] ); ?>
+					<h1 class="aanur-sub-hero-title" style="max-width: 14ch;">
+						<?php echo esc_html( rtrim( $service['title'], '.' ) ); ?><span style="color: #C2410C;">.</span>
 					</h1>
 
-					<p class="aanur-page-hero-desc" style="font-size: 19px; max-width: 760px; margin-top: 18px;">
+					<p class="aanur-sub-lead" style="margin-top: 24px; max-width: 60ch;">
 						<?php echo esc_html( $service['lead'] ); ?>
 					</p>
 				</div>
 
-				<div class="c4 aanur-service-hero-actions">
-					<div class="aanur-service-cta-card">
-						<span class="label" style="margin-bottom: 8px; display: block;"><?php esc_html_e( 'Have a project?', 'aanur' ); ?></span>
-						<p style="font-size: 14px; color: var(--aanur-muted); line-height: 1.5; margin: 0 0 18px;">
-							<?php esc_html_e( 'Speak directly with our product lead. We provide fixed-scope sprint roadmaps within 24 hours.', 'aanur' ); ?>
+				<div class="aanur-sub-hero-rail">
+					<div class="aanur-light-card">
+						<span style="font-size: 14px; font-weight: 600; color: #C2410C; display: block; margin-bottom: 8px;">
+							<?php esc_html_e( 'Fixed-Scope Sprint', 'aanur' ); ?>
+						</span>
+						<h2 class="d" style="margin: 0 0 10px; font-size: 22px; font-weight: 700; color: #0B0D12;">
+							<?php esc_html_e( 'Direct senior maker access', 'aanur' ); ?>
+						</h2>
+						<p style="font-size: 15px; color: #4A4F5C; line-height: 1.6; margin: 0 0 20px;">
+							<?php esc_html_e( 'Speak directly with our product lead. Receive a scoped timeline and architecture roadmap within 24 hours.', 'aanur' ); ?>
 						</p>
-						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn" style="width: 100%; text-align: center;">
-							<?php esc_html_e( 'Book a discovery call', 'aanur' ); ?> &rarr;
-						</a>
-						<div style="margin-top: 12px; text-align: center;">
-							<a href="#reviews" class="link" style="font-size: 13px;">
-								<?php esc_html_e( 'View client reviews', 'aanur' ); ?> &darr;
+						<div style="display: flex; flex-direction: column; gap: 10px;">
+							<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light" style="width: 100%;">
+								<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
+							</a>
+							<a href="#reviews" class="aanur-btn-outline-light" style="width: 100%;">
+								<?php esc_html_e( 'Read verified client reviews ↓', 'aanur' ); ?>
 							</a>
 						</div>
 					</div>
@@ -82,247 +88,230 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 		</div>
 	</header>
 
-	<!-- Deliverables Breakdown -->
-	<section class="wrap aanur-service-deliverables-section" style="margin-top: 72px;">
-		<div class="g12" style="align-items: end; margin-bottom: 40px;">
-			<div class="c8">
-				<p class="label"><?php esc_html_e( 'Core Deliverables', 'aanur' ); ?></p>
-				<h2 class="aanur-section-heading"><?php esc_html_e( 'What we build &amp; ship.', 'aanur' ); ?></h2>
+	<!-- 2. Core Deliverables Grid -->
+	<section class="wrap" style="margin-top: 80px;" aria-label="<?php esc_attr_e( 'Core Deliverables', 'aanur' ); ?>">
+		<div class="aanur-section-head-split">
+			<div>
+				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Core Deliverables', 'aanur' ); ?></span>
+				<h2 class="aanur-section-display" style="margin-top: 8px;">
+					<?php esc_html_e( 'What we build &amp; ship', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+				</h2>
 			</div>
-			<div class="c4">
-				<p style="color: var(--aanur-muted); font-size: 15px; margin: 0;">
-					<?php echo esc_html( $service['description'] ); ?>
-				</p>
-			</div>
+			<p style="margin: 0; max-width: 48ch; font-size: 16px; color: #4A4F5C; line-height: 1.6;">
+				<?php echo esc_html( $service['description'] ); ?>
+			</p>
 		</div>
 
-		<div class="g12 aanur-deliverables-grid">
-			<?php foreach ( $service['deliverables'] as $idx => $deliv ) : ?>
-			<div class="c4 aanur-deliverable-item-card">
-				<span class="aanur-deliverable-check">&#10003;</span>
-				<p class="aanur-deliverable-text"><?php echo esc_html( $deliv ); ?></p>
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+			<?php foreach ( $service['deliverables'] as $idx => $deliv ) :
+				$num = str_pad( (string) ( $idx + 1 ), 2, '0', STR_PAD_LEFT );
+			?>
+			<div class="aanur-light-card" style="padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+				<div style="display: flex; align-items: center; justify-content: space-between;">
+					<span style="font-size: 14px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $num ); ?></span>
+					<span style="color: #166534; font-weight: 700; font-size: 16px;" aria-hidden="true">&#10003;</span>
+				</div>
+				<p style="margin: 0; font-size: 16px; font-weight: 600; color: #0B0D12; line-height: 1.5;">
+					<?php echo esc_html( $deliv ); ?>
+				</p>
 			</div>
 			<?php endforeach; ?>
 		</div>
 	</section>
 
-	<!-- Step-by-Step Delivery Process -->
-	<section class="wrap aanur-service-methodology-section" style="margin-top: 96px;">
-		<div class="aanur-tech-box">
-			<div class="g12" style="align-items: center; margin-bottom: 40px;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Methodology', 'aanur' ); ?></p>
-					<h2 class="aanur-section-heading"><?php esc_html_e( 'How we execute this discipline.', 'aanur' ); ?></h2>
+	<!-- 3. Signature Dark Contrast Methodology Band -->
+	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Execution Methodology', 'aanur' ); ?>">
+		<div class="aanur-dark-band">
+			<div class="aanur-section-head-split" style="margin-bottom: 40px;">
+				<div>
+					<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'Methodology', 'aanur' ); ?></span>
+					<h2 class="d" style="margin: 8px 0 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.05; color: #F4F3EF;">
+						<?php esc_html_e( 'How we execute this discipline', 'aanur' ); ?><span style="color: #E8461A;">.</span>
+					</h2>
 				</div>
-				<div class="c4">
-					<p style="color: var(--aanur-muted); font-size: 15px; margin: 0;">
-						<?php esc_html_e( 'A disciplined, 4-step framework with weekly demos and transparent Notion roadmaps.', 'aanur' ); ?>
-					</p>
-				</div>
+				<p style="margin: 0; max-width: 44ch; font-size: 15px; color: #AEB7C8; line-height: 1.6;">
+					<?php esc_html_e( 'A four-phase cadence with weekly recorded demos, shared Notion milestones, and clean handoff.', 'aanur' ); ?>
+				</p>
 			</div>
 
-			<div class="g12 aanur-service-process-grid">
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
 				<?php foreach ( $service['process'] as $prc ) : ?>
-				<div class="c3 aanur-service-process-card">
-					<span class="aanur-process-step-num"><?php echo esc_html( $prc['step'] ); ?></span>
-					<h3 class="aanur-process-step-title"><?php echo esc_html( $prc['title'] ); ?></h3>
-					<p class="aanur-process-step-desc"><?php echo esc_html( $prc['desc'] ); ?></p>
+				<div class="aanur-dark-band-surface">
+					<span style="font-size: 14px; font-weight: 700; color: #E8461A;"><?php echo esc_html( $prc['step'] ); ?></span>
+					<h3 class="d" style="margin: 12px 0 10px; font-size: 20px; font-weight: 700; color: #F4F3EF;">
+						<?php echo esc_html( $prc['title'] ); ?>
+					</h3>
+					<p style="margin: 0; font-size: 15px; color: #AEB7C8; line-height: 1.6;">
+						<?php echo esc_html( $prc['desc'] ); ?>
+					</p>
 				</div>
 				<?php endforeach; ?>
 			</div>
 
-			<!-- Tech Tools Strip -->
-			<div style="margin-top: 48px; padding-top: 28px; border-top: 1px solid #E4E3DE; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-				<span class="label"><?php esc_html_e( 'Specialized Tooling:', 'aanur' ); ?></span>
+			<div style="margin-top: 36px; padding-top: 28px; border-top: 1px solid #262A35; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+				<span style="font-size: 14px; font-weight: 600; color: #AEB7C8;"><?php esc_html_e( 'Core Stack &amp; Tooling:', 'aanur' ); ?></span>
 				<div style="display: flex; gap: 10px; flex-wrap: wrap;">
 					<?php foreach ( $service['tools'] as $tool ) : ?>
-					<span class="tag"><?php echo esc_html( $tool ); ?></span>
+					<span style="font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid #343946; color: #F4F3EF; background: #12151C;">
+						<?php echo esc_html( $tool ); ?>
+					</span>
 					<?php endforeach; ?>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Relevant Case Studies -->
+	<!-- 4. Proof of Craft (Browser Mockup Cards matching Homepage) -->
 	<?php if ( ! empty( $service['case_studies'] ) ) : ?>
-	<section class="wrap aanur-service-cases-section" style="margin-top: 96px;">
-		<div class="aanur-section-header-flex" style="margin-bottom: 36px;">
+	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Featured Client Work', 'aanur' ); ?>">
+		<div class="aanur-section-head-split">
 			<div>
-				<p class="label"><?php esc_html_e( 'Proof of Craft', 'aanur' ); ?></p>
-				<h2 class="aanur-section-heading"><?php esc_html_e( 'Case studies featuring this service.', 'aanur' ); ?></h2>
+				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Proof of Craft', 'aanur' ); ?></span>
+				<h2 class="aanur-section-display" style="margin-top: 8px;">
+					<?php esc_html_e( 'Live launches from this discipline', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+				</h2>
 			</div>
-			<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="link">
-				<?php esc_html_e( 'View all work', 'aanur' ); ?> &rarr;
+			<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A;">
+				<?php esc_html_e( 'View all selected work →', 'aanur' ); ?>
 			</a>
 		</div>
 
-		<div class="g12 aanur-service-cases-grid">
-			<?php foreach ( $service['case_studies'] as $cs ) : ?>
-			<div class="c6 aanur-work-card aanur-work-card-compact">
-				<div class="aanur-work-media-wrap" style="height: 340px; background: #EDECE6;">
-					<img src="<?php echo esc_url( AANUR_URI . '/assets/images/' . $cs['img'] ); ?>" 
-					     alt="<?php echo esc_attr( $cs['title'] ); ?>" 
-					     loading="lazy" width="800" height="500">
-					<span class="aanur-work-badge"><?php echo esc_html( $cs['tag'] ); ?></span>
+		<div class="aanur-light-work-grid">
+			<?php foreach ( $service['case_studies'] as $cs ) :
+				$cs_url      = ! empty( $cs['url'] ) ? $cs['url'] : aanur_section_url( 'work', '#work' );
+				$is_external = ! empty( $cs['external'] );
+				$target_attr = $is_external ? ' target="_blank" rel="noopener noreferrer"' : '';
+				$badge_host  = wp_parse_url( $cs_url, PHP_URL_HOST ) ?: 'aanur.com';
+			?>
+			<article class="aanur-light-work-card">
+				<a href="<?php echo esc_url( $cs_url ); ?>"<?php echo $target_attr; ?> class="aanur-case-mockup-frame" aria-label="<?php echo esc_attr( $cs['title'] ); ?>">
+					<div class="aanur-case-browser-bar">
+						<span class="aanur-case-dot dot-red"></span>
+						<span class="aanur-case-dot dot-yellow"></span>
+						<span class="aanur-case-dot dot-green"></span>
+						<span class="aanur-case-url-badge"><?php echo esc_html( $badge_host ); ?></span>
+						<span class="aanur-case-external-icon">&#8599;</span>
+					</div>
+					<div class="aanur-case-scroll-viewport">
+						<img src="<?php echo esc_url( AANUR_URI . '/assets/images/' . $cs['img'] ); ?>"
+						     alt="<?php echo esc_attr( $cs['title'] . ' — ' . $cs['desc'] ); ?>"
+						     class="aanur-case-scroll-img"
+						     loading="lazy"
+						     decoding="async"
+						     width="800"
+						     height="2400">
+						<div class="aanur-case-scroll-hint">
+							<span><?php esc_html_e( 'Hover to scroll', 'aanur' ); ?></span> &darr;
+						</div>
+					</div>
+				</a>
+				<div class="aanur-case-meta">
+					<div style="flex: 1; min-width: 240px;">
+						<a href="<?php echo esc_url( $cs_url ); ?>"<?php echo $target_attr; ?> style="text-decoration: none; color: inherit;">
+							<span class="d aanur-case-title"><?php echo esc_html( $cs['title'] ); ?></span>
+						</a>
+						<span class="aanur-case-desc"><?php echo esc_html( $cs['desc'] ); ?></span>
+					</div>
+					<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+						<span class="tag"><?php echo esc_html( $cs['tag'] ); ?></span>
+					</div>
 				</div>
-				<div class="aanur-work-content-col" style="padding: 24px 0 0;">
-					<h3 class="aanur-work-title" style="font-size: 26px;">
-						<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>"><?php echo esc_html( $cs['title'] ); ?></a>
-					</h3>
-					<p class="aanur-work-tagline" style="margin-bottom: 16px;">
-						<?php echo esc_html( $cs['desc'] ); ?>
-					</p>
-					<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" class="link">
-						<?php esc_html_e( 'Read full case study', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
-			</div>
+			</article>
 			<?php endforeach; ?>
 		</div>
 	</section>
 	<?php endif; ?>
 
-	<!-- =====================================================================
-	     REVIEWS & RATINGS HUB (Schema.org / Review Display / Review Submit)
-	     ===================================================================== -->
-	<section id="reviews" class="wrap aanur-reviews-hub-section" style="margin-top: 120px;">
-		<div class="aanur-reviews-container">
+	<!-- 5. Verified Client Reviews Hub -->
+	<section id="reviews" class="wrap aanur-reviews-hub-section" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Client Reviews', 'aanur' ); ?>">
+		<div class="aanur-section-head-split">
+			<div>
+				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Verified Client Feedback', 'aanur' ); ?></span>
+				<h2 class="aanur-section-display" style="margin-top: 8px;">
+					<?php printf( esc_html__( 'Reviews for %s', 'aanur' ), esc_html( $service['title'] ) ); ?><span style="color: #C2410C;">.</span>
+				</h2>
+			</div>
+			<button type="button" class="aanur-btn-outline-light aanur-open-review-modal-btn" aria-haspopup="dialog" aria-controls="aanur-review-modal">
+				<span style="color: #E8461A;">&#9733;</span> <?php esc_html_e( 'Write a client review', 'aanur' ); ?>
+			</button>
+		</div>
 
-			<!-- Section Header -->
-			<div class="g12" style="align-items: end; margin-bottom: 48px;">
-				<div class="c8">
-					<p class="label" style="color: var(--aanur-gradient-end);"><?php esc_html_e( 'Verified Client Feedback', 'aanur' ); ?></p>
-					<h2 class="aanur-section-heading">
-						<?php printf( esc_html__( 'Client reviews for %s', 'aanur' ), esc_html( $service['title'] ) ); ?>
-					</h2>
+		<!-- Aggregate Score & Rating Breakdown -->
+		<div class="aanur-light-card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; align-items: center;">
+			<div>
+				<div style="display: flex; align-items: baseline; gap: 10px;">
+					<span class="d" style="font-size: 56px; font-weight: 700; line-height: 1; color: #0B0D12;"><?php echo esc_html( $reviews_data['average'] ); ?></span>
+					<span style="font-size: 18px; color: #4A4F5C; font-weight: 600;">/ 5.0</span>
 				</div>
-				<div class="c4" style="text-align: right;">
-					<button type="button" class="btn aanur-open-review-modal-btn" aria-haspopup="dialog" aria-controls="aanur-review-modal">
-						<span style="color: #FBBF24; margin-right: 4px;">&#9733;</span> <?php esc_html_e( 'Write a Client Review', 'aanur' ); ?>
-					</button>
+				<div style="color: #E8461A; font-size: 20px; margin: 10px 0;" aria-label="<?php printf( esc_attr__( 'Rated %s out of 5 stars', 'aanur' ), esc_attr( $reviews_data['average'] ) ); ?>">
+					&#9733;&#9733;&#9733;&#9733;&#9733;
 				</div>
+				<p style="margin: 0; font-size: 15px; color: #4A4F5C; line-height: 1.6;">
+					<?php printf( esc_html__( 'Based on %s verified client engagements across the US, UK, Canada, Australia &amp; Europe.', 'aanur' ), '<strong style="color: #0B0D12;">' . esc_html( $reviews_data['total'] ) . '</strong>' ); ?>
+				</p>
 			</div>
 
-			<!-- Aggregate Score & Star Breakdown Card -->
-			<div class="aanur-aggregate-rating-card g12">
-				<div class="c4 aanur-score-column">
-					<div class="aanur-big-rating-number">
-						<?php echo esc_html( $reviews_data['average'] ); ?>
-						<span class="aanur-score-scale">/ 5.0</span>
-					</div>
-					<div class="aanur-stars-row" aria-label="<?php printf( esc_attr__( 'Rated %s out of 5 stars', 'aanur' ), esc_attr( $reviews_data['average'] ) ); ?>">
-						<span class="aanur-stars-gold-lg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-					</div>
-					<p class="aanur-verified-summary-note">
-						<?php printf( esc_html__( 'Based on %s verified client engagements across the US, UK, Canada, Australia & Europe.', 'aanur' ), '<strong>' . esc_html( $reviews_data['total'] ) . '</strong>' ); ?>
-					</p>
-					<div class="aanur-verified-badge-row">
-						<span class="aanur-shield-icon">&#10003;</span>
-						<span><?php esc_html_e( '100% Verified Founder & Leadership Reviews', 'aanur' ); ?></span>
-					</div>
-				</div>
-
-				<div class="c8 aanur-breakdown-column">
-					<h3 style="font-size: 16px; font-weight: 600; color: var(--aanur-cream); margin: 0 0 16px;">
-						<?php esc_html_e( 'Rating Breakdown', 'aanur' ); ?>
-					</h3>
-
-					<div class="aanur-rating-bars-list">
-						<?php for ( $star = 5; $star >= 1; $star-- ) : 
-							$pct = isset( $reviews_data['breakdown'][ $star ] ) ? $reviews_data['breakdown'][ $star ] : 0;
-						?>
-						<div class="aanur-rating-bar-row">
-							<span class="aanur-bar-star-label"><?php echo esc_html( $star ); ?> <?php esc_html_e( 'Stars', 'aanur' ); ?></span>
-							<div class="aanur-bar-track">
-								<div class="aanur-bar-fill" style="width: <?php echo esc_attr( $pct ); ?>%;"></div>
-							</div>
-							<span class="aanur-bar-percent"><?php echo esc_html( $pct ); ?>%</span>
+			<div>
+				<h3 style="font-size: 16px; font-weight: 600; color: #0B0D12; margin: 0 0 16px;">
+					<?php esc_html_e( 'Rating Breakdown', 'aanur' ); ?>
+				</h3>
+				<div class="aanur-rating-bars-list">
+					<?php for ( $star = 5; $star >= 1; $star-- ) :
+						$pct = isset( $reviews_data['breakdown'][ $star ] ) ? $reviews_data['breakdown'][ $star ] : 0;
+					?>
+					<div class="aanur-rating-bar-row">
+						<span class="aanur-bar-star-label" style="font-size: 14px; color: #0B0D12;"><?php echo esc_html( $star ); ?> <?php esc_html_e( 'Stars', 'aanur' ); ?></span>
+						<div class="aanur-bar-track" style="background: #EDECE6;">
+							<div class="aanur-bar-fill" style="width: <?php echo esc_attr( $pct ); ?>%; background: #E8461A;"></div>
 						</div>
-						<?php endfor; ?>
+						<span class="aanur-bar-percent" style="font-size: 14px; color: #4A4F5C;"><?php echo esc_html( $pct ); ?>%</span>
 					</div>
+					<?php endfor; ?>
 				</div>
 			</div>
+		</div>
 
-			<!-- Reviews Listing Grid -->
-			<div class="aanur-reviews-listing-grid g12" style="margin-top: 48px;">
-				<?php foreach ( $reviews_data['reviews'] as $rev ) : ?>
-				<article class="c6 aanur-review-item-card">
-					<div class="aanur-review-card-top">
-						<div class="aanur-reviewer-avatar">
-							<?php echo esc_html( $rev['initials'] ); ?>
-						</div>
-						<div class="aanur-reviewer-meta">
-							<div style="display: flex; align-items: center; gap: 8px;">
-								<strong class="aanur-reviewer-name"><?php echo esc_html( $rev['name'] ); ?></strong>
-								<span class="aanur-verified-pill">&#10003; <?php esc_html_e( 'Verified Client', 'aanur' ); ?></span>
-							</div>
-							<span class="aanur-reviewer-role">
-								<?php echo esc_html( $rev['role'] ); ?><?php if ( ! empty( $rev['company'] ) ) : ?> &middot; <?php echo esc_html( $rev['company'] ); ?><?php endif; ?>
-							</span>
-						</div>
+		<!-- Reviews Grid -->
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px;">
+			<?php foreach ( $reviews_data['reviews'] as $rev ) : ?>
+			<article class="aanur-light-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+				<div>
+					<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+						<span style="color: #E8461A; font-size: 15px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+						<span style="font-size: 14px; color: #4A4F5C;"><?php echo esc_html( $rev['date'] ); ?></span>
 					</div>
-
-					<div class="aanur-review-stars-row" style="margin: 16px 0 10px;">
-						<span class="aanur-stars-gold">
-							<?php
-							$rating_num = (int) $rev['rating'];
-							for ( $s = 0; $s < 5; $s++ ) {
-								echo ( $s < $rating_num ) ? '&#9733;' : '&#9734;';
-							}
-							?>
-						</span>
-						<span class="aanur-review-date"><?php echo esc_html( $rev['date'] ); ?></span>
-					</div>
-
-					<h4 class="aanur-review-title">
+					<h4 class="d" style="margin: 0 0 10px; font-size: 19px; font-weight: 700; color: #0B0D12; line-height: 1.3;">
 						&ldquo;<?php echo esc_html( $rev['title'] ); ?>&rdquo;
 					</h4>
-
-					<p class="aanur-review-content">
+					<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A3F4B;">
 						<?php echo esc_html( $rev['content'] ); ?>
 					</p>
+				</div>
 
-					<?php if ( ! empty( $rev['project'] ) ) : ?>
-					<div class="aanur-review-project-badge">
-						<span class="label" style="font-size: 14px;"><?php esc_html_e( 'Project:', 'aanur' ); ?></span>
-						<span><?php echo esc_html( $rev['project'] ); ?></span>
+				<div style="padding-top: 16px; border-top: 1px solid #E4E3DE; display: flex; align-items: center; gap: 12px;">
+					<div style="width: 40px; height: 40px; border-radius: 50%; background: #EDECE6; color: #0B0D12; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">
+						<?php echo esc_html( $rev['initials'] ); ?>
 					</div>
-					<?php endif; ?>
-				</article>
-				<?php endforeach; ?>
-			</div>
-
-			<!-- Compact Review Submission Callout Strip -->
-			<div class="aanur-reviews-cta-strip" style="margin-top: 48px;">
-				<div class="aanur-reviews-cta-content">
-					<div class="aanur-reviews-cta-icon">&#10022;</div>
 					<div>
-						<h4 style="margin: 0 0 4px; font-size: 16px; font-weight: 600; color: var(--aanur-cream);">
-							<?php esc_html_e( 'Have you partnered with Aanur Studio for this service?', 'aanur' ); ?>
-						</h4>
-						<p style="margin: 0; font-size: 14px; color: var(--aanur-muted); line-height: 1.5;">
-							<?php esc_html_e( 'Share your candid project outcomes and sprint experience. All reviews are cross-referenced with client engagement logs.', 'aanur' ); ?>
-						</p>
+						<strong style="display: block; font-size: 14px; color: #0B0D12;"><?php echo esc_html( $rev['name'] ); ?></strong>
+						<span style="display: block; font-size: 14px; color: #4A4F5C;">
+							<?php echo esc_html( $rev['role'] ); ?><?php if ( ! empty( $rev['company'] ) ) : ?> &middot; <?php echo esc_html( $rev['company'] ); ?><?php endif; ?>
+						</span>
 					</div>
 				</div>
-				<button type="button" class="btn aanur-open-review-modal-btn" aria-haspopup="dialog" aria-controls="aanur-review-modal">
-					<span style="color: #FBBF24; margin-right: 4px;">&#9733;</span> <?php esc_html_e( 'Submit Verified Review', 'aanur' ); ?>
-				</button>
-			</div>
-
+			</article>
+			<?php endforeach; ?>
 		</div>
 	</section>
 
-	<!-- Review Submission Modal Popup (Hidden by default, triggered via popup) -->
+	<!-- Review Submission Modal Popup -->
 	<div id="aanur-review-modal" class="aanur-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aanur-modal-title">
 		<div class="aanur-modal-overlay" data-close-modal></div>
 		<div class="aanur-modal-dialog">
-			
-			<!-- Modal Header -->
 			<div class="aanur-modal-header">
 				<div>
-					<span class="label" style="color: var(--aanur-gradient-end); font-size: 14px;"><?php esc_html_e( 'Share Your Experience', 'aanur' ); ?></span>
-					<h3 id="aanur-modal-title" style="font-size: 22px; font-weight: 600; color: var(--aanur-cream); margin: 4px 0 0; letter-spacing: -0.02em;">
+					<span class="label" style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Share Your Experience', 'aanur' ); ?></span>
+					<h3 id="aanur-modal-title" style="font-size: 22px; font-weight: 600; color: #0B0D12; margin: 4px 0 0; letter-spacing: -0.02em;">
 						<?php esc_html_e( 'Submit a Verified Client Review', 'aanur' ); ?>
 					</h3>
 				</div>
@@ -334,43 +323,27 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 				</button>
 			</div>
 
-			<!-- Modal Content -->
 			<div class="aanur-modal-body">
 				<div class="g12" style="gap: 28px;">
-					<!-- Left Info Sidebar -->
-					<div class="c4 aanur-submit-review-info" style="border-right: 1px solid var(--aanur-hairline); padding-right: 20px;">
-						<p style="color: var(--aanur-muted); font-size: 14px; line-height: 1.6; margin: 0 0 18px;">
+					<div class="c4 aanur-submit-review-info" style="border-right: 1px solid #E4E3DE; padding-right: 20px;">
+						<p style="color: #4A4F5C; font-size: 14px; line-height: 1.6; margin: 0 0 18px;">
 							<?php esc_html_e( 'Have you partnered with Aanur Studio for this service? We value your transparent feedback.', 'aanur' ); ?>
 						</p>
-
-						<div class="aanur-review-criteria-box" style="padding: 16px;">
-							<p class="label" style="color: var(--aanur-cream); margin-bottom: 8px; font-size: 14px;"><?php esc_html_e( 'Helpful Review Checklist:', 'aanur' ); ?></p>
-							<ul class="aanur-check-list" style="margin-top: 6px; font-size: 14px; line-height: 1.6;">
+						<div class="aanur-review-criteria-box" style="padding: 16px; background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 12px;">
+							<p class="label" style="color: #0B0D12; margin-bottom: 8px; font-size: 14px;"><?php esc_html_e( 'Helpful Review Checklist:', 'aanur' ); ?></p>
+							<ul class="aanur-check-list" style="margin-top: 6px; font-size: 14px; line-height: 1.6; color: #3A3F4B;">
 								<li>Tangible business outcomes &amp; metrics</li>
 								<li>Sprint demos &amp; asynchronous communication</li>
 								<li>Code quality, design fidelity &amp; reliability</li>
 							</ul>
 						</div>
-
-						<div style="margin-top: 18px; padding: 12px 14px; background: rgba(232, 70, 26, 0.08); border: 1px solid rgba(232, 70, 26, 0.25); border-radius: 12px;">
-							<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--aanur-cream);">
-								<span style="color: var(--aanur-gradient-end);">&#10003;</span>
-								<strong><?php esc_html_e( '100% Privacy Respected', 'aanur' ); ?></strong>
-							</div>
-							<p style="margin: 4px 0 0; font-size: 14px; color: var(--aanur-muted); line-height: 1.5;">
-								<?php esc_html_e( 'Your email is private and only used to match our client engagement roster.', 'aanur' ); ?>
-							</p>
-						</div>
 					</div>
 
-					<!-- Right Form Inputs -->
 					<div class="c8 aanur-submit-review-form-col">
 						<form class="aanur-ajax-review-form" method="post" action="#">
 							<input type="hidden" name="post_id" value="<?php echo esc_attr( get_the_ID() ); ?>">
-							
-							<!-- Interactive Star Rating Picker -->
 							<div class="aanur-form-group">
-								<label class="label" style="display: block; margin-bottom: 6px; color: var(--aanur-cream); font-size: 14px;">
+								<label class="label" style="display: block; margin-bottom: 6px; color: #0B0D12; font-size: 14px;">
 									<?php esc_html_e( 'Your Rating *', 'aanur' ); ?>
 								</label>
 								<div class="aanur-star-picker" role="radiogroup" aria-label="<?php esc_attr_e( 'Choose star rating', 'aanur' ); ?>">
@@ -384,7 +357,6 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 								<input type="hidden" name="rating" id="review-rating-input" value="5">
 							</div>
 
-							<!-- Author & Email -->
 							<div class="g12" style="margin-top: 14px;">
 								<div class="c6 aanur-field-wrap">
 									<label for="review-author" class="label" style="font-size: 14px;"><?php esc_html_e( 'Your Full Name *', 'aanur' ); ?></label>
@@ -396,7 +368,6 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 								</div>
 							</div>
 
-							<!-- Company & Role -->
 							<div class="g12" style="margin-top: 12px;">
 								<div class="c6 aanur-field-wrap">
 									<label for="review-company" class="label" style="font-size: 14px;"><?php esc_html_e( 'Company / Startup', 'aanur' ); ?></label>
@@ -408,61 +379,54 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 								</div>
 							</div>
 
-							<!-- Project Engagement -->
 							<div class="aanur-field-wrap" style="margin-top: 12px;">
 								<label for="review-project" class="label" style="font-size: 14px;"><?php esc_html_e( 'Project Name or Engagement Type', 'aanur' ); ?></label>
 								<input type="text" id="review-project" name="project_name" placeholder="e.g. Mobile MVP Launch or Design System" class="aanur-input">
 							</div>
 
-							<!-- Review Title -->
 							<div class="aanur-field-wrap" style="margin-top: 12px;">
 								<label for="review-title" class="label" style="font-size: 14px;"><?php esc_html_e( 'Review Headline *', 'aanur' ); ?></label>
 								<input type="text" id="review-title" name="title" required placeholder="<?php esc_attr_e( 'One sentence summarizing your experience...', 'aanur' ); ?>" class="aanur-input">
 							</div>
 
-							<!-- Review Body -->
 							<div class="aanur-field-wrap" style="margin-top: 12px;">
 								<label for="review-comment" class="label" style="font-size: 14px;"><?php esc_html_e( 'Detailed Review *', 'aanur' ); ?></label>
-								<textarea id="review-comment" name="comment" rows="3" required 
-								          placeholder="<?php esc_attr_e( 'How did Aanur Studio help your product? What were the standout results or communication strengths?', 'aanur' ); ?>" 
-								          class="aanur-textarea"></textarea>
+								<textarea id="review-comment" name="comment" rows="3" required placeholder="<?php esc_attr_e( 'How did Aanur Studio help your product? What were the standout results?', 'aanur' ); ?>" class="aanur-textarea"></textarea>
 							</div>
 
-							<div class="aanur-review-form-response" style="display: none;"></div>
+							<div class="aanur-review-form-response" role="status" aria-live="polite" style="display: none;"></div>
 
 							<div style="margin-top: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-								<button type="submit" class="btn">
-									<?php esc_html_e( 'Publish Verified Review', 'aanur' ); ?> &rarr;
+								<button type="submit" class="aanur-btn-primary-light">
+									<?php esc_html_e( 'Publish Verified Review →', 'aanur' ); ?>
 								</button>
-								<span style="font-size: 14px; color: var(--aanur-muted);">
-									<?php esc_html_e( 'Verified against client records &middot; No spam', 'aanur' ); ?>
+								<span style="font-size: 14px; color: #4A4F5C;">
+									<?php esc_html_e( 'Verified against client records · No spam', 'aanur' ); ?>
 								</span>
 							</div>
-
 						</form>
 					</div>
 				</div>
 			</div>
-
 		</div>
 	</div>
 
-	<!-- Service Specific FAQ -->
-	<section class="wrap aanur-services-faq-section" style="margin-top: 100px;">
-		<div class="g12">
-			<div class="c5">
-				<p class="label"><?php esc_html_e( 'Common Questions', 'aanur' ); ?></p>
-				<h2 class="aanur-section-heading">
-					<?php printf( esc_html__( 'Questions about %s', 'aanur' ), esc_html( $service['title'] ) ); ?>
+	<!-- 6. Service FAQ Accordion (Collapsed by default per audit) -->
+	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Service FAQ', 'aanur' ); ?>">
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px;">
+			<div>
+				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Common Questions', 'aanur' ); ?></span>
+				<h2 class="aanur-section-display" style="margin-top: 8px; font-size: clamp(32px, 3.8vw, 44px);">
+					<?php printf( esc_html__( 'Questions about %s', 'aanur' ), esc_html( $service['title'] ) ); ?><span style="color: #C2410C;">.</span>
 				</h2>
-				<p style="color: var(--aanur-muted); font-size: 15px; margin-top: 16px;">
-					<?php esc_html_e( 'Need clarification on roadmap timing or contract scoping? Talk to our lead maker.', 'aanur' ); ?>
+				<p style="margin: 16px 0 0; font-size: 16px; color: #4A4F5C; line-height: 1.6; max-width: 40ch;">
+					<?php esc_html_e( 'Need specifics on sprint timelines, handoff, or pricing? Ask our product lead directly.', 'aanur' ); ?>
 				</p>
 			</div>
 
-			<div class="c7 aanur-faq-accordion">
-				<?php foreach ( $service['faqs'] as $fidx => $fq ) : ?>
-				<details <?php echo ( $fidx === 0 ) ? 'open' : ''; ?>>
+			<div class="aanur-faq-accordion">
+				<?php foreach ( $service['faqs'] as $fq ) : ?>
+				<details>
 					<summary><?php echo esc_html( $fq['q'] ); ?></summary>
 					<p><?php echo esc_html( $fq['a'] ); ?></p>
 				</details>
@@ -471,29 +435,15 @@ aanur_render_service_jsonld( $service, $reviews_data, get_permalink() );
 		</div>
 	</section>
 
-	<!-- Bottom Discovery CTA -->
-	<section class="wrap aanur-bottom-cta" style="margin-top: 120px;">
-		<div class="aanur-bottom-cta-box">
-			<div class="g12" style="align-items: center;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Kick Off Your Project', 'aanur' ); ?></p>
-					<h2 class="aanur-bottom-cta-title">
-						<?php printf( esc_html__( 'Ready to build with our %s team?', 'aanur' ), esc_html( $service['title'] ) ); ?>
-					</h2>
-					<p class="aanur-bottom-cta-text">
-						<?php esc_html_e( 'Book a discovery session with our senior product and engineering leads. We provide fixed-scope sprint roadmaps within 24 hours.', 'aanur' ); ?>
-					</p>
-				</div>
-				<div class="c4 aanur-bottom-cta-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn">
-						<?php esc_html_e( 'Book a discovery call', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
+	<?php aanur_render_related_disciplines( $slug ); ?>
 
-</div>
+	<?php aanur_render_bottom_cta(
+		sprintf( __( 'Ready to ship with our %s team', 'aanur' ), $service['title'] ),
+		__( 'Book a 30-minute technical discovery call. Receive an actionable sprint scope within 24 hours.', 'aanur' ),
+		__( 'Kick off a sprint', 'aanur' )
+	); ?>
+
+</main>
 
 <?php
 }

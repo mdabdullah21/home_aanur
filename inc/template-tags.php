@@ -322,8 +322,8 @@ function aanur_get_service_config( $slug = '' ) {
 			),
 			'tools' => array( 'Figma', 'FigJam', 'Principle', 'Contrast WCAG', 'Maze', 'Lottie' ),
 			'case_studies' => array(
-				array( 'title' => 'Ledgerly', 'tag' => 'Fintech Treasury', 'desc' => 'Designed complete financial operating system, driving +340% MAU in 90 days.', 'img' => 'dash_light.jpg', 'url' => '/work/ledgerly/' ),
-				array( 'title' => 'Orbit Analytics', 'tag' => 'SaaS Data Viz', 'desc' => 'High-density cohort retention dashboards rendering in sub-100ms.', 'img' => 'dash_dark.jpg', 'url' => '/work/orbit/' ),
+				array( 'title' => 'Audit Shortcut', 'tag' => 'Compliance SaaS', 'desc' => 'Dashboard UI, design tokens & marketing architecture for automated audit workflows.', 'img' => 'case-studies/audit-shortcut.jpg', 'url' => 'https://auditshortcut.com', 'external' => true ),
+				array( 'title' => 'Aura Beauty & Spa', 'tag' => 'Booking UX', 'desc' => 'Calm service-booking interface engineered for mobile clarity and high conversion.', 'img' => 'case-studies/beauty-skincare.jpg', 'url' => 'https://aurabeautyspa.com', 'external' => true ),
 			),
 			'faqs' => array(
 				array( 'q' => 'What deliverables do you provide in Figma?', 'a' => 'You receive a complete, organized Figma file with atomic components, typography and color variables, responsive Auto Layout frames, interactive prototype states, and developer handoff notes.' ),
@@ -390,11 +390,11 @@ function aanur_get_service_config( $slug = '' ) {
 			),
 			'tools' => array( 'WordPress', 'Webflow', 'PHP 8.4', 'Next.js', 'Tailwind', 'Lighthouse' ),
 			'case_studies' => array(
-				array( 'title' => 'Fieldnote Studio', 'tag' => 'Marketing CMS', 'desc' => '98 Lighthouse score on mobile with custom Webflow interactions and CMS.', 'img' => 'web.jpg', 'url' => '/work/fieldnote/' ),
-				array( 'title' => 'Search Growth Retainer', 'tag' => 'SEO Architecture', 'desc' => 'Rebuilt WordPress core architecture, cutting average LCP to 1.2s.', 'img' => 'seo.jpg', 'url' => '/work/search-growth/' ),
+				array( 'title' => 'Golden Grove Co.', 'tag' => 'DTC & E-Commerce', 'desc' => 'High-speed editorial storefront engineered for sub-1.6s LCP and checkout flow.', 'img' => 'case-studies/golden-grove.jpg', 'url' => 'https://goldengrove.co', 'external' => true ),
+				array( 'title' => 'Electric Solution', 'tag' => 'WordPress Platform', 'desc' => 'Custom B2B/B2C service architecture with structured schema and lead funnels.', 'img' => 'case-studies/electrical-services.jpg', 'url' => 'https://electricsolution.io', 'external' => true ),
 			),
 			'faqs' => array(
-				array( 'q' => 'Do you use Elementor or pre-made themes?', 'a' => 'We build custom, bespoke WordPress themes engineered from scratch with clean PHP and native block support. This guarantees zero bloat and lightning-fast loading speeds.' ),
+				array( 'q' => 'Do you use Elementor or custom bespoke themes?', 'a' => 'We build custom lightweight PHP themes and clean, bloat-free Elementor widget architectures so your team gets visual editing flexibility without sacrificing sub-1.8s load speed.' ),
 				array( 'q' => 'Can our marketing team edit text and images easily?', 'a' => 'Yes. We configure intuitive Gutenberg block patterns and custom fields so anyone on your marketing team can publish new landing pages without writing code.' ),
 				array( 'q' => 'How do you guarantee Core Web Vitals?', 'a' => 'We self-host WOFF2 variable fonts, defer non-critical scripts, enforce strict aspect ratios to eliminate layout shifts (CLS = 0), and implement server-side page caching.' ),
 				array( 'q' => 'Can you migrate our existing site without losing SEO rankings?', 'a' => 'Yes. We extract and audit all existing URLs, map 1:1 301 redirects, replicate structured JSON-LD schema, and verify indexation in Google Search Console post-launch.' ),
@@ -458,8 +458,8 @@ function aanur_get_service_config( $slug = '' ) {
 			),
 			'tools' => array( 'Flutter 3.x', 'Dart', 'Firebase', 'SQLite', 'Bloc', 'Codemagic' ),
 			'case_studies' => array(
-				array( 'title' => 'Pulse Mobile', 'tag' => 'Fitness Coaching', 'desc' => '4.9 ★ App Store rating with 99.8% crash-free sessions across iOS and Android.', 'img' => 'mobile.jpg', 'url' => '/work/pulse/' ),
-				array( 'title' => 'Synthetix AI Copilot', 'tag' => 'Mobile Tooling', 'desc' => 'Cross-platform developer tooling with real-time streaming API client.', 'img' => 'code.jpg', 'url' => '/work/synthetix/' ),
+				array( 'title' => 'Colorado Roofing', 'tag' => 'Field & Mobile Web', 'desc' => 'Mobile-first inspection estimator and real-time job scheduling experience.', 'img' => 'case-studies/roofing-exterior.jpg', 'url' => 'https://coloradoroofing.com', 'external' => true ),
+				array( 'title' => 'Magical Forest Resort', 'tag' => 'Booking & App UX', 'desc' => 'Seamless mobile reservation flow and real-time cabin availability UX.', 'img' => 'case-studies/magical-resort.jpg', 'url' => 'https://magicalforestresort.com', 'external' => true ),
 			),
 			'faqs' => array(
 				array( 'q' => 'Why choose Flutter over native Swift and Kotlin?', 'a' => 'Flutter cuts initial development and ongoing maintenance costs by approximately 40% while sharing 100% of business logic across iOS and Android with genuine 60fps native performance.' ),
@@ -526,8 +526,8 @@ function aanur_get_service_config( $slug = '' ) {
 			),
 			'tools' => array( 'Google Search Console', 'Screaming Frog', 'Lighthouse', 'PageSpeed Insights', 'Schema.org' ),
 			'case_studies' => array(
-				array( 'title' => 'Search Growth Programme', 'tag' => 'Enterprise SEO', 'desc' => '+140% organic visits across 3 international markets in 4 months.', 'img' => 'seo.jpg', 'url' => '/work/search-growth/' ),
-				array( 'title' => 'Fieldnote CMS', 'tag' => 'Editorial SEO', 'desc' => 'Automated schema generator for 500+ research case studies.', 'img' => 'web.jpg', 'url' => '/work/fieldnote/' ),
+				array( 'title' => 'Audit Shortcut', 'tag' => 'Technical SEO & SaaS', 'desc' => 'Structured JSON-LD, clean URL hierarchy & +140% organic SaaS visibility.', 'img' => 'case-studies/audit-shortcut.jpg', 'url' => 'https://auditshortcut.com', 'external' => true ),
+				array( 'title' => 'Colorado Roofing', 'tag' => 'Local & CWV SEO', 'desc' => 'Sub-1.5s mobile LCP and service-area schema driving qualified local leads.', 'img' => 'case-studies/roofing-exterior.jpg', 'url' => 'https://coloradoroofing.com', 'external' => true ),
 			),
 			'faqs' => array(
 				array( 'q' => 'How does technical SEO differ from content marketing?', 'a' => 'Technical SEO ensures that search engines can discover, crawl, render, and index your content efficiently without hitting speed, script, or architecture bottlenecks.' ),
@@ -886,5 +886,124 @@ function aanur_whatsapp_widget() {
 
 		</div>
 	</div>
+	<?php
+}
+
+/**
+ * Render Cross-Discipline Internal Links Strip for SEO Topic Clusters
+ */
+function aanur_render_related_disciplines( $exclude_slug = '' ) {
+	$disciplines = array(
+		array(
+			'num'   => '01',
+			'slug'  => 'ui-ux-design',
+			'alt'   => 'ui-ux-design',
+			'title' => __( 'Product & UI/UX design', 'aanur' ),
+			'desc'  => __( 'Research, Figma design systems & high-fidelity prototyping.', 'aanur' ),
+			'url'   => home_url( '/services/ui-ux-design/' ),
+		),
+		array(
+			'num'   => '02',
+			'slug'  => 'wordpress-development',
+			'alt'   => 'web-development',
+			'title' => __( 'WordPress & Webflow builds', 'aanur' ),
+			'desc'  => __( 'Fast marketing & product websites engineered with sub-1.8s LCP.', 'aanur' ),
+			'url'   => home_url( '/services/wordpress-development/' ),
+		),
+		array(
+			'num'   => '03',
+			'slug'  => 'flutter-app-development',
+			'alt'   => 'flutter-apps',
+			'title' => __( 'Flutter apps & engineering', 'aanur' ),
+			'desc'  => __( '60fps cross-platform iOS & Android apps from a single codebase.', 'aanur' ),
+			'url'   => home_url( '/services/flutter-app-development/' ),
+		),
+		array(
+			'num'   => '04',
+			'slug'  => 'technical-seo',
+			'alt'   => 'technical-seo',
+			'title' => __( 'Technical SEO & growth', 'aanur' ),
+			'desc'  => __( 'Structured JSON-LD schema, Core Web Vitals & organic growth.', 'aanur' ),
+			'url'   => home_url( '/services/technical-seo/' ),
+		),
+	);
+	?>
+	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Explore Core Disciplines', 'aanur' ); ?>">
+		<div class="aanur-section-head-split" style="margin-bottom: 24px;">
+			<div>
+				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Studio Capabilities', 'aanur' ); ?></span>
+				<h2 class="aanur-section-display" style="margin-top: 6px; font-size: clamp(28px, 3.6vw, 42px);">
+					<?php esc_html_e( 'All four disciplines under one roof', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+				</h2>
+			</div>
+			<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="aanur-light-inline-link" style="font-size: 15px; font-weight: 600; border-bottom: 2px solid #E8461A;">
+				<?php esc_html_e( 'Explore all services →', 'aanur' ); ?>
+			</a>
+		</div>
+
+		<div class="aanur-cross-links-grid">
+			<?php foreach ( $disciplines as $d ) :
+				if ( $exclude_slug && ( $exclude_slug === $d['slug'] || $exclude_slug === $d['alt'] ) ) {
+					continue;
+				}
+			?>
+			<a href="<?php echo esc_url( $d['url'] ); ?>" class="aanur-cross-link-card">
+				<div>
+					<span style="font-size: 14px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $d['num'] ); ?></span>
+					<h3 class="d" style="margin: 10px 0 8px; font-size: 20px; font-weight: 700; color: #0B0D12;">
+						<?php echo esc_html( $d['title'] ); ?>
+					</h3>
+					<p style="margin: 0; font-size: 14px; color: #4A4F5C; line-height: 1.55;">
+						<?php echo esc_html( $d['desc'] ); ?>
+					</p>
+				</div>
+				<span style="font-size: 14px; font-weight: 600; color: #0B0D12;">
+					<?php esc_html_e( 'Explore service →', 'aanur' ); ?>
+				</span>
+			</a>
+			<?php endforeach; ?>
+		</div>
+	</section>
+	<?php
+}
+
+/**
+ * Render Unified Dark Contrast Bottom Discovery CTA Band
+ */
+function aanur_render_bottom_cta( $headline = '', $subcopy = '', $eyebrow = '' ) {
+	if ( ! $headline ) {
+		$headline = __( 'Let’s build what’s next', 'aanur' );
+	}
+	if ( ! $subcopy ) {
+		$subcopy = __( 'Speak directly with our senior product lead. We reply within one business day with a clear roadmap and call slot.', 'aanur' );
+	}
+	if ( ! $eyebrow ) {
+		$eyebrow = __( 'Ready to start', 'aanur' );
+	}
+	?>
+	<section class="wrap" style="margin-top: 88px; margin-bottom: 48px;" aria-label="<?php esc_attr_e( 'Start a Project CTA', 'aanur' ); ?>">
+		<div class="aanur-dark-band" style="display: flex; align-items: center; justify-content: space-between; gap: 36px; flex-wrap: wrap;">
+			<div style="flex: 2 1 420px;">
+				<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #AEB7C8; margin-bottom: 14px;">
+					<span style="width: 8px; height: 8px; border-radius: 50%; background: #E8461A; display: inline-block;"></span>
+					<?php echo esc_html( $eyebrow ); ?>
+				</div>
+				<h2 class="d" style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.05; color: #F4F3EF;">
+					<?php echo esc_html( rtrim( $headline, '.' ) ); ?><span style="color: #E8461A;">.</span>
+				</h2>
+				<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.65; color: #AEB7C8; max-width: 60ch;">
+					<?php echo esc_html( $subcopy ); ?>
+				</p>
+			</div>
+			<div style="flex: 1 1 240px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light">
+					<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
+				</a>
+				<a href="<?php echo esc_url( aanur_section_url( 'pricing', '#pricing' ) ); ?>" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 24px; border-radius: 999px; border: 1px solid #343946; color: #F4F3EF; font-weight: 600; font-size: 15px; text-decoration: none;">
+					<?php esc_html_e( 'View pricing', 'aanur' ); ?>
+				</a>
+			</div>
+		</div>
+	</section>
 	<?php
 }

@@ -3,6 +3,9 @@
  * Template Name: Aanur Contact & Project Brief
  * Template Post Type: page
  *
+ * Senior Editorial Light contact page with interactive Budget/Service chips,
+ * direct WhatsApp & Email channels, and 24-hour discovery onboarding steps.
+ *
  * @package Aanur
  */
 
@@ -14,227 +17,158 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 		the_content();
 	endwhile;
 } else {
+	$wa_number = get_theme_mod( 'aanur_whatsapp_number', '+1 (555) 019-2834' );
+	$wa_digits = preg_replace( '/[^0-9]/', '', $wa_number ) ?: '15550192834';
 ?>
 
-<div class="aanur-page-shell">
-	<!-- Hero Header -->
-	<header class="aanur-page-hero">
+<main id="primary" class="aanur-light-main">
+
+	<!-- 1. Editorial Contact Hero -->
+	<header class="aanur-sub-hero">
 		<div class="wrap">
 			<?php aanur_breadcrumbs(); ?>
-			<div class="g12" style="align-items: end; margin-top: 16px;">
-				<div class="c8">
-					<p class="label" style="margin-bottom: 14px;"><?php esc_html_e( 'Project Inquiry', 'aanur' ); ?></p>
-					<h1 class="aanur-page-hero-title">
-						<?php esc_html_e( 'Let’s build what’s next.', 'aanur' ); ?>
+
+			<div class="aanur-sub-hero-top">
+				<div style="flex: 2 1 480px;">
+					<span class="aanur-sub-eyebrow">
+						<span class="aanur-sub-eyebrow-dot"></span>
+						<?php esc_html_e( 'Currently booking new sprints', 'aanur' ); ?>
+					</span>
+					<h1 class="aanur-sub-hero-title">
+						<?php esc_html_e( 'Let’s build what’s next', 'aanur' ); ?><span style="color: #C2410C;">.</span>
 					</h1>
 				</div>
-				<div class="c4">
-					<p class="aanur-page-hero-desc">
-						<?php esc_html_e( 'Tell us about your product goals, timeline, and tech stack. We reply within one business day with clear next steps and scheduled call slots.', 'aanur' ); ?>
+
+				<div class="aanur-sub-hero-rail">
+					<p class="aanur-sub-lead">
+						<?php esc_html_e( 'Share your goals, timeline, and current stack. Our product lead reviews every inquiry personally and replies within one business day.', 'aanur' ); ?>
 					</p>
 				</div>
 			</div>
 		</div>
 	</header>
 
-	<!-- Contact Layout Grid -->
-	<section class="wrap aanur-contact-page-section" style="margin-top: 60px;">
-		<div class="g12">
+	<!-- 2. Split Editorial Contact Layout -->
+	<section class="wrap" style="margin-top: 64px; margin-bottom: 64px;" aria-label="<?php esc_attr_e( 'Project Inquiry Form', 'aanur' ); ?>">
+		<div style="display: flex; gap: 48px; flex-wrap: wrap; align-items: start;">
 
-			<!-- Left Column: Studio Information & Assurances -->
-			<div class="c5 aanur-contact-info-col">
-				<div class="aanur-contact-direct-card">
-					<div class="aanur-availability-badge">
-						<span class="aanur-pulse-dot"></span>
-						<span><?php esc_html_e( 'Currently accepting new projects for Q1/Q2', 'aanur' ); ?></span>
-					</div>
-
-					<h2 style="font-size: 26px; font-weight: 600; color: var(--aanur-cream); margin: 24px 0 16px; letter-spacing: -0.02em;">
-						<?php esc_html_e( 'Direct studio channels', 'aanur' ); ?>
+			<!-- Left Column: Direct Studio Info & What Happens Next -->
+			<div style="flex: 1 1 340px; display: grid; gap: 24px;">
+				<div class="aanur-light-card">
+					<span style="font-size: 14px; font-weight: 600; color: #C2410C; display: block; margin-bottom: 10px;"><?php esc_html_e( 'Direct Studio Channels', 'aanur' ); ?></span>
+					<h2 class="d" style="margin: 0 0 12px; font-size: 24px; font-weight: 700; color: #0B0D12;">
+						<?php esc_html_e( 'Reach our leads directly', 'aanur' ); ?>
 					</h2>
-					<p style="color: var(--aanur-muted); font-size: 15px; line-height: 1.6; margin-bottom: 28px;">
-						<?php esc_html_e( 'Prefer direct email or have an NDA to sign before sharing proprietary specifications? Drop us a line directly:', 'aanur' ); ?>
+					<p style="margin: 0 0 24px; font-size: 15px; color: #4A4F5C; line-height: 1.6;">
+						<?php esc_html_e( 'Prefer email or need an NDA signed before sharing product specs? Connect directly below.', 'aanur' ); ?>
 					</p>
 
-					<div class="aanur-contact-meta-list">
-						<div class="aanur-contact-meta-item">
-							<span class="label"><?php esc_html_e( 'General & Project Inquiries', 'aanur' ); ?></span>
-							<a href="mailto:hello@aanur.com" class="aanur-contact-link">hello@aanur.com</a>
+					<div style="display: grid; gap: 18px;">
+						<div style="padding-bottom: 14px; border-bottom: 1px solid #E4E3DE;">
+							<span style="font-size: 14px; color: #4A4F5C; display: block;"><?php esc_html_e( 'Email', 'aanur' ); ?></span>
+							<a href="mailto:hello@aanur.com" class="aanur-light-inline-link" style="font-size: 19px; font-weight: 700; color: #0B0D12; display: inline-flex; min-height: 44px; align-items: center;">
+								hello@aanur.com
+							</a>
 						</div>
-						<div class="aanur-contact-meta-item">
-							<span class="label"><?php esc_html_e( 'Studio Location', 'aanur' ); ?></span>
-							<span class="aanur-contact-text">Dhaka, Bangladesh &middot; Serving clients globally</span>
+						<div style="padding-bottom: 14px; border-bottom: 1px solid #E4E3DE;">
+							<span style="font-size: 14px; color: #4A4F5C; display: block;"><?php esc_html_e( 'WhatsApp Live Desk', 'aanur' ); ?></span>
+							<a href="<?php echo esc_url( 'https://wa.me/' . $wa_digits ); ?>" target="_blank" rel="noopener noreferrer" style="font-size: 17px; font-weight: 600; color: #C2410C; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none;">
+								<?php echo esc_html( $wa_number ); ?> &#8599;
+							</a>
 						</div>
-						<div class="aanur-contact-meta-item">
-							<span class="label"><?php esc_html_e( 'Scheduled Overlap Hours', 'aanur' ); ?></span>
-							<span class="aanur-contact-text">US (EST/PST) &middot; UK (GMT) &middot; EU (CET) &middot; Australia (AEST)</span>
-						</div>
-					</div>
-
-					<!-- Social Profiles -->
-					<div style="margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--aanur-hairline);">
-						<p class="label" style="margin-bottom: 12px;"><?php esc_html_e( 'Follow Aanur Studio', 'aanur' ); ?></p>
-						<div class="aanur-social-links" style="display: flex; gap: 16px; flex-wrap: wrap;">
-							<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="link">LinkedIn &rarr;</a>
-							<a href="https://clutch.co" target="_blank" rel="noopener noreferrer" class="link">Clutch &rarr;</a>
-							<a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="link">Dribbble &rarr;</a>
-							<a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link">GitHub &rarr;</a>
+						<div>
+							<span style="font-size: 14px; color: #4A4F5C; display: block;"><?php esc_html_e( 'Overlap Hours', 'aanur' ); ?></span>
+							<strong style="font-size: 15px; color: #0B0D12;"><?php esc_html_e( 'US (EST/PST) · UK (GMT) · EU (CET) · AEST', 'aanur' ); ?></strong>
 						</div>
 					</div>
 				</div>
 
-				<!-- What Happens Next Box -->
-				<div class="aanur-process-steps-card" style="margin-top: 32px;">
-					<h3 style="font-size: 18px; font-weight: 600; color: var(--aanur-cream); margin: 0 0 16px;">
-						<?php esc_html_e( 'What happens after you reach out?', 'aanur' ); ?>
-					</h3>
-					<div class="aanur-mini-steps">
-						<div class="aanur-mini-step">
-							<span class="aanur-step-num-pill">1</span>
-							<div>
-								<strong><?php esc_html_e( 'Review within 24 Hours', 'aanur' ); ?></strong>
-								<p><?php esc_html_e( 'Our product lead evaluates your project brief and tech stack compatibility.', 'aanur' ); ?></p>
-							</div>
+				<div class="aanur-dark-band" style="padding: 28px;">
+					<span style="font-size: 14px; font-weight: 600; color: #E8461A; display: block; margin-bottom: 12px;"><?php esc_html_e( 'What happens next', 'aanur' ); ?></span>
+					<div style="display: grid; gap: 16px;">
+						<div>
+							<strong style="color: #F4F3EF; display: block; font-size: 15px;">01. <?php esc_html_e( 'Brief review (< 24h)', 'aanur' ); ?></strong>
+							<span style="color: #AEB7C8; font-size: 14px;"><?php esc_html_e( 'Our product lead reviews goals, stack, and target timeline.', 'aanur' ); ?></span>
 						</div>
-						<div class="aanur-mini-step">
-							<span class="aanur-step-num-pill">2</span>
-							<div>
-								<strong><?php esc_html_e( 'Discovery Conversation', 'aanur' ); ?></strong>
-								<p><?php esc_html_e( 'A 30-minute technical session to align on roadmap, scope, and target outcomes.', 'aanur' ); ?></p>
-							</div>
+						<div>
+							<strong style="color: #F4F3EF; display: block; font-size: 15px;">02. <?php esc_html_e( '30-minute discovery call', 'aanur' ); ?></strong>
+							<span style="color: #AEB7C8; font-size: 14px;"><?php esc_html_e( 'Focused technical conversation with concrete trade-offs.', 'aanur' ); ?></span>
 						</div>
-						<div class="aanur-mini-step">
-							<span class="aanur-step-num-pill">3</span>
-							<div>
-								<strong><?php esc_html_e( 'Fixed Proposal & Kickoff', 'aanur' ); ?></strong>
-								<p><?php esc_html_e( 'You receive a detailed milestone proposal with transparent sprint dates and pricing.', 'aanur' ); ?></p>
-							</div>
+						<div>
+							<strong style="color: #F4F3EF; display: block; font-size: 15px;">03. <?php esc_html_e( 'Fixed proposal &amp; kickoff', 'aanur' ); ?></strong>
+							<span style="color: #AEB7C8; font-size: 14px;"><?php esc_html_e( 'Clear sprint milestones, team roster, and kickoff date.', 'aanur' ); ?></span>
 						</div>
 					</div>
 				</div>
 			</div>
 
-			<!-- Right Column: Interactive Brief Form -->
-			<div class="c7 aanur-contact-form-col">
-				<div class="aanur-form-card">
-					<h2 style="font-size: 24px; font-weight: 600; color: var(--aanur-cream); margin: 0 0 8px; letter-spacing: -0.02em;">
-						<?php esc_html_e( 'Project Brief & Scoping Form', 'aanur' ); ?>
-					</h2>
-					<p style="color: var(--aanur-muted); font-size: 14px; margin: 0 0 32px;">
-						<?php esc_html_e( 'Fill out the form below. The more context you provide, the faster we can deliver an accurate estimate.', 'aanur' ); ?>
-					</p>
+			<!-- Right Column: Light Home Interactive Inquiry Form -->
+			<div class="aanur-light-card" style="flex: 1.4 1 440px;">
+				<h2 class="d" style="margin: 0 0 8px; font-size: 26px; font-weight: 700; color: #0B0D12;">
+					<?php esc_html_e( 'Project brief &amp; scoping', 'aanur' ); ?>
+				</h2>
+				<p style="margin: 0 0 28px; font-size: 15px; color: #4A4F5C;">
+					<?php esc_html_e( 'Select your disciplines and budget range below — no long sales qualification steps.', 'aanur' ); ?>
+				</p>
 
-					<form class="aanur-ajax-contact-form" method="post" action="#">
-						
-						<!-- Service Selector Checkboxes -->
-						<div class="aanur-form-group">
-							<label class="label" style="display: block; margin-bottom: 12px; color: var(--aanur-cream);">
-								<?php esc_html_e( 'Services Needed (Select all that apply)', 'aanur' ); ?>
-							</label>
-							<div class="aanur-service-checkbox-grid">
-								<label class="aanur-check-chip">
-									<input type="checkbox" name="services[]" value="Product & UI/UX Design">
-									<span>Product &amp; UI/UX</span>
-								</label>
-								<label class="aanur-check-chip">
-									<input type="checkbox" name="services[]" value="WordPress Website">
-									<span>WordPress Website</span>
-								</label>
-								<label class="aanur-check-chip">
-									<input type="checkbox" name="services[]" value="Flutter Mobile App">
-									<span>Flutter Mobile App</span>
-								</label>
-								<label class="aanur-check-chip">
-									<input type="checkbox" name="services[]" value="Custom WordPress Plugin">
-									<span>WordPress Plugin</span>
-								</label>
-								<label class="aanur-check-chip">
-									<input type="checkbox" name="services[]" value="Technical SEO & CWV">
-									<span>Technical SEO</span>
-								</label>
-								<label class="aanur-check-chip">
-									<input type="checkbox" name="services[]" value="Dedicated Monthly Retainer">
-									<span>Monthly Retainer</span>
-								</label>
-							</div>
+				<form id="aanur-light-contact-form" style="display: flex; flex-direction: column; gap: 20px;">
+					<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+						<label class="lbl" for="inquiry-name">
+							<?php esc_html_e( 'Name *', 'aanur' ); ?>
+							<input class="in" type="text" id="inquiry-name" name="name" required placeholder="<?php esc_attr_e( 'Your name', 'aanur' ); ?>">
+						</label>
+						<label class="lbl" for="inquiry-email">
+							<?php esc_html_e( 'Work email *', 'aanur' ); ?>
+							<input class="in" type="email" id="inquiry-email" name="email" required placeholder="<?php esc_attr_e( 'you@company.com', 'aanur' ); ?>">
+						</label>
+					</div>
+
+					<label class="lbl" for="inquiry-company">
+						<?php esc_html_e( 'Company / URL', 'aanur' ); ?>
+						<input class="in" type="text" id="inquiry-company" name="company" placeholder="<?php esc_attr_e( 'Company name or live URL', 'aanur' ); ?>">
+					</label>
+
+					<div class="lbl" role="group" aria-label="<?php esc_attr_e( 'Budget (USD)', 'aanur' ); ?>">
+						<?php esc_html_e( 'Budget (USD)', 'aanur' ); ?>
+						<input type="hidden" id="selected-budget" name="budget" value="$5k – $15k">
+						<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+							<button type="button" class="chip aanur-budget-chip" data-value="Under $5k">Under $5k</button>
+							<button type="button" class="chip aanur-budget-chip is-active" data-value="$5k – $15k">$5k – $15k</button>
+							<button type="button" class="chip aanur-budget-chip" data-value="$15k – $40k">$15k – $40k</button>
+							<button type="button" class="chip aanur-budget-chip" data-value="$40k+">$40k+</button>
 						</div>
+					</div>
 
-						<!-- Budget Selector Radio Pills -->
-						<div class="aanur-form-group" style="margin-top: 28px;">
-							<label class="label" style="display: block; margin-bottom: 12px; color: var(--aanur-cream);">
-								<?php esc_html_e( 'Estimated Project Budget (USD)', 'aanur' ); ?>
-							</label>
-							<div class="aanur-budget-pill-grid">
-								<label class="aanur-radio-chip">
-									<input type="radio" name="budget" value="$4,500 – $7,500 (Sprint)">
-									<span>$4.5k &ndash; $7.5k</span>
-								</label>
-								<label class="aanur-radio-chip">
-									<input type="radio" name="budget" value="$7,500 – $15,000" checked>
-									<span>$7.5k &ndash; $15k</span>
-								</label>
-								<label class="aanur-radio-chip">
-									<input type="radio" name="budget" value="$15,000 – $30,000">
-									<span>$15k &ndash; $30k</span>
-								</label>
-								<label class="aanur-radio-chip">
-									<input type="radio" name="budget" value="$30,000+">
-									<span>$30k+</span>
-								</label>
-							</div>
+					<div class="lbl" role="group" aria-label="<?php esc_attr_e( 'What do you need?', 'aanur' ); ?>">
+						<?php esc_html_e( 'What do you need?', 'aanur' ); ?>
+						<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+							<button type="button" class="chip aanur-service-chip" data-value="UI/UX design">UI/UX design</button>
+							<button type="button" class="chip aanur-service-chip" data-value="WordPress website">WordPress website</button>
+							<button type="button" class="chip aanur-service-chip" data-value="Flutter app">Flutter app</button>
+							<button type="button" class="chip aanur-service-chip" data-value="Technical SEO">Technical SEO</button>
+							<button type="button" class="chip aanur-service-chip" data-value="Monthly retainer">Monthly retainer</button>
 						</div>
+					</div>
 
-						<!-- Contact Details Fields -->
-						<div class="g12" style="margin-top: 28px;">
-							<div class="c6 aanur-field-wrap">
-								<label for="contact-name" class="label"><?php esc_html_e( 'Your Name *', 'aanur' ); ?></label>
-								<input type="text" id="contact-name" name="name" required placeholder="e.g. Sarah Connor" class="aanur-input">
-							</div>
-							<div class="c6 aanur-field-wrap">
-								<label for="contact-email" class="label"><?php esc_html_e( 'Work Email *', 'aanur' ); ?></label>
-								<input type="email" id="contact-email" name="email" required placeholder="sarah@company.com" class="aanur-input">
-							</div>
-						</div>
+					<label class="lbl" for="inquiry-message">
+						<?php esc_html_e( 'About the project', 'aanur' ); ?>
+						<textarea class="in" id="inquiry-message" name="message" rows="4" placeholder="<?php esc_attr_e( 'Share your goals, launch timeline, and what is blocking progress today...', 'aanur' ); ?>"></textarea>
+					</label>
 
-						<div class="g12" style="margin-top: 20px;">
-							<div class="c6 aanur-field-wrap">
-								<label for="contact-company" class="label"><?php esc_html_e( 'Company / Startup Name', 'aanur' ); ?></label>
-								<input type="text" id="contact-company" name="company" placeholder="e.g. Acme Labs Inc." class="aanur-input">
-							</div>
-							<div class="c6 aanur-field-wrap">
-								<label for="contact-website" class="label"><?php esc_html_e( 'Current Website / Pitch Deck URL', 'aanur' ); ?></label>
-								<input type="url" id="contact-website" name="website" placeholder="https://" class="aanur-input">
-							</div>
-						</div>
+					<button type="submit" class="aanur-btn-primary-light" style="align-self: flex-start; min-height: 48px; padding: 14px 28px;">
+						<?php esc_html_e( 'Send enquiry →', 'aanur' ); ?>
+					</button>
 
-						<!-- Project Description -->
-						<div class="aanur-field-wrap" style="margin-top: 20px;">
-							<label for="contact-description" class="label"><?php esc_html_e( 'Project Overview & Key Goals *', 'aanur' ); ?></label>
-							<textarea id="contact-description" name="description" rows="5" required 
-							          placeholder="<?php esc_attr_e( 'Tell us what you are building, existing challenges, target timeline, and who your users are...', 'aanur' ); ?>" 
-							          class="aanur-textarea"></textarea>
-						</div>
-
-						<!-- Response Message Container -->
-						<div class="aanur-form-response" style="display: none;"></div>
-
-						<!-- Submit Button -->
-						<div style="margin-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-							<button type="submit" class="btn" style="padding: 16px 36px; font-size: 16px;">
-								<?php esc_html_e( 'Send Project Inquiry', 'aanur' ); ?> &rarr;
-							</button>
-							<span style="font-size: 13px; color: var(--aanur-muted);">
-								<?php esc_html_e( 'We reply within 1 business day &middot; NDA on request', 'aanur' ); ?>
-							</span>
-						</div>
-
-					</form>
-				</div>
+					<div id="aanur-contact-response" role="status" aria-live="polite" style="margin-top: 6px; font-size: 14px; font-weight: 500; display: none;"></div>
+				</form>
 			</div>
 
 		</div>
 	</section>
-</div>
+
+	<?php aanur_render_related_disciplines(); ?>
+
+</main>
 
 <?php
 }

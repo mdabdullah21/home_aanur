@@ -34,13 +34,14 @@
                         "intro_text": "No guesswork. No bloated meetings. A disciplined 4-stage delivery process built around clarity, fast feedback loops, and production-grade execution.",
                         "link_text": "View engagement models",
                         "link_url": {
-                            "url": "http://localhost:8885/pricing/"
+                            "url": "/pricing/"
                         },
                         "btn_text": "Book a discovery call",
                         "btn_url": {
-                            "url": "http://localhost:8885/contact/"
+                            "url": "/contact/"
                         },
-                        "show_video": "no"
+                        "show_video": "no",
+                        "studio_badge": "Our Method \u00b7 4-Stage Delivery"
                     }
                 }
             ]
@@ -152,7 +153,7 @@
                                 "_id": "q1",
                                 "question": "How often will we meet and communicate?",
                                 "answer": "We communicate asynchronously on Slack/Discord daily, with a weekly 30-minute sync to review shipped sprint deliverables and plan the next sprint.",
-                                "is_open": "yes"
+                                "is_open": "no"
                             },
                             {
                                 "_id": "q2",

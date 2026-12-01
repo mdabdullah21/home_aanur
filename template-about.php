@@ -3,6 +3,8 @@
  * Template Name: Aanur About & Studio
  * Template Post Type: page
  *
+ * Senior Editorial Light studio philosophy, founder leadership & quality benchmarks.
+ *
  * @package Aanur
  */
 
@@ -16,240 +18,150 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 } else {
 ?>
 
-<div class="aanur-page-shell">
-	<!-- Hero Header -->
-	<header class="aanur-page-hero">
+<main id="primary" class="aanur-light-main">
+
+	<!-- 1. Editorial Studio Hero -->
+	<header class="aanur-sub-hero">
 		<div class="wrap">
 			<?php aanur_breadcrumbs(); ?>
-			<div class="g12" style="align-items: end; margin-top: 16px;">
-				<div class="c8">
-					<p class="label" style="margin-bottom: 14px;"><?php esc_html_e( 'The Studio', 'aanur' ); ?></p>
-					<h1 class="aanur-page-hero-title">
-						<?php esc_html_e( 'Technology. Built for What’s Next.', 'aanur' ); ?>
+
+			<div class="aanur-sub-hero-top">
+				<div style="flex: 2 1 480px;">
+					<span class="aanur-sub-eyebrow">
+						<span class="aanur-sub-eyebrow-dot"></span>
+						<?php esc_html_e( 'The Studio', 'aanur' ); ?>
+					</span>
+					<h1 class="aanur-sub-hero-title">
+						<?php esc_html_e( 'Technology. Built for what’s next', 'aanur' ); ?><span style="color: #C2410C;">.</span>
 					</h1>
 				</div>
-				<div class="c4">
-					<p class="aanur-page-hero-desc">
-						<?php esc_html_e( 'Aanur is a boutique digital product & engineering studio. We combine research-led UI/UX design, Flutter and WordPress development, and technical SEO under one accountable roof.', 'aanur' ); ?>
+
+				<div class="aanur-sub-hero-rail">
+					<p class="aanur-sub-lead">
+						<?php esc_html_e( 'Aanur is an independent product design and engineering studio unifying UI/UX, WordPress, Flutter apps, and technical SEO under one accountable team.', 'aanur' ); ?>
 					</p>
+					<div class="aanur-sub-actions">
+						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light">
+							<?php esc_html_e( 'Book a discovery call →', 'aanur' ); ?>
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
 	</header>
 
-	<!-- Studio Statement & Metrics -->
-	<section class="wrap" style="margin-top: 60px;">
-		<div class="aanur-statement-box">
-			<div class="g12" style="align-items: start;">
-				<div class="c8">
-					<p class="label" style="color: var(--aanur-gradient-end); margin-bottom: 20px;"><?php esc_html_e( 'Our Purpose', 'aanur' ); ?></p>
-					<blockquote class="aanur-statement-quote">
-						&ldquo;<?php esc_html_e( 'Most growing companies juggle a designer, a dev shop, and an SEO agency, losing momentum and clarity at every handoff. Aanur owns the entire product lifecycle — so what we design is what we ship, and what we ship gets found.', 'aanur' ); ?>&rdquo;
+	<!-- 2. Studio Manifesto & Founder Note -->
+	<section class="wrap" style="margin-top: 64px;" aria-label="<?php esc_attr_e( 'Studio Manifesto', 'aanur' ); ?>">
+		<div class="aanur-light-card" style="padding: clamp(28px, 4.5vw, 52px);">
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: start;">
+				<div style="grid-column: span 1;">
+					<span style="font-size: 14px; font-weight: 600; color: #C2410C; display: block; margin-bottom: 16px;"><?php esc_html_e( 'Our Purpose', 'aanur' ); ?></span>
+					<blockquote class="d" style="margin: 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: #0B0D12;">
+						&ldquo;<?php esc_html_e( 'Most growing teams juggle a designer, a dev shop, and an SEO agency—losing clarity at every handoff. Aanur owns the full product cycle so what we design is what ships, and what ships gets found.', 'aanur' ); ?>&rdquo;
 					</blockquote>
 				</div>
-				<div class="c4">
-					<div class="aanur-founder-card">
-						<div class="aanur-founder-avatar-lg">KI</div>
+
+				<div style="background: #F4F3EF; border: 1px solid #E4E3DE; border-radius: 16px; padding: 28px;">
+					<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+						<div style="width: 52px; height: 52px; border-radius: 50%; background: #0B0D12; color: #F4F3EF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; flex-shrink: 0;">KI</div>
 						<div>
-							<strong class="aanur-founder-name" style="display: block; font-size: 18px; font-weight: 600; color: var(--aanur-cream); margin-bottom: 2px;">Md. Khairul Islam</strong>
-							<p class="aanur-founder-role"><?php esc_html_e( 'Founder & Product Lead', 'aanur' ); ?></p>
-							<p style="font-size: 13px; color: var(--aanur-muted); line-height: 1.5; margin-top: 8px;">
-								<?php esc_html_e( 'Guiding product design, cross-platform mobile engineering, and organic growth architectures for founders globally.', 'aanur' ); ?>
-							</p>
+							<strong style="display: block; font-size: 18px; color: #0B0D12;">Md. Khairul Islam</strong>
+							<span style="font-size: 14px; color: #C2410C; font-weight: 600;"><?php esc_html_e( 'Founder &amp; Product Lead', 'aanur' ); ?></span>
 						</div>
 					</div>
+					<p style="margin: 0; font-size: 15px; color: #3A3F4B; line-height: 1.65;">
+						<?php esc_html_e( 'Partnering directly with founders and product leaders across the US, UK, Europe, Australia, Switzerland &amp; Korea since 2020.', 'aanur' ); ?>
+					</p>
 				</div>
 			</div>
 
-			<!-- Studio Numbers Grid -->
-			<div class="aanur-studio-stats-grid g12" style="margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--aanur-hairline);">
-				<div class="c3 aanur-stat-item">
-					<span class="aanur-stat-big-val">2021</span>
-					<span class="aanur-stat-big-lbl"><?php esc_html_e( 'Year Founded', 'aanur' ); ?></span>
+			<!-- Key Studio Numbers -->
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-top: 40px; padding-top: 32px; border-top: 1px solid #E4E3DE;">
+				<div>
+					<span class="d" style="font-size: 44px; font-weight: 700; color: #0B0D12; display: block; line-height: 1;">4</span>
+					<span style="font-size: 14px; color: #4A4F5C; display: block; margin-top: 6px;"><?php esc_html_e( 'Core disciplines in-house', 'aanur' ); ?></span>
 				</div>
-				<div class="c3 aanur-stat-item">
-					<span class="aanur-stat-big-val">50+</span>
-					<span class="aanur-stat-big-lbl"><?php esc_html_e( 'Products Shipped', 'aanur' ); ?></span>
+				<div>
+					<span class="d" style="font-size: 44px; font-weight: 700; color: #0B0D12; display: block; line-height: 1;">Weekly</span>
+					<span style="font-size: 14px; color: #4A4F5C; display: block; margin-top: 6px;"><?php esc_html_e( 'Recorded staging demos', 'aanur' ); ?></span>
 				</div>
-				<div class="c3 aanur-stat-item">
-					<span class="aanur-stat-big-val">4 in 1</span>
-					<span class="aanur-stat-big-lbl"><?php esc_html_e( 'Design &middot; Web &middot; Flutter &middot; SEO', 'aanur' ); ?></span>
+				<div>
+					<span class="d" style="font-size: 44px; font-weight: 700; color: #0B0D12; display: block; line-height: 1;">96+</span>
+					<span style="font-size: 14px; color: #4A4F5C; display: block; margin-top: 6px;"><?php esc_html_e( 'Verified client reviews (4.9 ★)', 'aanur' ); ?></span>
 				</div>
-				<div class="c3 aanur-stat-item">
-					<span class="aanur-stat-big-val">7</span>
-					<span class="aanur-stat-big-lbl"><?php esc_html_e( 'Global Markets Served', 'aanur' ); ?></span>
+				<div>
+					<span class="d" style="font-size: 44px; font-weight: 700; color: #0B0D12; display: block; line-height: 1;">100%</span>
+					<span style="font-size: 14px; color: #4A4F5C; display: block; margin-top: 6px;"><?php esc_html_e( 'IP &amp; source ownership', 'aanur' ); ?></span>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Studio Showreel Video Banner -->
-	<section class="wrap" style="margin-top: 80px;">
-		<div class="aanur-video-container" style="border-radius: 20px; overflow: hidden; border: 1px solid var(--aanur-hairline);">
-			<video
-				src="<?php echo esc_url( AANUR_URI . '/assets/media/reel.mp4' ); ?>"
-				poster="<?php echo esc_url( AANUR_URI . '/assets/images/reel_poster.jpg' ); ?>"
-				autoplay
-				muted
-				loop
-				playsinline
-				preload="metadata"
-				aria-label="<?php esc_attr_e( 'Studio showreel showcase', 'aanur' ); ?>"
-			></video>
-			<div style="position: absolute; left: 24px; bottom: 20px; display: flex; gap: 12px; align-items: center;">
-				<span class="aanur-video-badge"><?php esc_html_e( 'Aanur Studio Showreel', 'aanur' ); ?></span>
-				<button type="button" class="btn aanur-sound-toggle" data-unmute-text="<?php esc_attr_e( 'Watch with sound', 'aanur' ); ?>" data-mute-text="<?php esc_attr_e( 'Mute sound', 'aanur' ); ?>" style="padding: 6px 14px; font-size: 12px; background: rgba(11, 13, 18, 0.85); border: 1px solid var(--aanur-hairline); color: var(--aanur-cream);">
-					<?php esc_html_e( 'Watch with sound', 'aanur' ); ?>
-				</button>
+	<!-- 3. Why Teams Switch to Aanur (4 Principles) -->
+	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'How Aanur Works Differently', 'aanur' ); ?>">
+		<div class="aanur-section-head-split">
+			<div>
+				<span style="font-size: 14px; font-weight: 600; color: #C2410C;"><?php esc_html_e( 'Why Founders Choose Us', 'aanur' ); ?></span>
+				<h2 class="aanur-section-display" style="margin-top: 8px;">
+					<?php esc_html_e( 'Built to eliminate agency bloat', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+				</h2>
 			</div>
+		</div>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+			<?php
+			$pillars_about = array(
+				array( '01', __( '4 in 1 accountability', 'aanur' ), __( 'Design, WordPress, Flutter mobile, and Technical SEO live in one tight pod — zero finger-pointing across vendors.', 'aanur' ) ),
+				array( '02', __( 'Speed & accessibility default', 'aanur' ), __( 'Sub-1.8s LCP and WCAG 2.2 AA compliance are engineered from commit one, never patched right before launch.', 'aanur' ) ),
+				array( '03', __( 'Talk straight to the builders', 'aanur' ), __( 'No layers of account managers. You message the designer and lead developer directly in Slack and Notion.', 'aanur' ) ),
+				array( '04', __( 'Calm async global cadence', 'aanur' ), __( 'Consistent time-zone overlap across North America, Europe & APAC paired with Loom walkthroughs every Friday.', 'aanur' ) ),
+			);
+			foreach ( $pillars_about as $pa ) :
+			?>
+			<div class="aanur-light-card">
+				<span style="font-size: 14px; font-weight: 700; color: #C2410C;"><?php echo esc_html( $pa[0] ); ?></span>
+				<h3 class="d" style="margin: 12px 0 10px; font-size: 22px; font-weight: 700; color: #0B0D12;"><?php echo esc_html( $pa[1] ); ?></h3>
+				<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A4F5C;"><?php echo esc_html( $pa[2] ); ?></p>
+			</div>
+			<?php endforeach; ?>
 		</div>
 	</section>
 
-	<!-- Core Studio Principles -->
-	<section class="wrap aanur-principles-section" style="margin-top: 100px;">
-		<div class="g12" style="align-items: end; margin-bottom: 48px;">
-			<div class="c8">
-				<p class="label"><?php esc_html_e( 'Our Principles', 'aanur' ); ?></p>
-				<h2 class="aanur-section-heading"><?php esc_html_e( 'How we craft enduring software.', 'aanur' ); ?></h2>
-			</div>
-			<div class="c4">
-				<p style="color: var(--aanur-muted); font-family: var(--aanur-font-body); font-size: 15px; margin: 0;">
-					<?php esc_html_e( 'Four commitments that shape every line of code and every user interface we deliver.', 'aanur' ); ?>
+	<!-- 4. Signature Dark Contrast Performance & Accessibility Benchmarks -->
+	<section class="wrap" style="margin-top: 88px;" aria-label="<?php esc_attr_e( 'Quality Benchmarks', 'aanur' ); ?>">
+		<div class="aanur-dark-band" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: center;">
+			<div>
+				<span style="font-size: 14px; font-weight: 600; color: #E8461A;"><?php esc_html_e( 'Engineering Benchmarks', 'aanur' ); ?></span>
+				<h2 class="d" style="margin: 10px 0 16px; font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; line-height: 1.08; color: #F4F3EF;">
+					<?php esc_html_e( 'Speed and accessibility are not optional add-ons', 'aanur' ); ?><span style="color: #E8461A;">.</span>
+				</h2>
+				<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #AEB7C8;">
+					<?php esc_html_e( 'Slow sites bleed conversions and inaccessible interfaces exclude users. Every Aanur launch passes real-device Lighthouse and screen-reader audits before shipping.', 'aanur' ); ?>
 				</p>
 			</div>
-		</div>
 
-		<div class="g12 aanur-principles-grid">
-			<div class="c6 aanur-principle-card">
-				<span class="aanur-principle-num">01</span>
-				<h3 class="aanur-principle-title"><?php esc_html_e( 'One Accountable Team', 'aanur' ); ?></h3>
-				<p class="aanur-principle-desc">
-					<?php esc_html_e( 'Design, engineering, and SEO are unified under one team. When the designers sit directly beside the software engineers, nothing gets lost in translation and execution speed doubles.', 'aanur' ); ?>
-				</p>
-			</div>
-			<div class="c6 aanur-principle-card">
-				<span class="aanur-principle-num">02</span>
-				<h3 class="aanur-principle-title"><?php esc_html_e( 'Built to be Found', 'aanur' ); ?></h3>
-				<p class="aanur-principle-desc">
-					<?php esc_html_e( 'Every product ships with clean semantic markup, custom structured schema, and strict Core Web Vitals performance targets, so your business growth kicks off on launch day.', 'aanur' ); ?>
-				</p>
-			</div>
-			<div class="c6 aanur-principle-card">
-				<span class="aanur-principle-num">03</span>
-				<h3 class="aanur-principle-title"><?php esc_html_e( 'Senior Maker Attention', 'aanur' ); ?></h3>
-				<p class="aanur-principle-desc">
-					<?php esc_html_e( 'You work directly with the product lead and experienced makers building your software every week. No junior agency handoffs, no middle management bloat.', 'aanur' ); ?>
-				</p>
-			</div>
-			<div class="c6 aanur-principle-card">
-				<span class="aanur-principle-num">04</span>
-				<h3 class="aanur-principle-title"><?php esc_html_e( 'Engineered to Scale', 'aanur' ); ?></h3>
-				<p class="aanur-principle-desc">
-					<?php esc_html_e( 'We build maintainable codebases, comprehensive documentation, and atomic design systems that your in-house team can comfortably inherit and scale for years.', 'aanur' ); ?>
-				</p>
-			</div>
-		</div>
-	</section>
-
-	<!-- Global Reach & Timezone Overlap -->
-	<section class="wrap aanur-timezone-section" style="margin-top: 100px;">
-		<div class="aanur-tech-box">
-			<div class="g12" style="align-items: center; margin-bottom: 40px;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Global Collaboration', 'aanur' ); ?></p>
-					<h2 class="aanur-section-heading"><?php esc_html_e( 'Working seamlessly across 7 time zones.', 'aanur' ); ?></h2>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+				<div class="aanur-dark-band-surface" style="text-align: center;">
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #E8461A; display: block;">&lt; 1.8s</span>
+					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'Largest Contentful Paint', 'aanur' ); ?></span>
 				</div>
-				<div class="c4">
-					<p style="color: var(--aanur-muted); font-family: var(--aanur-font-body); font-size: 15px; margin: 0;">
-						<?php esc_html_e( 'We manage scheduled overlap windows so collaboration is responsive and smooth regardless of where your team is headquartered.', 'aanur' ); ?>
-					</p>
-				</div>
-			</div>
-
-			<div class="g12 aanur-tech-grid">
-				<div class="c3 aanur-tech-item">
-					<h3 class="aanur-tech-cat"><?php esc_html_e( 'North America', 'aanur' ); ?></h3>
-					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
-						<?php esc_html_e( 'United States (EST/PST) &middot; Canada', 'aanur' ); ?><br>
-						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Daily morning overlap & async video', 'aanur' ); ?></span>
-					</p>
-				</div>
-				<div class="c3 aanur-tech-item">
-					<h3 class="aanur-tech-cat"><?php esc_html_e( 'Europe & UK', 'aanur' ); ?></h3>
-					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
-						<?php esc_html_e( 'United Kingdom &middot; Switzerland &middot; EU', 'aanur' ); ?><br>
-						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( '4&ndash;6 hours daily real-time overlap', 'aanur' ); ?></span>
-					</p>
-				</div>
-				<div class="c3 aanur-tech-item">
-					<h3 class="aanur-tech-cat"><?php esc_html_e( 'Australia & NZ', 'aanur' ); ?></h3>
-					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
-						<?php esc_html_e( 'Melbourne &middot; Sydney &middot; Auckland', 'aanur' ); ?><br>
-						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Full afternoon working overlap', 'aanur' ); ?></span>
-					</p>
-				</div>
-				<div class="c3 aanur-tech-item">
-					<h3 class="aanur-tech-cat"><?php esc_html_e( 'Asia', 'aanur' ); ?></h3>
-					<p style="font-size: 14px; color: #4A4F5C; margin: 6px 0 0;">
-						<?php esc_html_e( 'South Korea &middot; Japan &middot; Singapore', 'aanur' ); ?><br>
-						<span style="color: #C2410C; font-size: 14px;"><?php esc_html_e( 'Near synchronous collaboration', 'aanur' ); ?></span>
-					</p>
+				<div class="aanur-dark-band-surface" style="text-align: center;">
+					<span class="d" style="font-size: 40px; font-weight: 700; color: #F4F3EF; display: block;">100%</span>
+					<span style="font-size: 14px; color: #AEB7C8; display: block; margin-top: 6px;"><?php esc_html_e( 'WCAG 2.2 AA Verification', 'aanur' ); ?></span>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Quality Standards Certification -->
-	<section class="wrap" style="margin-top: 80px;">
-		<div class="aanur-standards-box">
-			<div class="g12" style="align-items: center;">
-				<div class="c6">
-					<span class="label" style="color: #C2410C;"><?php esc_html_e( 'Engineering Rigor', 'aanur' ); ?></span>
-					<h2 style="font-size: 28px; font-weight: 600; color: var(--aanur-cream); margin: 12px 0 16px; letter-spacing: -0.02em;">
-						<?php esc_html_e( 'We commit to strict performance and accessibility metrics on every build.', 'aanur' ); ?>
-					</h2>
-					<p style="color: var(--aanur-muted); font-size: 15px; line-height: 1.6; margin: 0;">
-						<?php esc_html_e( 'Slow websites lose conversions, and inaccessible software excludes users. Every Aanur product is tested against rigorous lighthouse audits, color contrast algorithms, and screen reader tests before hitting production.', 'aanur' ); ?>
-					</p>
-				</div>
-				<div class="c6">
-					<div class="g12">
-						<div class="c6" style="background: var(--aanur-card-dark); border: 1px solid var(--aanur-hairline); border-radius: 12px; padding: 24px; text-align: center;">
-							<span style="font-size: 40px; font-weight: 700; color: var(--aanur-gradient-end); display: block; font-family: var(--aanur-font-heading);">&lt; 1.8s</span>
-							<span style="font-size: 14px; color: var(--aanur-muted); font-weight: 500; text-transform: uppercase;"><?php esc_html_e( 'Largest Contentful Paint', 'aanur' ); ?></span>
-						</div>
-						<div class="c6" style="background: var(--aanur-card-dark); border: 1px solid var(--aanur-hairline); border-radius: 12px; padding: 24px; text-align: center;">
-							<span style="font-size: 40px; font-weight: 700; color: var(--aanur-accent); display: block; font-family: var(--aanur-font-heading);">100%</span>
-							<span style="font-size: 14px; color: var(--aanur-muted); font-weight: 500; text-transform: uppercase;"><?php esc_html_e( 'WCAG 2.2 AA Pass', 'aanur' ); ?></span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+	<?php aanur_render_related_disciplines(); ?>
 
-	<!-- Bottom Discovery CTA -->
-	<section class="wrap aanur-bottom-cta" style="margin-top: 120px;">
-		<div class="aanur-bottom-cta-box">
-			<div class="g12" style="align-items: center;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Work With Us', 'aanur' ); ?></p>
-					<h2 class="aanur-bottom-cta-title">
-						<?php esc_html_e( 'Looking for a dedicated technical product partner?', 'aanur' ); ?>
-					</h2>
-					<p class="aanur-bottom-cta-text">
-						<?php esc_html_e( 'Let’s discuss your vision and see how our integrated studio can help you launch faster and rank higher.', 'aanur' ); ?>
-					</p>
-				</div>
-				<div class="c4 aanur-bottom-cta-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn">
-						<?php esc_html_e( 'Book a discovery call', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-</div>
+	<?php aanur_render_bottom_cta(
+		__( 'Ready to partner with one accountable studio', 'aanur' ),
+		__( 'Book a 30-minute discovery call directly with Khairul and our engineering lead.', 'aanur' ),
+		__( 'Work with us', 'aanur' )
+	); ?>
+
+</main>
 
 <?php
 }

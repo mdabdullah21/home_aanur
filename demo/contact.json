@@ -38,9 +38,10 @@
                         },
                         "btn_text": "Explore services",
                         "btn_url": {
-                            "url": "http://localhost:8885/services/"
+                            "url": "/services/"
                         },
-                        "show_video": "no"
+                        "show_video": "no",
+                        "studio_badge": "Start a Conversation \u00b7 < 24h Reply"
                     }
                 }
             ]
@@ -125,7 +126,7 @@
                                 "_id": "cf1",
                                 "question": "What details are most helpful to include?",
                                 "answer": "A brief overview of your product, your target users, any existing wireframes or live URLs, your target launch date, and your approximate budget tier.",
-                                "is_open": "yes"
+                                "is_open": "no"
                             },
                             {
                                 "_id": "cf2",

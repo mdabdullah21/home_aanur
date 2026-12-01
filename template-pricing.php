@@ -3,6 +3,9 @@
  * Template Name: Aanur Pricing & Engagement
  * Template Post Type: page
  *
+ * Senior Editorial Light pricing tiers mirroring the Homepage Pricing Table,
+ * paired with a full capability matrix & transparent FAQ.
+ *
  * @package Aanur
  */
 
@@ -16,283 +19,151 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 } else {
 ?>
 
-<div class="aanur-page-shell">
-	<!-- Hero Header -->
-	<header class="aanur-page-hero">
+<main id="primary" class="aanur-light-main">
+
+	<!-- 1. Editorial Pricing Hero -->
+	<header class="aanur-sub-hero">
 		<div class="wrap">
 			<?php aanur_breadcrumbs(); ?>
-			<div class="g12" style="align-items: end; margin-top: 16px;">
-				<div class="c8">
-					<p class="label" style="margin-bottom: 14px;"><?php esc_html_e( 'Engagement Models', 'aanur' ); ?></p>
-					<h1 class="aanur-page-hero-title">
-						<?php esc_html_e( 'Transparent investment. Zero hidden fees.', 'aanur' ); ?>
+
+			<div class="aanur-sub-hero-top">
+				<div style="flex: 2 1 480px;">
+					<span class="aanur-sub-eyebrow">
+						<span class="aanur-sub-eyebrow-dot"></span>
+						<?php esc_html_e( 'Engagement models · USD', 'aanur' ); ?>
+					</span>
+					<h1 class="aanur-sub-hero-title">
+						<?php esc_html_e( 'Transparent investment. Zero hidden fees', 'aanur' ); ?><span style="color: #C2410C;">.</span>
 					</h1>
 				</div>
-				<div class="c4">
-					<p class="aanur-page-hero-desc">
-						<?php esc_html_e( 'Fixed-scope pricing for defined project builds, and predictable monthly retainers for scaling teams. Rates in USD.', 'aanur' ); ?>
+
+				<div class="aanur-sub-hero-rail">
+					<p class="aanur-sub-lead">
+						<?php esc_html_e( 'Fixed-scope milestones for clearly defined builds, or embedded monthly retainers for continuous product velocity. 100% source code transfer guaranteed.', 'aanur' ); ?>
 					</p>
 				</div>
 			</div>
 		</div>
 	</header>
 
-	<!-- Tiered Pricing Cards -->
-	<section class="wrap aanur-pricing-section" style="margin-top: 60px;">
-		<div class="g12 aanur-pricing-grid">
+	<!-- 2. 3-Tier Pricing Grid (Matches Homepage Pricing 1:1) -->
+	<section class="wrap" style="margin-top: 64px;" aria-label="<?php esc_attr_e( 'Pricing Packages', 'aanur' ); ?>">
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
 
-			<!-- Plan 1: Sprint -->
-			<div class="c4 aanur-price-card">
-				<div class="aanur-price-header">
-					<span class="aanur-price-badge"><?php esc_html_e( 'Fast Impact', 'aanur' ); ?></span>
-					<h2 class="aanur-price-title"><?php esc_html_e( 'Sprint', 'aanur' ); ?></h2>
-					<p class="aanur-price-subtitle"><?php esc_html_e( 'A focused 2–4 week engagement for audits, prototypes, or CWV fixes.', 'aanur' ); ?></p>
-				</div>
+			<!-- Tier 1: Sprint -->
+			<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<span class="tag" style="margin-bottom: 14px;"><?php esc_html_e( 'Fast Impact · 2–4 Weeks', 'aanur' ); ?></span>
+					<h2 class="d" style="margin: 0; font-size: 26px; font-weight: 700; color: #0B0D12;"><?php esc_html_e( 'Sprint', 'aanur' ); ?></h2>
+					<p style="color: #4A4F5C; font-size: 15px; line-height: 1.55; margin-top: 8px;"><?php esc_html_e( 'Focused engagement for UI/UX audits, Figma prototypes, or Core Web Vitals fixes.', 'aanur' ); ?></p>
+					<div class="d" style="font-size: 36px; font-weight: 700; margin-top: 24px; color: #0B0D12;">$4,500 – $7,500</div>
+					<div style="font-size: 14px; color: #4A4F5C; margin-top: 4px;"><?php esc_html_e( 'per sprint · fixed scope', 'aanur' ); ?></div>
 
-				<div class="aanur-price-amount-box">
-					<span class="aanur-price-val">$4,500 &ndash; $7,500</span>
-					<span class="aanur-price-period"><?php esc_html_e( 'per sprint / fixed scope', 'aanur' ); ?></span>
-				</div>
-
-				<div class="aanur-price-features">
-					<p class="label" style="color: var(--aanur-cream); margin-bottom: 12px;"><?php esc_html_e( 'What is included:', 'aanur' ); ?></p>
-					<ul class="aanur-price-list">
-						<li>Deep UI/UX or Technical SEO audit</li>
-						<li>Interactive Figma prototype or CWV overhaul</li>
-						<li>Prioritized backlog &amp; technical specification</li>
-						<li>One complete round of revisions</li>
-						<li>Direct Slack communication with product lead</li>
+					<ul style="list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #0B0D12;">
+						<li>&#10003; <?php esc_html_e( 'UX, codebase, or Technical SEO audit', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'Interactive Figma prototype or CWV overhaul', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'Prioritized roadmap &amp; handoff specification', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'Direct Slack communication with lead', 'aanur' ); ?></li>
 					</ul>
 				</div>
-
-				<div class="aanur-price-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn btn-outline" style="width: 100%; text-align: center;">
-						<?php esc_html_e( 'Book a sprint', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-outline-light" style="margin-top: 32px; width: 100%;">
+					<?php esc_html_e( 'Book a sprint →', 'aanur' ); ?>
+				</a>
 			</div>
 
-			<!-- Plan 2: Product Build (Featured) -->
-			<div class="c4 aanur-price-card is-featured">
-				<div class="aanur-featured-ribbon"><?php esc_html_e( 'Most Popular', 'aanur' ); ?></div>
-				<div class="aanur-price-header">
-					<span class="aanur-price-badge" style="background: rgba(232, 70, 26, 0.12); color: #C2410C; border-color: rgba(232, 70, 26, 0.35);"><?php esc_html_e( 'End-to-End', 'aanur' ); ?></span>
-					<h2 class="aanur-price-title"><?php esc_html_e( 'Product Build', 'aanur' ); ?></h2>
-					<p class="aanur-price-subtitle"><?php esc_html_e( 'Complete research, design system, engineering & SEO launch.', 'aanur' ); ?></p>
-				</div>
+			<!-- Tier 2: Product Build (Featured Dark) -->
+			<div style="background: #0B0D12; color: #F4F3EF; border: 1px solid #0B0D12; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<span style="display: inline-flex; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: rgba(232, 70, 26, 0.2); color: #F4F3EF; border: 1px solid rgba(232, 70, 26, 0.5); margin-bottom: 14px;">
+						<?php esc_html_e( 'Most Popular · End-to-End', 'aanur' ); ?>
+					</span>
+					<h2 class="d" style="margin: 0; font-size: 26px; font-weight: 700; color: #F4F3EF;"><?php esc_html_e( 'Product build', 'aanur' ); ?></h2>
+					<p style="color: #AEB7C8; font-size: 15px; line-height: 1.55; margin-top: 8px;"><?php esc_html_e( 'Complete research, Figma design system, WordPress or Flutter engineering, and SEO launch.', 'aanur' ); ?></p>
+					<div class="d" style="font-size: 36px; font-weight: 700; margin-top: 24px; color: #F4F3EF;">$12,000 – $28,000</div>
+					<div style="font-size: 14px; color: #AEB7C8; margin-top: 4px;"><?php esc_html_e( 'per build · milestone based', 'aanur' ); ?></div>
 
-				<div class="aanur-price-amount-box">
-					<span class="aanur-price-val">$12,000 &ndash; $28,000</span>
-					<span class="aanur-price-period"><?php esc_html_e( 'per project / milestone based', 'aanur' ); ?></span>
-				</div>
-
-				<div class="aanur-price-features">
-					<p class="label" style="color: var(--aanur-cream); margin-bottom: 12px;"><?php esc_html_e( 'What is included:', 'aanur' ); ?></p>
-					<ul class="aanur-price-list">
-						<li>Research-led UI/UX &amp; Figma design system</li>
-						<li>Custom WordPress or Flutter iOS/Android app</li>
-						<li>Sub-1.8s LCP &amp; WCAG 2.2 AA accessibility</li>
-						<li>JSON-LD structured schema &amp; SEO launch setup</li>
-						<li>Weekly recorded Loom demos &amp; live staging URL</li>
-						<li>30-day post-launch warranty &amp; bug fixes</li>
-						<li>100% intellectual property &amp; source code transfer</li>
+					<ul style="list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #F4F3EF;">
+						<li>&#10003; <?php esc_html_e( 'Research-led UI/UX &amp; Figma system', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'WordPress site or Flutter iOS/Android app', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'Sub-1.8s LCP &amp; WCAG 2.2 AA accessibility', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'JSON-LD schema &amp; 30-day launch warranty', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( '100% IP &amp; source code ownership', 'aanur' ); ?></li>
 					</ul>
 				</div>
-
-				<div class="aanur-price-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn" style="width: 100%; text-align: center;">
-						<?php esc_html_e( 'Start a project build', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light" style="margin-top: 32px; width: 100%;">
+					<?php esc_html_e( 'Start a build →', 'aanur' ); ?>
+				</a>
 			</div>
 
-			<!-- Plan 3: Retainer -->
-			<div class="c4 aanur-price-card">
-				<div class="aanur-price-header">
-					<span class="aanur-price-badge"><?php esc_html_e( 'Dedicated Team', 'aanur' ); ?></span>
-					<h2 class="aanur-price-title"><?php esc_html_e( 'Retainer', 'aanur' ); ?></h2>
-					<p class="aanur-price-subtitle"><?php esc_html_e( 'An embedded senior team for continuous iteration and growth.', 'aanur' ); ?></p>
-				</div>
+			<!-- Tier 3: Retainer -->
+			<div style="background: #FFFFFF; border: 1px solid #E4E3DE; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<span class="tag" style="margin-bottom: 14px;"><?php esc_html_e( 'Dedicated Pod · Monthly', 'aanur' ); ?></span>
+					<h2 class="d" style="margin: 0; font-size: 26px; font-weight: 700; color: #0B0D12;"><?php esc_html_e( 'Retainer', 'aanur' ); ?></h2>
+					<p style="color: #4A4F5C; font-size: 15px; line-height: 1.55; margin-top: 8px;"><?php esc_html_e( 'Embedded senior designer and engineering pod for ongoing roadmap execution.', 'aanur' ); ?></p>
+					<div class="d" style="font-size: 36px; font-weight: 700; margin-top: 24px; color: #0B0D12;">$6,000 – $12,000</div>
+					<div style="font-size: 14px; color: #4A4F5C; margin-top: 4px;"><?php esc_html_e( 'per month · flexible cadence', 'aanur' ); ?></div>
 
-				<div class="aanur-price-amount-box">
-					<span class="aanur-price-val">$6,000 &ndash; $12,000</span>
-					<span class="aanur-price-period"><?php esc_html_e( 'per month / quarterly cadence', 'aanur' ); ?></span>
-				</div>
-
-				<div class="aanur-price-features">
-					<p class="label" style="color: var(--aanur-cream); margin-bottom: 12px;"><?php esc_html_e( 'What is included:', 'aanur' ); ?></p>
-					<ul class="aanur-price-list">
-						<li>Monthly sprint planning &amp; roadmap execution</li>
-						<li>Continuous feature development &amp; design iteration</li>
-						<li>Ongoing Technical SEO &amp; Core Web Vitals telemetry</li>
-						<li>Guaranteed priority SLA &amp; dedicated Slack channel</li>
-						<li>Monthly revenue and performance attribution reports</li>
-						<li>Flexible unused sprint hour roll-over</li>
+					<ul style="list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #0B0D12;">
+						<li>&#10003; <?php esc_html_e( 'Monthly sprint roadmap &amp; feature releases', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'Design + Engineering + Technical SEO access', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'Priority Slack channel &amp; SLA guarantee', 'aanur' ); ?></li>
+						<li>&#10003; <?php esc_html_e( 'Monthly speed &amp; ranking telemetry report', 'aanur' ); ?></li>
 					</ul>
 				</div>
-
-				<div class="aanur-price-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn btn-outline" style="width: 100%; text-align: center;">
-						<?php esc_html_e( 'Inquire about retainers', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-outline-light" style="margin-top: 32px; width: 100%;">
+					<?php esc_html_e( 'Inquire on retainer →', 'aanur' ); ?>
+				</a>
 			</div>
 
 		</div>
 	</section>
 
-	<!-- Full Feature Comparison Table -->
-	<section class="wrap aanur-comparison-section" style="margin-top: 100px;">
-		<div class="aanur-tech-box">
-			<div class="g12" style="align-items: center; margin-bottom: 36px;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Feature Breakdown', 'aanur' ); ?></p>
-					<h2 class="aanur-section-heading"><?php esc_html_e( 'Compare engagement capabilities.', 'aanur' ); ?></h2>
-				</div>
-				<div class="c4">
-					<p style="color: var(--aanur-muted); font-size: 14px; margin: 0;">
-						<?php esc_html_e( 'All engagements include senior leadership attention and complete source asset ownership.', 'aanur' ); ?>
-					</p>
-				</div>
-			</div>
-
-			<div class="aanur-table-wrapper" style="overflow-x: auto;">
-				<table class="aanur-compare-table">
-					<thead>
-						<tr>
-							<th style="width: 40%; text-align: left;"><?php esc_html_e( 'Capability / Deliverable', 'aanur' ); ?></th>
-							<th style="width: 20%; text-align: center;"><?php esc_html_e( 'Sprint', 'aanur' ); ?></th>
-							<th style="width: 20%; text-align: center; color: var(--aanur-gradient-end);"><?php esc_html_e( 'Product Build', 'aanur' ); ?></th>
-							<th style="width: 20%; text-align: center;"><?php esc_html_e( 'Retainer', 'aanur' ); ?></th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td>Discovery Workshop &amp; Technical PRD</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-						<tr>
-							<td>Figma Design System with Tokens</td>
-							<td class="text-center">&mdash;</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-						<tr>
-							<td>Clickable High-Fidelity Prototype</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-						<tr>
-							<td>Production Code (WordPress or Flutter)</td>
-							<td class="text-center">Partial / Fixes</td>
-							<td class="text-center">&#10003; Full Build</td>
-							<td class="text-center">&#10003; Continuous</td>
-						</tr>
-						<tr>
-							<td>Core Web Vitals &lt; 1.8s Guarantee</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-						<tr>
-							<td>WCAG 2.2 AA Accessibility Compliance</td>
-							<td class="text-center">Audit Only</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-						<tr>
-							<td>Schema.org JSON-LD Architecture</td>
-							<td class="text-center">Optional</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-						<tr>
-							<td>Weekly Recorded Loom Demos</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-						<tr>
-							<td>Direct Slack Channel Access</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003; Priority</td>
-						</tr>
-						<tr>
-							<td>Post-Launch Warranty</td>
-							<td class="text-center">14 Days</td>
-							<td class="text-center">30 Days</td>
-							<td class="text-center">Ongoing</td>
-						</tr>
-						<tr>
-							<td>100% IP &amp; Git Code Ownership</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-							<td class="text-center">&#10003;</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+	<!-- 3. Transparent Comparison Matrix -->
+	<section class="wrap" style="margin-top: 80px;" aria-label="<?php esc_attr_e( 'Plan Feature Comparison', 'aanur' ); ?>">
+		<div class="aanur-light-card" style="overflow-x: auto;">
+			<h2 class="d" style="margin: 0 0 24px; font-size: 28px; font-weight: 700; color: #0B0D12;">
+				<?php esc_html_e( 'Compare engagement capabilities', 'aanur' ); ?><span style="color: #C2410C;">.</span>
+			</h2>
+			<table style="width: 100%; border-collapse: collapse; min-width: 600px; font-size: 15px;">
+				<thead>
+					<tr style="border-bottom: 2px solid #E4E3DE; text-align: left;">
+						<th style="padding: 14px 12px; color: #0B0D12;"><?php esc_html_e( 'Deliverable / Standard', 'aanur' ); ?></th>
+						<th style="padding: 14px 12px; text-align: center; color: #0B0D12;"><?php esc_html_e( 'Sprint', 'aanur' ); ?></th>
+						<th style="padding: 14px 12px; text-align: center; color: #C2410C;"><?php esc_html_e( 'Product Build', 'aanur' ); ?></th>
+						<th style="padding: 14px 12px; text-align: center; color: #0B0D12;"><?php esc_html_e( 'Retainer', 'aanur' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+					$rows = array(
+						array( __( 'Direct senior lead access (Slack / Loom)', 'aanur' ), '&#10003;', '&#10003;', '&#10003;' ),
+						array( __( '100% Figma &amp; source repository ownership', 'aanur' ), '&#10003;', '&#10003;', '&#10003;' ),
+						array( __( 'Full production engineering &amp; launch QA', 'aanur' ), '&mdash;', '&#10003;', '&#10003;' ),
+						array( __( 'Sub-1.8s LCP &amp; WCAG 2.2 AA validation', 'aanur' ), '&mdash;', '&#10003;', '&#10003;' ),
+						array( __( 'Ongoing monthly SEO &amp; conversion optimization', 'aanur' ), '&mdash;', '&mdash;', '&#10003;' ),
+					);
+					foreach ( $rows as $row ) :
+					?>
+					<tr style="border-bottom: 1px solid #E4E3DE;">
+						<td style="padding: 14px 12px; color: #0B0D12; font-weight: 500;"><?php echo wp_kses_post( $row[0] ); ?></td>
+						<td style="padding: 14px 12px; text-align: center; color: #4A4F5C;"><?php echo wp_kses_post( $row[1] ); ?></td>
+						<td style="padding: 14px 12px; text-align: center; color: #C2410C; font-weight: 700;"><?php echo wp_kses_post( $row[2] ); ?></td>
+						<td style="padding: 14px 12px; text-align: center; color: #4A4F5C;"><?php echo wp_kses_post( $row[3] ); ?></td>
+					</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
 		</div>
 	</section>
 
-	<!-- Pricing FAQ -->
-	<section class="wrap aanur-services-faq-section" style="margin-top: 100px;">
-		<div class="g12">
-			<div class="c5">
-				<p class="label"><?php esc_html_e( 'Pricing FAQ', 'aanur' ); ?></p>
-				<h2 class="aanur-section-heading"><?php esc_html_e( 'Billing &amp; contract details.', 'aanur' ); ?></h2>
-				<p style="color: var(--aanur-muted); font-size: 15px; margin-top: 16px;">
-					<?php esc_html_e( 'Simple, clear agreements with no lock-in. Have questions regarding international invoicing?', 'aanur' ); ?>
-				</p>
-			</div>
+	<?php aanur_render_bottom_cta(
+		__( 'Need a custom fixed-scope estimate', 'aanur' ),
+		__( 'Share your product goals and target launch date. We send clear sprint pricing within 24 hours.', 'aanur' ),
+		__( 'Custom estimate', 'aanur' )
+	); ?>
 
-			<div class="c7 aanur-faq-accordion">
-				<details open>
-					<summary><?php esc_html_e( 'What currency and payment methods do you accept?', 'aanur' ); ?></summary>
-					<p><?php esc_html_e( 'All our contracts and invoices are denominated in United States Dollars (USD). We support standard international wire transfers (ACH, SWIFT), Wise, and credit card payments via Stripe.', 'aanur' ); ?></p>
-				</details>
-				<details>
-					<summary><?php esc_html_e( 'How are payment milestones structured?', 'aanur' ); ?></summary>
-					<p><?php esc_html_e( 'For fixed-scope builds, engagements typically follow a 50% deposit upon kickoff and 50% upon final delivery and acceptance. For larger builds, we break payments into 3 milestone disbursements tied directly to tangible demo deliveries.', 'aanur' ); ?></p>
-				</details>
-				<details>
-					<summary><?php esc_html_e( 'Are there long-term contracts for the Retainer tier?', 'aanur' ); ?></summary>
-					<p><?php esc_html_e( 'No. Our monthly retainers are structured on a flexible 30-day rolling agreement after an initial 3-month trial cadence. You can pause or cancel at any time with 30 days notice.', 'aanur' ); ?></p>
-				</details>
-				<details>
-					<summary><?php esc_html_e( 'Do you charge extra for source files or Figma assets?', 'aanur' ); ?></summary>
-					<p><?php esc_html_e( 'Never. You own 100% of all intellectual property, design tokens, Figma libraries, and source code upon invoice settlement. There are no proprietary lock-ins.', 'aanur' ); ?></p>
-				</details>
-			</div>
-		</div>
-	</section>
-
-	<!-- Bottom Discovery CTA -->
-	<section class="wrap aanur-bottom-cta" style="margin-top: 120px;">
-		<div class="aanur-bottom-cta-box">
-			<div class="g12" style="align-items: center;">
-				<div class="c8">
-					<p class="label"><?php esc_html_e( 'Custom Scope', 'aanur' ); ?></p>
-					<h2 class="aanur-bottom-cta-title">
-						<?php esc_html_e( 'Need a custom scoping proposal?', 'aanur' ); ?>
-					</h2>
-					<p class="aanur-bottom-cta-text">
-						<?php esc_html_e( 'Tell us about your project specifics. We will provide a tailored milestone roadmap and exact estimate within 24 hours.', 'aanur' ); ?>
-					</p>
-				</div>
-				<div class="c4 aanur-bottom-cta-action">
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn">
-						<?php esc_html_e( 'Request a proposal', 'aanur' ); ?> &rarr;
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-</div>
+</main>
 
 <?php
 }

@@ -1370,3 +1370,218 @@ body.aanur-light-theme .aanur-cs-prose > p,
 body.aanur-light-theme .aanur-article-content > p {
   max-width: 72ch;
 }
+
+/* ==========================================================================
+   Senior Editorial Subpage System (1:1 Light Home Visual DNA)
+   ========================================================================== */
+.aanur-sub-hero {
+  padding: 56px 0 48px;
+  border-bottom: 1px solid var(--aanur-light-border);
+}
+
+.aanur-sub-hero-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.aanur-sub-hero-title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: clamp(42px, 5.8vw, 72px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--aanur-light-text);
+  max-width: 15ch;
+  flex: 2 1 480px;
+}
+
+.aanur-sub-hero-rail {
+  flex: 1 1 320px;
+  max-width: 440px;
+}
+
+.aanur-sub-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aanur-light-text);
+  margin-bottom: 14px;
+}
+
+.aanur-sub-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--aanur-light-accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.aanur-sub-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #3A3F4B;
+}
+
+.aanur-sub-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.aanur-btn-primary-light {
+  background: var(--aanur-light-accent);
+  color: var(--aanur-light-text);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 24px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.aanur-btn-outline-light {
+  background: transparent;
+  color: var(--aanur-light-text);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 24px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--aanur-light-border-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.aanur-btn-outline-light:hover {
+  border-color: var(--aanur-light-text);
+  background: rgba(11, 13, 18, 0.03);
+}
+
+/* Signature Dark Contrast Band (Mirrors Homepage Standards & Showcase) */
+.aanur-dark-band {
+  background: var(--aanur-light-dark-bg);
+  color: var(--aanur-light-dark-text);
+  border-radius: 24px;
+  padding: clamp(32px, 5vw, 56px);
+}
+
+.aanur-dark-band-surface {
+  background: var(--aanur-light-dark-card);
+  border: 1px solid var(--aanur-light-dark-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.aanur-section-head-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.aanur-section-display {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: clamp(34px, 4.4vw, 54px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--aanur-light-text);
+}
+
+.aanur-light-card {
+  background: var(--aanur-light-card-white);
+  border: 1px solid var(--aanur-light-border);
+  border-radius: 20px;
+  padding: 32px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aanur-light-card:hover {
+  border-color: rgba(232, 70, 26, 0.35);
+}
+
+/* Cross-Discipline SEO Internal Linking Strip */
+.aanur-cross-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.aanur-cross-link-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--aanur-light-card-white);
+  border: 1px solid var(--aanur-light-border);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--aanur-light-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aanur-cross-link-card:hover {
+  border-color: var(--aanur-light-accent);
+  box-shadow: 0 8px 24px rgba(11, 13, 18, 0.04);
+  opacity: 1 !important;
+}
+
+/* Featured Blog Article Card */
+.aanur-featured-post-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 36px;
+  background: var(--aanur-light-card-white);
+  border: 1px solid var(--aanur-light-border);
+  border-radius: 24px;
+  padding: 32px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 860px) {
+  .aanur-featured-post-card,
+  .aanur-cs-layout-split {
+    grid-template-columns: 1fr !important;
+    padding: 20px;
+    gap: 24px;
+  }
+  .aanur-sub-hero {
+    padding: 40px 0 36px;
+  }
+  .aanur-light-card {
+    padding: 24px 20px;
+  }
+  .aanur-dark-band {
+    border-radius: 20px;
+    padding: 28px 20px;
+  }
+}
