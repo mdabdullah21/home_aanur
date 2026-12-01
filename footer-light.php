@@ -84,6 +84,12 @@
 							<a class="aanur-light-footer-link" href="<?php echo esc_url( home_url( '/#reviews' ) ); ?>"><?php esc_html_e( 'Reviews', 'aanur' ); ?></a>
 							<a class="aanur-light-footer-link" href="<?php echo esc_url( aanur_section_url( 'contact', '#contact' ) ); ?>"><?php esc_html_e( 'Contact', 'aanur' ); ?></a>
 							<?php
+							$portal_url = get_theme_mod( 'aanur_portal_url', 'https://portal.aanur.com' );
+							if ( ! empty( $portal_url ) ) :
+							?>
+							<a class="aanur-light-footer-link" href="<?php echo esc_url( $portal_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Client Portal &amp; Orders ↗', 'aanur' ); ?></a>
+							<?php endif; ?>
+							<?php
 						}
 						?>
 					</div>

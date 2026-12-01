@@ -92,11 +92,30 @@ function aanur_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Client Portal URL (portal.aanur.com)
+	$wp_customize->add_setting(
+		'aanur_portal_url',
+		array(
+			'default'           => 'https://portal.aanur.com',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		'aanur_portal_url',
+		array(
+			'label'       => __( 'Client Portal & Order Management URL', 'aanur' ),
+			'description' => __( 'Sub-site handling orders, escrow checkout, and client reviews (e.g. https://portal.aanur.com).', 'aanur' ),
+			'section'     => 'aanur_theme_options',
+			'type'        => 'url',
+			'priority'    => 27,
+		)
+	);
+
 	// Remote WordPress Reviews API URL
 	$wp_customize->add_setting(
 		'aanur_reviews_api_url',
 		array(
-			'default'           => '',
+			'default'           => 'https://portal.aanur.com/wp-json/nymia/v1/reviews',
 			'sanitize_callback' => 'esc_url_raw',
 		)
 	);
@@ -104,7 +123,7 @@ function aanur_customize_register( $wp_customize ) {
 		'aanur_reviews_api_url',
 		array(
 			'label'       => __( 'Remote WordPress Reviews API URL', 'aanur' ),
-			'description' => __( 'Enter any WordPress REST API URL (e.g. https://remote-site.com/wp-json/wp/v2/comments or /reviews). When provided, all reviews from that site will automatically show on the homepage and review sections.', 'aanur' ),
+			'description' => __( 'WordPress REST endpoint providing verified client reviews (default: https://portal.aanur.com/wp-json/nymia/v1/reviews).', 'aanur' ),
 			'section'     => 'aanur_theme_options',
 			'type'        => 'url',
 			'priority'    => 28,

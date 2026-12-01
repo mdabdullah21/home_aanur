@@ -25,9 +25,9 @@ class Aanur_Review_Importer {
 	 * @return array Array of normalized review objects.
 	 */
 	public static function get_reviews( $api_url = '', $limit = 12, $force_refresh = false ) {
-		// If no URL passed to method, check Customizer/Theme option
+		// If no URL passed to method, check Customizer/Theme option, defaulting to Client Portal API
 		if ( empty( $api_url ) ) {
-			$api_url = get_theme_mod( 'aanur_reviews_api_url', get_option( 'aanur_reviews_api_url', '' ) );
+			$api_url = get_theme_mod( 'aanur_reviews_api_url', get_option( 'aanur_reviews_api_url', 'https://portal.aanur.com/wp-json/nymia/v1/reviews' ) );
 		}
 
 		$api_url = trim( (string) $api_url );
@@ -42,17 +42,19 @@ class Aanur_Review_Importer {
 			if ( isset( $_GET['aanur_refresh_reviews'] ) || isset( $_GET['refresh_reviews'] ) ) {
 				$force_refresh = true;
 			}
-			if ( class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-				// Still use short cache or allow fresh preview
-			}
 		}
 
 		$cache_key = self::TRANSIENT_PREFIX . md5( $api_url . '_' . $limit );
+		$empty_key = $cache_key . '_empty';
 
 		if ( ! $force_refresh ) {
 			$cached = get_transient( $cache_key );
 			if ( false !== $cached && is_array( $cached ) && ! empty( $cached ) ) {
 				return array_slice( $cached, 0, $limit );
+			}
+			// Avoid hammering remote API when portal currently has 0 published reviews
+			if ( false !== get_transient( $empty_key ) ) {
+				return self::get_fallback_reviews( $limit );
 			}
 		}
 
@@ -60,15 +62,13 @@ class Aanur_Review_Importer {
 		$reviews = self::fetch_from_api( $api_url, $limit );
 
 		if ( ! empty( $reviews ) ) {
+			delete_transient( $empty_key );
 			set_transient( $cache_key, $reviews, self::CACHE_EXPIRATION );
 			return array_slice( $reviews, 0, $limit );
 		}
 
-		// If remote fetch returned empty or failed, attempt reading older cache or fallback
-		$old_cached = get_transient( $cache_key );
-		if ( ! empty( $old_cached ) && is_array( $old_cached ) ) {
-			return array_slice( $old_cached, 0, $limit );
-		}
+		// Cache empty state briefly (15 minutes) to keep TTFB sub-50ms
+		set_transient( $empty_key, 1, 900 );
 
 		return self::get_fallback_reviews( $limit );
 	}
@@ -97,8 +97,8 @@ class Aanur_Review_Importer {
 		$response = wp_remote_get(
 			$request_url,
 			array(
-				'timeout'     => 12,
-				'sslverify'   => false,
+				'timeout'     => 4,
+				'sslverify'   => true,
 				'headers'     => array(
 					'Accept'     => 'application/json',
 					'User-Agent' => 'WordPress/Aanur-Review-Importer; ' . home_url(),
@@ -155,7 +155,11 @@ class Aanur_Review_Importer {
 
 			// 1. Author Name
 			$name = '';
-			if ( ! empty( $item['author_name'] ) ) {
+			if ( ! empty( $item['reviewer_name'] ) ) {
+				$name = $item['reviewer_name'];
+			} elseif ( ! empty( $item['client_name'] ) ) {
+				$name = $item['client_name'];
+			} elseif ( ! empty( $item['author_name'] ) ) {
 				$name = $item['author_name'];
 			} elseif ( ! empty( $item['reviewer'] ) ) {
 				$name = $item['reviewer'];
@@ -174,7 +178,13 @@ class Aanur_Review_Importer {
 
 			// 2. Review Content / Quote
 			$content = '';
-			if ( ! empty( $item['content']['rendered'] ) ) {
+			if ( ! empty( $item['comment'] ) && is_string( $item['comment'] ) ) {
+				$content = $item['comment'];
+			} elseif ( ! empty( $item['review_text'] ) && is_string( $item['review_text'] ) ) {
+				$content = $item['review_text'];
+			} elseif ( ! empty( $item['text'] ) && is_string( $item['text'] ) ) {
+				$content = $item['text'];
+			} elseif ( ! empty( $item['content']['rendered'] ) ) {
 				$content = $item['content']['rendered'];
 			} elseif ( ! empty( $item['content'] ) && is_string( $item['content'] ) ) {
 				$content = $item['content'];
@@ -206,12 +216,16 @@ class Aanur_Review_Importer {
 			}
 			$rating = max( 1, min( 5, $rating ) );
 
-			// 4. Client Role / Company
+			// 4. Client Role / Company / Gig / Country
 			$role = '';
 			if ( ! empty( $item['role'] ) && is_string( $item['role'] ) ) {
 				$role = $item['role'];
 			} elseif ( ! empty( $item['company'] ) && is_string( $item['company'] ) ) {
 				$role = $item['company'];
+			} elseif ( ! empty( $item['gig_title'] ) && is_string( $item['gig_title'] ) ) {
+				$role = $item['gig_title'];
+			} elseif ( ! empty( $item['country'] ) && is_string( $item['country'] ) ) {
+				$role = $item['country'];
 			} elseif ( ! empty( $item['meta']['company'] ) ) {
 				$role = $item['meta']['company'];
 			} elseif ( ! empty( $item['meta']['role'] ) ) {
@@ -231,6 +245,12 @@ class Aanur_Review_Importer {
 				$avatar = esc_url_raw( $item['author_avatar_urls']['48'] );
 			} elseif ( ! empty( $item['reviewer_avatar_urls']['96'] ) ) {
 				$avatar = esc_url_raw( $item['reviewer_avatar_urls']['96'] );
+			} elseif ( ! empty( $item['reviewer_avatar'] ) && is_string( $item['reviewer_avatar'] ) ) {
+				$avatar = esc_url_raw( $item['reviewer_avatar'] );
+			} elseif ( ! empty( $item['author_avatar'] ) && is_string( $item['author_avatar'] ) ) {
+				$avatar = esc_url_raw( $item['author_avatar'] );
+			} elseif ( ! empty( $item['avatar_url'] ) && is_string( $item['avatar_url'] ) ) {
+				$avatar = esc_url_raw( $item['avatar_url'] );
 			} elseif ( ! empty( $item['avatar'] ) && is_string( $item['avatar'] ) ) {
 				$avatar = esc_url_raw( $item['avatar'] );
 			} elseif ( ! empty( $item['featured_media_src_url'] ) ) {
@@ -257,15 +277,21 @@ class Aanur_Review_Importer {
 				}
 			}
 
+			// 7. Platform & Source URL
+			$platform   = ! empty( $item['platform'] ) && is_string( $item['platform'] ) ? sanitize_text_field( $item['platform'] ) : __( 'Aanur Portal', 'aanur' );
+			$source_url = ! empty( $item['source_url'] ) ? esc_url_raw( $item['source_url'] ) : get_theme_mod( 'aanur_portal_url', 'https://portal.aanur.com' );
+
 			$normalized[] = array(
-				'name'      => $name,
-				'role'      => $role,
-				'quote'     => $content,
-				'rating'    => $rating,
-				'avatar'    => $avatar,
-				'initials'  => $initials,
-				'date'      => $date,
-				'verified'  => true,
+				'name'       => $name,
+				'role'       => $role,
+				'quote'      => $content,
+				'rating'     => $rating,
+				'avatar'     => $avatar,
+				'initials'   => $initials,
+				'date'       => $date,
+				'platform'   => $platform,
+				'source_url' => $source_url,
+				'verified'   => true,
 			);
 		}
 
@@ -282,7 +308,7 @@ class Aanur_Review_Importer {
 		$fallback = array(
 			array(
 				'name'      => 'Marcus Vance',
-				'role'      => 'Founder & CEO, Ledgerly',
+				'role'      => 'Founder & CEO, Fieldnote',
 				'quote'     => 'Aanur designed our fintech app in Figma and delivered the Flutter codebase two weeks ahead of schedule. Their team has zero translation loss between design and code.',
 				'rating'    => 5,
 				'avatar'    => '',

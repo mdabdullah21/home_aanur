@@ -60,7 +60,15 @@
 			?>
 		</nav>
 
-		<div style="display: flex; align-items: center; gap: 12px;">
+		<div style="display: flex; align-items: center; gap: 10px;">
+			<?php
+			$portal_url = get_theme_mod( 'aanur_portal_url', 'https://portal.aanur.com' );
+			if ( ! empty( $portal_url ) ) :
+			?>
+			<a href="<?php echo esc_url( $portal_url ); ?>" target="_blank" rel="noopener noreferrer" class="hide-m" style="border: 1px solid #D3D1CA; color: #0B0D12; font-weight: 600; font-size: 14px; padding: 10px 18px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center; text-decoration: none;">
+				<?php esc_html_e( 'Client Portal', 'aanur' ); ?>
+			</a>
+			<?php endif; ?>
 			<?php
 			$cta_text = get_theme_mod( 'aanur_header_cta_text', __( 'Start a project', 'aanur' ) );
 			$cta_link = get_theme_mod( 'aanur_header_cta_link', home_url( '/contact/' ) );
@@ -104,6 +112,9 @@
 				<?php
 			}
 			?>
+			<?php if ( ! empty( $portal_url ) ) : ?>
+			<a href="<?php echo esc_url( $portal_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Client Portal & Orders ↗', 'aanur' ); ?></a>
+			<?php endif; ?>
 			<a href="<?php echo esc_url( $cta_link ); ?>" style="color: #C2410C; font-weight: 700;"><?php echo esc_html( $cta_text ); ?> &rarr;</a>
 		</div>
 	</header>

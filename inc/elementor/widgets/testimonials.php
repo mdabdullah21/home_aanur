@@ -251,9 +251,11 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 					$rev_content = ! empty( $rev['quote'] ) ? $rev['quote'] : ( ! empty( $rev['content'] ) ? $rev['content'] : '' );
 					$rev_name    = ! empty( $rev['name'] ) ? $rev['name'] : __( 'Client', 'aanur' );
 					$rev_role    = ! empty( $rev['role'] ) ? $rev['role'] : __( 'Client Partner', 'aanur' );
-					$initials    = ! empty( $rev['initials'] ) ? $rev['initials'] : strtoupper( substr( $rev_name, 0, 2 ) );
-					$verify_link = ! empty( $rev['source_url'] ) ? $rev['source_url'] : ( $clutch_url ? $clutch_url : $linkedin_url );
-					$extra_cls   = ( $rev_idx >= 3 ) ? ' is-mobile-hidden' : '';
+					$initials     = ! empty( $rev['initials'] ) ? $rev['initials'] : strtoupper( substr( $rev_name, 0, 2 ) );
+					$portal_url   = get_theme_mod( 'aanur_portal_url', 'https://portal.aanur.com' );
+					$verify_link  = ! empty( $rev['source_url'] ) ? $rev['source_url'] : ( $portal_url ? $portal_url : ( $clutch_url ? $clutch_url : $linkedin_url ) );
+					$verify_label = ! empty( $rev['platform'] ) ? sprintf( '%s ↗', $rev['platform'] ) : __( 'Clutch ↗', 'aanur' );
+					$extra_cls    = ( $rev_idx >= 3 ) ? ' is-mobile-hidden' : '';
 					?>
 					<div class="aanur-light-review-card<?php echo esc_attr( $extra_cls ); ?>">
 						<div>
@@ -283,7 +285,7 @@ class Aanur_Testimonials_Widget extends Widget_Base {
 							</div>
 							<?php if ( ! empty( $verify_link ) ) : ?>
 							<a href="<?php echo esc_url( $verify_link ); ?>" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #00695C; background: #E6F4EA; padding: 6px 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap;">
-								<?php esc_html_e( 'Clutch ↗', 'aanur' ); ?>
+								<?php echo esc_html( $verify_label ); ?>
 							</a>
 							<?php endif; ?>
 						</div>

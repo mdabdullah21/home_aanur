@@ -77,6 +77,12 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 							</a>
 						</div>
 						<div>
+							<span style="font-size: 14px; color: #4A4F5C; display: block;"><?php esc_html_e( 'Client Portal &amp; Order Desk', 'aanur' ); ?></span>
+							<a href="<?php echo esc_url( get_theme_mod( 'aanur_portal_url', 'https://portal.aanur.com' ) ); ?>" target="_blank" rel="noopener noreferrer" style="font-size: 16px; font-weight: 600; color: #0B0D12; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none;">
+								portal.aanur.com &#8599;
+							</a>
+						</div>
+						<div>
 							<span style="font-size: 14px; color: #4A4F5C; display: block;"><?php esc_html_e( 'Overlap Hours', 'aanur' ); ?></span>
 							<strong style="font-size: 15px; color: #0B0D12;"><?php esc_html_e( 'US (EST/PST) · UK (GMT) · EU (CET) · AEST', 'aanur' ); ?></strong>
 						</div>

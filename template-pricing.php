@@ -117,6 +117,19 @@ if ( class_exists( '\Elementor\Plugin' ) && ( \Elementor\Plugin::$instance->prev
 			</div>
 
 		</div>
+
+		<?php $portal_url = get_theme_mod( 'aanur_portal_url', 'https://portal.aanur.com' ); ?>
+		<?php if ( ! empty( $portal_url ) ) : ?>
+		<div class="aanur-light-card" style="margin-top: 24px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+			<div>
+				<strong class="d" style="font-size: 19px; color: #0B0D12; display: block;"><?php esc_html_e( 'Order Management &amp; Verified Review Portal', 'aanur' ); ?></strong>
+				<span style="font-size: 15px; color: #4A4F5C;"><?php esc_html_e( 'Ready to book a scoped gig, manage active milestones, or leave a verified review?', 'aanur' ); ?></span>
+			</div>
+			<a href="<?php echo esc_url( trailingslashit( $portal_url ) . 'services/' ); ?>" target="_blank" rel="noopener noreferrer" class="aanur-btn-outline-light">
+				<?php esc_html_e( 'Open Client Portal (portal.aanur.com) ↗', 'aanur' ); ?>
+			</a>
+		</div>
+		<?php endif; ?>
 	</section>
 
 	<!-- 3. Transparent Comparison Matrix -->
