@@ -52,15 +52,15 @@ else :
 			<div style="flex: 1 1 240px; font-size: 14px; line-height: 1.6; color: #4A4F5C;">
 				<div style="display: flex; align-items: center; gap: 8px; color: #0B0D12; margin-bottom: 8px; font-weight: 500;">
 					<span style="width: 8px; height: 8px; border-radius: 50%; background: #D94312; display: inline-block;"></span>
-					<?php esc_html_e( 'Product & engineering studio', 'aanur' ); ?>
+					<?php esc_html_e( 'Product design & engineering studio', 'aanur' ); ?>
 				</div>
-				<?php esc_html_e( 'Working with teams in the US, UK, Canada, Australia, NZ, Switzerland & Korea', 'aanur' ); ?>
+				<?php esc_html_e( 'Partnering with startups in the USA, UK, Canada, Australia, NZ, Switzerland & Korea', 'aanur' ); ?>
 			</div>
 		</div>
 
 		<div style="display: flex; gap: 32px; align-items: center; justify-content: space-between; margin-top: 48px; flex-wrap: wrap;">
-			<p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: #3A3F4B;">
-				<?php esc_html_e( 'UI/UX, Flutter and WordPress engineering, and technical SEO, from one accountable team. For startups and scale-ups that want a long-term technical partner, not a chain of handoffs.', 'aanur' ); ?>
+			<p style="margin: 0; max-width: 580px; font-size: 19px; line-height: 1.6; color: #3A3F4B;">
+				<?php esc_html_e( 'Senior UI/UX design, custom WordPress and Webflow builds, Flutter app development, and technical SEO from one accountable studio. Built for US and UK startups wanting fast launches without agency handoffs.', 'aanur' ); ?>
 			</p>
 			<div style="display: flex; gap: 12px; flex-wrap: wrap;">
 				<a href="<?php echo esc_url( aanur_section_url( 'work', '#work' ) ); ?>" style="border: 1px solid #D3D1CA; font-weight: 600; font-size: 15px; padding: 12px 24px; min-height: 44px; border-radius: 999px; color: #0B0D12; background: transparent; display: inline-flex; align-items: center;">

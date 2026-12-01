@@ -113,7 +113,7 @@ $pillars = array(
 
 				<div class="aanur-sub-hero-rail">
 					<p class="aanur-sub-lead">
-						<?php esc_html_e( 'Take one discipline or all four. Every product ships accessible, blistering fast, and architected to rank on Google.', 'aanur' ); ?>
+						<?php esc_html_e( 'Senior digital product design and engineering services for US and UK teams. Take one sprint or all four disciplines—every build ships accessible, fast, and architected to rank.', 'aanur' ); ?>
 					</p>
 					<div class="aanur-sub-actions">
 						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="aanur-btn-primary-light">

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AANUR_VERSION', '1.4.1' );
+define( 'AANUR_VERSION', '1.4.2' );
 define( 'AANUR_DIR', get_template_directory() );
 define( 'AANUR_URI', get_template_directory_uri() );
 
@@ -617,8 +617,8 @@ function aanur_get_seo_context() {
 	$url   = is_front_page() ? home_url( '/' ) : get_permalink();
 
 	if ( is_front_page() ) {
-		$title = 'Aanur Studio | UI/UX, WordPress, Flutter & Technical SEO';
-		$desc  = 'Independent product design & engineering studio building UI/UX systems, high-speed WordPress sites, Flutter mobile apps, and technical SEO for growing teams.';
+		$title = 'UI/UX, WordPress, Flutter & SEO Studio | Aanur';
+		$desc  = 'Senior product design, custom WordPress, Flutter app development, and technical SEO studio for startups in the USA, UK, and worldwide.';
 	} elseif ( is_page_template( 'template-service-single.php' ) ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		$svc  = ( $slug && function_exists( 'aanur_get_service_config' ) ) ? aanur_get_service_config( $slug ) : array();
@@ -627,29 +627,29 @@ function aanur_get_seo_context() {
 			$desc  = $svc['meta_desc'] ?? '';
 		}
 	} elseif ( is_page_template( 'template-services.php' ) ) {
-		$title = 'Services: UI/UX, WordPress, Flutter & SEO | Aanur Studio';
-		$desc  = 'Explore Aanur Studio core disciplines: research-led UI/UX design, bespoke WordPress & Webflow builds, Flutter iOS/Android apps, and technical SEO audits.';
+		$title = 'UI/UX, WordPress, Flutter & SEO Services | Aanur';
+		$desc  = 'Hire one senior studio for UI/UX design systems, custom WordPress & Webflow builds, Flutter mobile apps, and technical SEO for US & UK teams.';
 	} elseif ( is_page_template( 'template-about.php' ) ) {
-		$title = 'About Aanur Studio | Senior Product & Engineering Team';
-		$desc  = 'Meet Aanur Studio — a senior multidisciplinary product design, Flutter, WordPress, and technical SEO studio partnering directly with founders worldwide.';
+		$title = 'About Aanur | Senior Design & Engineering Studio';
+		$desc  = 'Meet Aanur — a senior multidisciplinary product design, WordPress, Flutter, and technical SEO studio partnering with startups across the US & UK.';
 	} elseif ( is_page_template( 'template-contact.php' ) ) {
-		$title = 'Contact Aanur Studio | Book a 30-Min Discovery Call';
-		$desc  = 'Start a UI/UX, WordPress, Flutter, or technical SEO project with Aanur Studio. Book a 30-minute discovery call and receive a reply within one business day.';
+		$title = 'Contact Aanur | Book a Free Discovery Call';
+		$desc  = 'Start a UI/UX, custom WordPress, Flutter, or technical SEO sprint. Book a free discovery call and get a scoped roadmap within 24 hours.';
 	} elseif ( is_page_template( 'template-pricing.php' ) ) {
-		$title = 'Pricing & Sprint Engagements | Aanur Studio';
-		$desc  = 'Transparent fixed-scope sprints, full product builds, and dedicated engineering retainers from Aanur Studio with 100% source code ownership.';
+		$title = 'UI/UX, WordPress & SEO Pricing | Aanur Studio';
+		$desc  = 'Transparent fixed-scope sprints from $1,550, custom WordPress builds, Flutter apps, and dedicated retainers for US & UK startups.';
 	} elseif ( is_page_template( 'template-work.php' ) ) {
 		$title = 'Selected Work & Case Studies | Aanur Studio';
-		$desc  = 'Explore client launches built by Aanur Studio across SaaS dashboards, DTC stores, hospitality booking platforms, and high-speed SEO builds.';
+		$desc  = 'Explore SaaS, DTC e-commerce, booking, and technical SEO launches crafted by Aanur for high-growth teams in the USA, UK, and worldwide.';
 	} elseif ( is_page_template( 'template-case-study.php' ) ) {
 		$title = 'Audit Shortcut Case Study — Compliance SaaS | Aanur Studio';
 		$desc  = 'How Aanur Studio unified product design, fast web engineering, and technical SEO for Audit Shortcut—driving +185% demo conversions and 1.2s LCP.';
 	} elseif ( is_page_template( 'template-process.php' ) ) {
 		$title = '4-Stage Sprint Delivery Process | Aanur Studio';
-		$desc  = 'Align, design, build, and grow: see how Aanur Studio delivers weekly recorded staging demos, direct Slack collaboration, and full IP handover.';
+		$desc  = 'Align, design, build, and grow: see how Aanur delivers weekly recorded staging demos, async US/UK overlap, and 100% IP ownership.';
 	} elseif ( is_home() ) {
-		$title = 'Insights on UI/UX, WordPress, Flutter & SEO | Aanur Studio';
-		$desc  = 'Engineering benchmarks, Figma design system notes, Core Web Vitals breakdowns, and SEO guides written directly by the makers at Aanur Studio.';
+		$title = 'Insights on UI/UX, WordPress, Flutter & SEO | Aanur';
+		$desc  = 'Engineering benchmarks, Figma design system notes, Core Web Vitals breakdowns, and SEO guides written directly by the makers at Aanur.';
 	} elseif ( is_404() ) {
 		$title = 'Page Not Found | Aanur Studio';
 		$desc  = 'The requested page could not be found. Browse Aanur Studio services, selected client work, or start a discovery call.';
