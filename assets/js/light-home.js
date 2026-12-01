@@ -142,38 +142,38 @@ document.addEventListener('DOMContentLoaded', function () {
         method: 'POST',
         body: formData
       })
-      .then(res => res.json())
-      .then(data => {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.removeAttribute('aria-busy');
-          submitBtn.textContent = origBtnText;
-        }
-        if (responseBox) {
-          responseBox.style.display = 'block';
-          if (data.success) {
-            responseBox.style.color = '#166534';
-            responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'Thank you! We will reply within one business day.';
-            contactForm.reset();
-            document.querySelectorAll('.chip.is-active').forEach(c => c.classList.remove('is-active'));
-          } else {
-            responseBox.style.color = '#B91C1C';
-            responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'An error occurred. Please try again.';
+        .then(res => res.json())
+        .then(data => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+            submitBtn.textContent = origBtnText;
           }
-        }
-      })
-      .catch(() => {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.removeAttribute('aria-busy');
-          submitBtn.textContent = origBtnText;
-        }
-        if (responseBox) {
-          responseBox.style.display = 'block';
-          responseBox.style.color = '#B91C1C';
-          responseBox.textContent = 'Network error. Please try again or email hello@aanur.com.';
-        }
-      });
+          if (responseBox) {
+            responseBox.style.display = 'block';
+            if (data.success) {
+              responseBox.style.color = '#166534';
+              responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'Thank you! We will reply within one business day.';
+              contactForm.reset();
+              document.querySelectorAll('.chip.is-active').forEach(c => c.classList.remove('is-active'));
+            } else {
+              responseBox.style.color = '#B91C1C';
+              responseBox.textContent = (data.data && data.data.message) ? data.data.message : 'An error occurred. Please try again.';
+            }
+          }
+        })
+        .catch(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+            submitBtn.textContent = origBtnText;
+          }
+          if (responseBox) {
+            responseBox.style.display = 'block';
+            responseBox.style.color = '#B91C1C';
+            responseBox.textContent = 'Network error. Please try again or email hello@aanur.com.';
+          }
+        });
     });
   }
 
@@ -307,7 +307,10 @@ document.addEventListener('DOMContentLoaded', function () {
       '.aanur-light-showreel-card a',
       '.aanur-light-pricing-grid a',
       '#aanur-light-contact-form button[type="submit"]',
-      '.aanur-wa-trigger-btn .aanur-wa-trigger-label'
+      '.aanur-wa-trigger-btn .aanur-wa-trigger-label',
+      '.aanur-tf-email-btn',
+      '.aanur-light-footer-link',
+      '.aanur-light-footer-menu a'
     ].join(', ');
 
     document.querySelectorAll(rollSelectors).forEach(function (el) {

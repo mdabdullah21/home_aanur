@@ -750,16 +750,215 @@ a.tag {
 }
 
 /* ==========================================================================
-   Footer Styles
+   Trexalab-Style Editorial Footer Styles
    ========================================================================== */
 .aanur-light-footer {
   background: #EDECE6;
-  padding: 72px 0 40px;
+  border-top: 1px solid #E4E3DE;
+  padding: 80px 0 0;
+  overflow: hidden;
+}
+
+.aanur-tf-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 56px;
+}
+
+.aanur-tf-brand-col {
+  flex: 1 1 420px;
+  max-width: 488px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.aanur-tf-brand-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.aanur-tf-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.aanur-tf-logo-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0B0D12;
+  letter-spacing: -0.03em;
+}
+
+.aanur-tf-bio {
+  color: #4A4F5C;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 420px;
+}
+
+.aanur-tf-connect {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.aanur-tf-connect-label {
+  color: #0B0D12;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.aanur-tf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.aanur-tf-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background-color: #0B0D12;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 4px 16px rgba(255, 255, 255, 0.22), 0 2px 8px rgba(11, 13, 18, 0.22);
+}
+
+.aanur-tf-email-btn:hover,
+.aanur-tf-email-btn:focus-visible {
+  background-color: #161B26;
+  color: #FFFFFF;
+}
+
+.aanur-tf-legal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  color: #4A4F5C;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.aanur-tf-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.aanur-tf-nav-cols {
+  flex: 1 1 500px;
+  max-width: 590px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.aanur-tf-nav-col {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.aanur-tf-socials-col {
+  max-width: 165px;
+}
+
+.aanur-tf-col-title {
+  color: #0B0D12;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+
+.aanur-tf-wordmark {
+  margin-top: 56px;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0.78;
+  user-select: none;
+  pointer-events: none;
+  text-align: center;
+}
+
+.aanur-tf-wordmark-text {
+  display: block;
+  width: 100%;
+  font-size: clamp(72px, 20vw, 276px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+  background: linear-gradient(180deg, rgba(11, 13, 18, 0.14) 0%, rgba(11, 13, 18, 0.03) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 4px;
+}
+
+.aanur-tf-wordmark-dot {
+  color: rgba(232, 70, 26, 0.34);
+  -webkit-text-fill-color: rgba(232, 70, 26, 0.34);
+}
+
+@media (max-width: 960px) {
+  .aanur-tf-grid {
+    flex-direction: column;
+    gap: 52px;
+  }
+
+  .aanur-tf-brand-col,
+  .aanur-tf-nav-cols {
+    max-width: 100%;
+    flex: none;
+    width: 100%;
+  }
+
+  .aanur-tf-socials-col {
+    max-width: none;
+  }
 }
 
 @media (max-width: 768px) {
   .aanur-light-footer {
-    padding: 48px 0 32px;
+    padding: 56px 0 0;
+  }
+
+  .aanur-tf-nav-cols {
+    flex-wrap: wrap;
+    gap: 32px 24px;
+  }
+
+  .aanur-tf-nav-col {
+    flex: 1 1 150px;
+  }
+
+  .aanur-tf-wordmark {
+    margin-top: 36px;
   }
 }
 
@@ -919,9 +1118,30 @@ a.tag {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 6px 0;
-  color: #0B0D12;
-  font-size: 15px;
+  padding: 4px 0;
+  color: #2E323D;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.aanur-light-footer-link:hover,
+.aanur-light-footer-link:focus-visible,
+.aanur-light-footer-menu a:hover,
+.aanur-light-footer-menu a:focus-visible {
+  color: #C2410C;
+}
+
+.aanur-light-footer-link.aanur-roll-btn:hover,
+.aanur-light-footer-menu a.aanur-roll-btn:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.aanur-tf-legal-link {
+  font-size: 14px;
+  color: #4A4F5C;
 }
 
 .aanur-light-footer-menu {
