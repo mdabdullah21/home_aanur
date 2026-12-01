@@ -191,12 +191,14 @@ function aanur_render_jsonld() {
 	$custom_logo_id = get_theme_mod( 'custom_logo' );
 	$logo_url   = $custom_logo_id ? wp_get_attachment_image_url( $custom_logo_id, 'full' ) : $home_url . 'wp-content/themes/aanur/assets/images/dash_light.jpg';
 
-	$same_as = array();
-	$socials = array( 'linkedin', 'clutch', 'dribbble', 'github' );
-	foreach ( $socials as $soc ) {
-		$url = get_theme_mod( 'aanur_social_' . $soc );
-		if ( ! empty( $url ) ) {
-			$same_as[] = esc_url( $url );
+	$same_as = function_exists( 'aanur_get_brand_same_as_urls' ) ? aanur_get_brand_same_as_urls() : array();
+	if ( empty( $same_as ) ) {
+		$socials = array( 'linkedin', 'clutch', 'dribbble', 'github' );
+		foreach ( $socials as $soc ) {
+			$url = get_theme_mod( 'aanur_social_' . $soc );
+			if ( ! empty( $url ) ) {
+				$same_as[] = esc_url( $url );
+			}
 		}
 	}
 

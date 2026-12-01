@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AANUR_VERSION', '1.3.9' );
+define( 'AANUR_VERSION', '1.4.0' );
 define( 'AANUR_DIR', get_template_directory() );
 define( 'AANUR_URI', get_template_directory_uri() );
 
@@ -306,6 +306,7 @@ require_once AANUR_DIR . '/inc/template-tags.php';
 require_once AANUR_DIR . '/inc/review-importer.php';
 require_once AANUR_DIR . '/inc/elementor/elementor.php';
 require_once AANUR_DIR . '/inc/demo-importer.php';
+require_once AANUR_DIR . '/inc/seo-offpage.php';
 
 /**
  * Automatically create and setup 'Home 2' page with template-home2.php and Elementor data
